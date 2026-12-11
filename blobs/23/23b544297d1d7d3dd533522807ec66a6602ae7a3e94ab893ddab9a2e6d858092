@@ -1,0 +1,237 @@
+/* Built by tools/ui-vue from redm/poggy_banking/ui-src. Edit the source there, not this file. */
+/* poggy_banking: the bank's screen, on the Poggy UI kit.
+   Colours come from the theme tokens (var(--pg-...)) only. The one exception
+   is the loan contract: it is a sheet of old paper in every theme, so it has
+   a token block of its own below, and nothing else names a colour. */
+
+:root {
+    /* the loan contract: old paper and ink, whatever the theme */
+    --bk-deed-paper: #ecdcb2;
+    --bk-deed-paper-2: #dcc691;
+    --bk-deed-edge: #b89f68;
+    --bk-deed-stain: rgba(140, 98, 40, .20);
+    --bk-deed-ink: #2a2118;
+    --bk-deed-ink-2: #6b5638;
+    --bk-deed-pen: #1d2a4a;
+    --bk-deed-stamp: #8a1c1c;
+    /* a book face of the 1890s where the PC has one, then the nearest thing every PC has */
+    --bk-deed-font: 'Old Standard TT', 'Century Schoolbook', 'Century', 'Baskerville Old Face', 'Bookman Old Style', 'Palatino Linotype', 'Book Antiqua', 'Source Serif 4', Georgia, serif;
+    --bk-hand: 'Segoe Script', 'Lucida Handwriting', 'Bradley Hand ITC', 'Brush Script MT', cursive;
+}
+
+/* ── the window ── */
+.bk-loading { padding: 1.4rem 2.2rem; }
+.bk-window .pg-window-body { padding-bottom: .5rem; }
+.bk-holder { font-style: italic; font-size: .9rem; margin-right: 1.2rem; }
+.bk-cash { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; margin-right: .8rem; }
+.bk-cash b { font-size: 1.35rem; }
+.bk-pages { display: flex; flex-direction: column; }
+.bk-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .7rem; overflow-y: auto; padding-right: .3rem; }
+.bk-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.bk-col { display: flex; flex-direction: column; gap: .6rem; min-width: 0; }
+.bk-col > h2, .bk-page h2 { margin: 0; padding-bottom: .35rem; border-bottom: 1px solid var(--pg-border-soft); font-weight: 400; }
+.bk-gap { margin-top: .8rem !important; }
+.bk-plain { font-family: var(--pg-font-body); text-transform: none; letter-spacing: 0; color: var(--pg-text-dim); }
+.bk-plain-title { font-family: var(--pg-font-body); font-size: .92rem; }
+.bk-small { font-size: .8rem; }
+.bk-big { font-size: 1.15rem; }
+.bk-r { text-align: right !important; }
+.bk-table td { vertical-align: middle; }
+.bk-toolbar { flex: none; }
+.bk-search { max-width: 22rem; }
+.bk-narrow { width: 7rem; }
+.bk-under { align-self: flex-end; }
+.bk-two { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.bk-wrap { flex-wrap: wrap; }
+.bk-quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+.bk-quick .pg-btn { padding: .35rem .4rem; }
+.bk-bigbtn { padding: .8rem 1.6rem; font-size: .95rem; }
+.bk-held { color: var(--pg-warning); font-weight: 600; }
+.bk-worth { display: flex; flex-direction: column; align-items: flex-end; }
+.bk-box { display: inline-block; width: .8rem; height: .8rem; margin-right: .5rem; border: 1px solid var(--pg-border-strong); vertical-align: -1px; }
+.bk-box.is-on { background: var(--pg-accent); border-color: var(--pg-accent); }
+.bk-tall { max-height: 15rem; }
+
+.bk-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 1.8rem; padding-top: .5rem; margin-top: .5rem; border-top: 1px solid var(--pg-border-soft); }
+.bk-toast { font-size: .9rem; color: var(--pg-danger); opacity: 0; transition: opacity 200ms ease; }
+.bk-toast.is-on { opacity: 1; }
+.bk-toast.is-ok { color: var(--pg-success); }
+
+/* ── chips: a small choice among a few ── */
+.bk-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.bk-chip { padding: .22rem .65rem; background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: 999px; color: var(--pg-text-soft); font-family: var(--pg-font-body); font-size: .8rem; cursor: pointer; }
+.bk-chip:hover { border-color: var(--pg-accent-soft); color: var(--pg-text); }
+.bk-chip.is-likely { border-color: var(--pg-accent-soft); }
+.bk-chip.is-on { background: var(--pg-accent); border-color: var(--pg-accent); color: var(--pg-on-accent); }
+.bk-crumbs .bk-chip + .bk-chip::before { content: '\203A'; margin-right: .4rem; opacity: .6; }
+
+/* ── a loan, a held thing, a collateral type ── */
+.bk-note { display: flex; flex-direction: column; gap: .25rem; padding: .7rem .9rem; border-left: 3px solid var(--pg-accent-soft); }
+.bk-note-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; font-size: 1.02rem; }
+.bk-line { font-size: .84rem; color: var(--pg-text-soft); line-height: 1.4; }
+.bk-late { color: var(--pg-danger); }
+.bk-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-top: .35rem; }
+.bk-note-actions:empty { display: none; }
+.bk-note-actions .pg-btn { padding: .35rem .7rem; }
+.bk-repay { width: 8rem; flex: none; }
+
+/* ── a missed payment ── */
+.bk-warn { display: flex; align-items: center; gap: .8rem; padding: .6rem .9rem; background: var(--pg-danger-soft); border: 1px solid rgba(var(--pg-danger-rgb), .45); border-left-width: 3px; font-size: .9rem; line-height: 1.4; }
+.bk-warn > span { flex: 1; }
+
+/* ── the safe box ── */
+.bk-vault { display: grid; grid-template-columns: 15rem 1fr; gap: 2.4rem; align-items: center; padding: 1rem; }
+.bk-vault-door { width: 14rem; height: 14rem; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 40% 35%, var(--pg-surface-strong), var(--pg-deep) 70%); border: .6rem solid var(--pg-border-strong); box-shadow: inset 0 0 2rem rgba(var(--pg-shade-rgb), .7), var(--pg-shadow); }
+.bk-vault-wheel { width: 6.5rem; height: 6.5rem; border-radius: 50%; border: .7rem solid var(--pg-border-strong); background: var(--pg-deep); box-shadow: inset 0 0 .8rem rgba(var(--pg-shade-rgb), .9); }
+
+/* ── standing with the bank (the credit score) ── */
+.bk-credit { display: flex; gap: 1.1rem; align-items: center; padding: .7rem .9rem; }
+.bk-dial { position: relative; width: 9.5rem; flex: none; }
+.bk-dial svg { display: block; width: 100%; }
+.bk-dial-track, .bk-dial-fill { fill: none; stroke-width: 14; stroke-linecap: round; }
+.bk-dial-track { stroke: var(--pg-surface-strong); }
+.bk-dial-fill { stroke: var(--pg-accent); transition: stroke-dasharray .6s ease; }
+.bk-dial.is-excellent .bk-dial-fill, .bk-dial.is-good .bk-dial-fill { stroke: var(--pg-success); }
+.bk-dial.is-shaky .bk-dial-fill, .bk-dial.is-poor .bk-dial-fill { stroke: var(--pg-danger); }
+.bk-dial-score { position: absolute; left: 0; right: 0; bottom: .9rem; text-align: center; line-height: 1.05; display: flex; flex-direction: column; }
+.bk-dial-score b { font-size: 1.9rem; }
+.bk-dial-ends { display: flex; justify-content: space-between; font-size: .7rem; color: var(--pg-text-muted); padding: 0 .4rem; }
+.bk-credit-facts { flex: 1; min-width: 0; font-size: .9rem; display: flex; flex-direction: column; gap: .25rem; }
+
+/* ── the collateral editor: one box per step, one folding line per choice ── */
+.bk-step { display: flex; flex-direction: column; gap: .5rem; padding: .7rem .8rem; background: var(--pg-surface); border: 1px solid var(--pg-border-soft); }
+.bk-step h3 { margin: 0; font-family: var(--pg-font-display); font-weight: 400; font-size: 1rem; color: var(--pg-accent); }
+.bk-fold { border: 1px solid var(--pg-border-soft); background: var(--pg-deep); }
+.bk-fold-head { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; padding: .45rem .7rem; background: none; border: 0; cursor: pointer; text-align: left; font-size: .88rem; }
+.bk-fold-head:hover { background: var(--pg-surface-hover); }
+.bk-fold-val { font-family: var(--pg-font-mono); font-size: .82rem; font-weight: 600; white-space: nowrap; }
+.bk-fold.is-need { border-color: rgba(var(--pg-danger-rgb), .6); }
+.bk-fold.is-need .bk-fold-val { color: var(--pg-danger); }
+.bk-fold.is-unset .bk-fold-val { color: var(--pg-text-dim); font-weight: 400; }
+.bk-fold-body { padding: .3rem .7rem .7rem; max-height: 14rem; overflow-y: auto; }
+
+/* ── the loan application window ── */
+.bk-la { position: fixed; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: var(--pg-veil); }
+.bk-la-panel { width: 66rem; max-width: 96vw; height: 48rem; max-height: 94vh; padding: 0; display: flex; flex-direction: column; box-shadow: var(--pg-shadow-strong); background: var(--pg-popup-bg); }
+.bk-la-head { flex: none; display: flex; align-items: center; gap: 1.6rem; padding: 1rem 1.2rem .8rem 1.6rem; border-bottom: 1px solid var(--pg-border); }
+.bk-la-head > div { display: flex; flex-direction: column; }
+.bk-steps { list-style: none; display: flex; gap: .4rem; margin: 0 0 0 auto; padding: 0; }
+.bk-steps li { display: flex; align-items: center; gap: .5rem; padding: .4rem .9rem .4rem .5rem; border-radius: 999px; border: 1px solid var(--pg-border); font-size: .82rem; color: var(--pg-text-muted); }
+.bk-steps li i { display: inline-flex; align-items: center; justify-content: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--pg-surface-strong); font-style: normal; font-weight: 700; font-size: .75rem; }
+.bk-steps li.is-on { color: var(--pg-text); border-color: var(--pg-accent); background: var(--pg-accent-faint); }
+.bk-steps li.is-on i, .bk-steps li.is-done i { background: var(--pg-accent); color: var(--pg-on-accent); }
+.bk-la-body { flex: 1; padding: 1.1rem 1.6rem; }
+.bk-lead { margin: 0 0 .9rem; font-style: italic; color: var(--pg-text-soft); }
+.bk-la-foot { flex: none; display: flex; align-items: center; gap: 1rem; padding: .7rem 1.6rem .9rem; border-top: 1px solid var(--pg-border-soft); }
+.bk-la-foot .bk-toast { flex: 1; text-align: right; }
+.bk-tally { font-size: .92rem; }
+
+/* step 1: a bubble for each kind of thing, a card for each thing */
+.bk-bubble { border: 1px solid var(--pg-border); border-radius: 1.1rem; background: var(--pg-surface); padding: .9rem 1rem 1rem; margin-bottom: 1rem; }
+.bk-bubble-head { display: flex; align-items: center; gap: .6rem; margin-bottom: .7rem; font-size: 1.1rem; }
+.bk-bubble-head .pg-muted { margin-left: auto; }
+.bk-ico { width: 1.9rem; height: 1.9rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; color: var(--pg-accent); }
+.bk-ico .is-thick { stroke-width: 3.4; }
+.bk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .75rem; }
+.bk-card { position: relative; display: flex; flex-direction: column; gap: .2rem; text-align: left; padding: .9rem 1rem .75rem; min-height: 7.6rem; cursor: pointer;
+    background: var(--pg-slot-bg); border: 1px solid var(--pg-border); border-radius: .75rem; color: var(--pg-text); transition: transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease; }
+.bk-card:hover { transform: translateY(-2px); border-color: var(--pg-accent-soft); box-shadow: var(--pg-shadow); }
+.bk-card.is-on { border-color: var(--pg-accent); box-shadow: 0 0 0 2px var(--pg-accent), var(--pg-shadow); }
+.bk-card-name { font-size: 1.1rem; padding-right: 1.9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-card-kind { font-size: .8rem; font-style: italic; color: var(--pg-text-muted); }
+.bk-card-worth { margin-top: auto; font-size: .8rem; color: var(--pg-text-soft); }
+.bk-card-lend { font-size: .86rem; }
+.bk-card-lend b { font-size: 1rem; color: var(--pg-accent); }
+.bk-card-lend i { font-style: normal; font-size: .75rem; color: var(--pg-text-muted); margin-left: .4rem; }
+.bk-card-seal { position: absolute; top: .6rem; right: .6rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px dashed var(--pg-border-strong); display: flex; align-items: center; justify-content: center; font-size: .9rem; color: transparent; }
+.bk-card.is-on .bk-card-seal { background: var(--pg-accent); border: 1px solid var(--pg-accent); color: var(--pg-on-accent); animation: bk-pop .22s ease; }
+@keyframes bk-pop { 0% { transform: scale(.4); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
+
+/* step 2: the terms */
+.bk-terms { display: grid; grid-template-columns: 1fr 1fr; gap: 1.9rem; }
+.bk-amount { display: flex; align-items: center; gap: .4rem; padding: .25rem .9rem; background: var(--pg-input-bg); border: 1px solid var(--pg-input-border); border-radius: .6rem; }
+.bk-amount:focus-within { border-color: var(--pg-accent); }
+.bk-amount span { font-size: 1.6rem; color: var(--pg-text-muted); }
+.bk-amount input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; padding: .35rem 0; font-family: var(--pg-font-body); font-weight: 700; font-size: 2rem; color: var(--pg-text); font-variant-numeric: tabular-nums; user-select: text; }
+.bk-amount.is-small { width: 14.5rem; padding: .1rem .75rem; }
+.bk-amount.is-small span { font-size: 1.1rem; }
+.bk-amount.is-small input { font-size: 1.25rem; }
+.bk-slider { width: 100%; margin: .2rem 0; accent-color: var(--pg-accent); }
+.bk-costrow { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; padding: .4rem 0; border-bottom: 1px dashed var(--pg-border); font-size: .92rem; }
+.bk-costrow i { font-style: normal; font-size: .75rem; margin-left: .25rem; }
+.bk-costrow b { white-space: nowrap; }
+.bk-costrow.is-total { font-size: 1.1rem; border-bottom: 1px solid var(--pg-border-strong); }
+.bk-risk { display: flex; align-items: center; gap: .6rem; padding-top: .6rem; font-size: .88rem; }
+.bk-risk-bar { display: flex; gap: .25rem; margin-left: auto; }
+.bk-risk-bar i { width: 1.6rem; height: .5rem; border-radius: .25rem; background: var(--pg-surface-strong); }
+.bk-risk.is-low .bk-risk-bar i:nth-child(1) { background: var(--pg-success); }
+.bk-risk.is-mid .bk-risk-bar i:nth-child(-n+2) { background: var(--pg-warning); }
+.bk-risk.is-high .bk-risk-bar i { background: var(--pg-danger); }
+
+/* step 3: the contract. A printed bank form of the period on old paper,
+   whatever the theme, so it keeps its own colours and its own typeface. */
+.bk-deed-wrap { display: flex; justify-content: center; padding: .4rem 0 .9rem; }
+.bk-deed { position: relative; width: min(44rem, 100%); padding: 1.9rem 3.1rem 1.5rem; color: var(--bk-deed-ink); font: 1.03rem/1.6 var(--bk-deed-font); text-align: justify; hyphens: auto; user-select: none;
+    background:
+        radial-gradient(ellipse at 12% 8%, var(--bk-deed-stain) 0, transparent 38%),
+        radial-gradient(ellipse at 88% 94%, var(--bk-deed-stain) 0, transparent 42%),
+        linear-gradient(180deg, var(--bk-deed-paper), var(--bk-deed-paper-2));
+    border-radius: 2px; box-shadow: 0 2px 0 var(--bk-deed-edge), var(--pg-shadow), inset 0 0 3.75rem var(--bk-deed-stain); }
+.bk-deed::before { content: ''; position: absolute; inset: .75rem; border: 1px solid var(--bk-deed-ink-2); outline: 3px double var(--bk-deed-ink-2); outline-offset: 3px; pointer-events: none; opacity: .55; }
+.bk-deed > * { position: relative; }
+.bk-deed p { margin: 0 0 .6rem; color: var(--bk-deed-ink); }
+.bk-deed b { font-weight: 700; color: var(--bk-deed-ink); }
+.bk-deed-top { text-align: center; margin: .4rem 0 1rem; }
+.bk-deed-kicker { display: block; font: 600 .75rem var(--bk-deed-font); letter-spacing: .42em; text-transform: uppercase; color: var(--bk-deed-ink-2); }
+.bk-deed-title { display: block; margin: .4rem 0 .25rem; font: 700 1.9rem/1.15 var(--bk-deed-font); letter-spacing: .06em; font-variant: small-caps; color: var(--bk-deed-ink); }
+.bk-deed-sub { display: block; font: italic .88rem var(--bk-deed-font); color: var(--bk-deed-ink-2); }
+.bk-deed-rule { display: block; height: 5px; border-top: 2px solid var(--bk-deed-ink); border-bottom: 1px solid var(--bk-deed-ink); margin: .6rem 22% 0; }
+.bk-fig { font: 700 1.03rem var(--bk-deed-font); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; color: var(--bk-deed-ink); }
+.bk-deed-name { font-variant: small-caps; letter-spacing: .04em; }
+.bk-deed-list { margin: .25rem 0 .75rem; border-top: 1px solid var(--bk-deed-ink-2); }
+.bk-deed-row { display: flex; align-items: baseline; gap: .75rem; padding: .3rem .25rem; border-bottom: 1px dotted var(--bk-deed-ink-2); text-align: left; }
+.bk-deed-row b { flex: none; }
+.bk-deed-small { flex: 1; font-style: italic; font-size: .9rem; color: var(--bk-deed-ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-deed-warn { margin-top: .75rem; padding: .6rem .9rem; border: 2px solid var(--bk-deed-stamp); color: var(--bk-deed-stamp); text-align: left; }
+.bk-deed .bk-deed-warn b { color: var(--bk-deed-stamp); }
+.bk-deed-warn-head { display: block; font: 700 .75rem var(--bk-deed-font); letter-spacing: .3em; text-transform: uppercase; margin-bottom: .2rem; }
+.bk-deed-bank { letter-spacing: .06em; text-transform: uppercase; }
+.bk-deed-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.9rem; margin-top: .9rem; min-height: 7.75rem; }
+.bk-deed-sign { flex: 1; position: relative; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; color: var(--bk-deed-ink); font: inherit; }
+.bk-deed-sig { display: block; height: 3.25rem; font: 2.4rem/3.25rem var(--bk-hand); white-space: nowrap; color: var(--bk-deed-pen); clip-path: inset(0 100% 0 0); padding-left: .5rem; }
+.bk-deed.is-signed .bk-deed-sig { clip-path: inset(0 0 0 0); transition: clip-path .9s ease-out; }
+.bk-deed-line { display: block; border-top: 1px solid var(--bk-deed-ink); }
+.bk-deed-hint { display: block; font: 600 .7rem var(--bk-deed-font); letter-spacing: .26em; text-transform: uppercase; color: var(--bk-deed-ink-2); margin-top: .25rem; }
+.bk-deed:not(.is-signed) .bk-deed-sign:hover .bk-deed-hint { color: var(--bk-deed-stamp); }
+.bk-deed:not(.is-signed) .bk-deed-hint { animation: bk-nudge 1.4s ease-in-out infinite; }
+@keyframes bk-nudge { 50% { opacity: .45; } }
+.bk-deed.is-signed .bk-deed-sign { cursor: default; }
+.bk-deed-seal { position: relative; width: 8.25rem; height: 8.25rem; flex: none; border-radius: 50%; border: 2px dashed var(--bk-deed-ink-2); background: none; cursor: pointer; color: var(--bk-deed-ink-2); font: 600 .7rem/1.3 var(--bk-deed-font); letter-spacing: .1em; text-transform: uppercase; }
+.bk-deed:not(.is-signed) .bk-deed-seal { opacity: .55; cursor: default; }
+.bk-deed.is-signed:not(.is-stamped) .bk-deed-seal { border-color: var(--bk-deed-stamp); color: var(--bk-deed-stamp); animation: bk-nudge 1.4s ease-in-out infinite; }
+.bk-deed.is-stamped .bk-deed-seal { border-color: transparent; cursor: default; animation: none; }
+.bk-deed.is-stamped .bk-seal-hint { display: none; }
+.bk-seal-mark { position: absolute; inset: -4px; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 50%; color: var(--bk-deed-stamp);
+    border: 4px double var(--bk-deed-stamp); transform: rotate(-12deg); opacity: .88; mix-blend-mode: multiply; }
+.bk-deed .bk-seal-mark b { font: 700 1.3rem var(--bk-deed-font); letter-spacing: .12em; color: var(--bk-deed-stamp); border-top: 2px solid var(--bk-deed-stamp); border-bottom: 2px solid var(--bk-deed-stamp); padding: 1px 6px; }
+.bk-seal-ring { font-size: .56rem; line-height: 1.15; letter-spacing: .1em; max-width: 6rem; max-height: 1.4rem; text-align: center; overflow: hidden; }
+.bk-deed.is-stamped .bk-seal-mark { display: flex; animation: bk-stamp .34s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes bk-stamp { 0% { transform: rotate(-12deg) scale(3); opacity: 0; } 60% { transform: rotate(-12deg) scale(.92); opacity: 1; } 100% { transform: rotate(-12deg) scale(1); opacity: .88; } }
+.bk-deed.is-stamped { animation: bk-thud .3s ease .12s; }
+@keyframes bk-thud { 35% { transform: translateY(5px); } }
+
+/* a button beside a field keeps to one line */
+.bk-page .pg-line > .pg-btn, .bk-la .pg-line > .pg-btn { flex: none; white-space: nowrap; }
+
+/* ── records: one person's loans, read only ── */
+.bk-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.bk-fact { display: flex; flex-direction: column; gap: .15rem; padding: .55rem .75rem; }
+.bk-fact b { font-size: 1.2rem; }
+.bk-note.is-bad { border-left-color: var(--pg-danger); }
+.bk-pledge { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .35rem 0 0; margin-top: .3rem; border-top: 1px dashed var(--pg-border-soft); font-size: .86rem; }
+
+.bk-pledge > :last-child { flex: none; white-space: nowrap; }
+.bk-pledge > :first-child { min-width: 0; }
+.bk-toolbar > .bk-chips { flex: none; flex-wrap: nowrap; }
+.bk-toolbar > .bk-chips + .bk-search { flex: 1 1 0; min-width: 0; }

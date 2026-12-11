@@ -1,0 +1,93 @@
+--[[===========================================================================
+    poggy_banking · translations.lua
+    ---------------------------------------------------------------------------
+    Every player-facing string. %s markers are filled in order.
+===========================================================================]]--
+
+PB = PB or {}
+PB.Locale = {
+
+    -- Prompts
+    open_bank            = "Open Bank",
+    bank_closed          = "Bank Closed",
+
+    -- Accounts
+    account_opened       = "An account has been opened for you at %s.",
+    deposited            = "Deposited %s at %s.",
+    withdrew             = "Withdrew %s from %s.",
+    withdrew_levy        = "Withdrew %s from %s. Levy: %s.",
+    not_enough_cash      = "You do not have that much on you.",
+    not_enough_balance   = "There is not that much in your account at this branch.",
+    invalid_amount       = "That is not a valid amount.",
+    minimum_amount       = "The minimum is %s.",
+    no_account_here      = "You have no account at this branch.",
+    transaction_failed   = "The clerk could not complete that.",
+
+    -- Transfers and wires
+    transferred          = "Transferred %s to %s. Fee: %s.",
+    received_transfer    = "%s transferred %s to your account at %s.",
+    wire_sent            = "Wire of %s sent to %s. It arrives in about %s. Fee: %s.",
+    wire_arrived         = "A wire of %s has arrived at %s.",
+    wire_cancelled       = "The wire was recalled; %s returned to %s.",
+    wire_not_pending     = "That wire has already arrived.",
+    recipient_not_found  = "No account holder by that name.",
+    recipient_no_account = "%s has no account at %s.",
+    cannot_pay_self      = "You cannot transfer to yourself here; use a wire.",
+    wires_disabled       = "Wires are not available.",
+    same_branch_wire     = "Both accounts are at the same branch; use a transfer.",
+
+    -- Safe box
+    safebox_opened       = "Safe deposit box opened.",
+    safebox_none         = "This branch has no safe deposit boxes.",
+    safebox_upgraded     = "Bought %s slot(s) for %s. Your box now holds %s.",
+    safebox_max          = "Your box is at its largest (%s slots).",
+
+    -- Loans
+    loan_issued          = "A loan of %s is in your account at %s: %s payments, the first of %s.",
+    loan_issued_banker   = "Loan of %s issued to %s.",
+    loan_payment_taken   = "Loan payment of %s taken from your account at %s.",
+    loan_payment_missed  = "A loan payment of %s could not be taken from %s. You have %s day(s) to pay at a bank or what you put up will be taken.",
+    loan_defaulted       = "Your loan at %s has defaulted. What you put up against it can now be taken.",
+    credit_up            = "Your standing with the bank rose to %s (+%s).",
+    credit_down          = "Your standing with the bank fell to %s (-%s).",
+    credit_too_soon      = "Loan cleared. It was paid off inside %s days, so it does not count toward your standing.",
+    loan_paid            = "Your loan at %s is paid in full. Anything you put up is yours again.",
+    loan_repaid          = "Paid %s on your loan.",
+    loan_written_off     = "The bank has written off your loan at %s.",
+    loan_too_large       = "The largest loan the bank will make is %s.",
+    loan_too_many        = "That character already holds the most loans allowed.",
+    loan_bad_rate        = "The rate must be between %s%% and %s%%.",
+    loan_not_found       = "No such loan.",
+    loan_no_funds        = "The bank cannot fund that loan at present.",
+    loan_over_collateral = "What you have put up covers a loan of %s at most.",
+    commission_paid      = "Commission of %s paid to your account.",
+    no_permission        = "You are not permitted to do that.",
+
+    -- Collateral
+    collateral_gone      = "Something you chose is not yours to put up any more.",
+    collateral_pledged   = "Something you chose is already put up against another loan.",
+    collateral_no_value  = "The bank has no price for something you chose.",
+    collateral_none      = "Nothing was put up against that loan.",
+    collateral_taken     = "The bank has taken what you put up against your loan: %s.",
+    collateral_seized_staff = "Taken: %s.",
+    collateral_type_in_use  = "Things are still put up or held under that type, so it was switched off instead of removed.",
+    collateral_type_kept   = "Switched off. The bank made this type for Poggy Markets; if it were removed it would only be made again.",
+    restored             = "%s has been returned to its owner.",
+    lien_called          = "What you put up for a loan is no longer yours: %s. The bank has called the loan in. Pay %s or get it back within %s day(s). Until then you cannot take money out.",
+    lien_called_login    = "Your loan at %s has been called in: what you put up is no longer yours. Pay %s or get it back within %s day(s).",
+    lien_lifted          = "Your loan at %s is back in good order. Your accounts are open again.",
+    lien_holder          = "%s is put up against a bank loan owed by %s. If the debt is not settled in %s day(s) the bank will take it from you. You can pay the lien off at any bank to keep it.",
+    lien_holder_safe     = "%s is put up against a bank loan owed by %s. The bank has called that loan in (%s day(s) to settle).",
+    lien_taken           = "The bank has taken %s. It was put up against a loan by %s, and the loan was not paid.",
+    lien_cleared         = "The lien on %s is paid off (%s). It is yours, free of the loan.",
+    lien_cleared_borrower = "%s paid %s off your loan to keep %s.",
+    accounts_frozen      = "The bank has called in one of your loans. Until it is settled you can pay in, but not take out.",
+
+    -- Admin
+    admin_adjusted       = "Adjusted %s's account at %s by %s.",
+    admin_notified       = "The bank has adjusted your account at %s by %s. Reason: %s",
+
+    -- The ledger
+    treasury_no_funds    = "The ledger does not hold that much.",
+    reason_needed        = "A reason is needed.",
+}
