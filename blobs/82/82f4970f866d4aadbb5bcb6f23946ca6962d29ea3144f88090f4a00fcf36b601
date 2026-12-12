@@ -1,0 +1,154 @@
+{
+ "format": 1,
+ "pack": "basics",
+ "title": "Poggy Screens basics",
+ "items": [
+  {
+   "id": "parchment",
+   "type": "picture",
+   "title": "Parchment",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_parchment",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "chalkboard",
+   "type": "picture",
+   "title": "Chalkboard",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_chalkboard",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "wood",
+   "type": "picture",
+   "title": "Wooden boards",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_wood",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "canvas",
+   "type": "picture",
+   "title": "Canvas",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_canvas",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "velvet",
+   "type": "picture",
+   "title": "Red curtain",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_velvet",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "newsprint",
+   "type": "picture",
+   "title": "Newspaper",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_newsprint",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "poster",
+   "type": "picture",
+   "title": "Poster",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_poster",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "slate",
+   "type": "picture",
+   "title": "Slate",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_slate",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "night",
+   "type": "picture",
+   "title": "Night sky",
+   "mould": "pic512",
+   "w": 512,
+   "h": 288,
+   "dict": "psp_basics_night",
+   "tex": "p",
+   "tags": [
+    "background"
+   ]
+  },
+  {
+   "id": "last_train",
+   "type": "video",
+   "title": "The Last Train West",
+   "mould": "vid384",
+   "w": 384,
+   "h": 216,
+   "fps": 12,
+   "frames": 360,
+   "per_dict": 24,
+   "duration": 30.0,
+   "dicts": [
+    "psp_basics_last_train_000",
+    "psp_basics_last_train_001",
+    "psp_basics_last_train_002",
+    "psp_basics_last_train_003",
+    "psp_basics_last_train_004",
+    "psp_basics_last_train_005",
+    "psp_basics_last_train_006",
+    "psp_basics_last_train_007",
+    "psp_basics_last_train_008",
+    "psp_basics_last_train_009",
+    "psp_basics_last_train_010",
+    "psp_basics_last_train_011",
+    "psp_basics_last_train_012",
+    "psp_basics_last_train_013",
+    "psp_basics_last_train_014"
+   ],
+   "audio": "audio/last_train.ogg"
+  }
+ ]
+}
