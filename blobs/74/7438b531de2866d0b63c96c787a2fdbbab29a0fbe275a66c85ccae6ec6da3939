@@ -1,0 +1,1431 @@
+{
+  "label": "Banking",
+  "tagline": "A bank in every town, wires that take time, and loans against what players own",
+  "category": "Economy",
+  "description": "Every branch holds its own account: money in Valentine is not money in Saint Denis. Players deposit, withdraw, transfer, send wires that arrive later and rent safe deposit boxes. They borrow against collateral (horses, wagons, houses, shops, or cash held by the bank), payments and interest are taken automatically, and a missed payment counts down on their bank screen before what they put up is taken. An admin sets up what counts as collateral from the bank menu. Every fee and all loan interest lands in one ledger.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Adding a branch",
+      "file": "docs/help/branches.md"
+    },
+    {
+      "title": "Loans and collateral",
+      "file": "docs/help/loans.md"
+    },
+    {
+      "title": "The ledger",
+      "file": "docs/help/treasury.md"
+    },
+    {
+      "title": "Accounts, loans and the ledger in /poggy",
+      "file": "docs/help/panels.md"
+    },
+    {
+      "title": "The treasury and job accounts",
+      "file": "docs/help/job-accounts.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/bankadjust",
+      "who": "Admins",
+      "description": "Adds to or takes from a player's account at one branch, with a reason. The player is told, and it is logged to the admin webhook. A negative amount that the account cannot cover is refused. Also works from the server console, and from /poggy: Accounts & boxes, Accounts, Adjust balance on the account's row.",
+      "usage": "/bankadjust <serverId> <branch> <amount> [reason]",
+      "examples": [
+        "/bankadjust 12 Valentine 250 Refund for lost wagon",
+        "/bankadjust 12 SaintDenis -50 Duplicate deposit"
+      ]
+    },
+    {
+      "command": "/bankwires",
+      "who": "Admins",
+      "description": "Shows how many wires are in transit and prints up to 50 of them to the server console. With 'recall <id>' the wire is returned to its sender. Also works from the server console.",
+      "usage": "/bankwires [recall <id>]",
+      "examples": [
+        "/bankwires",
+        "/bankwires recall 37"
+      ]
+    },
+    {
+      "command": "/bankledger",
+      "who": "Admins",
+      "description": "Shows the ledger's balance, or adds to it (a minus takes from it) with a reason. It becomes a line in the ledger and is logged to the admin webhook. Also works from the server console, from the bank menu (Treasury tab) and from /poggy: Ledger, Adjust the ledger. Needs the ledger module on.",
+      "usage": "/bankledger [amount] [reason]",
+      "examples": [
+        "/bankledger",
+        "/bankledger 500 start-up money",
+        "/bankledger -120 refund for a wrong fee"
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "general",
+      "label": "General",
+      "icon": "sliders"
+    },
+    {
+      "id": "accounts",
+      "label": "Accounts & boxes",
+      "icon": "coins"
+    },
+    {
+      "id": "access",
+      "label": "Access & permissions",
+      "icon": "shield"
+    },
+    {
+      "id": "locations",
+      "label": "Locations",
+      "icon": "map"
+    },
+    {
+      "id": "loans",
+      "label": "Wires & loans",
+      "icon": "clipboard"
+    },
+    {
+      "id": "treasury",
+      "label": "Ledger",
+      "icon": "box"
+    },
+    {
+      "id": "notifications",
+      "label": "Notifications & Discord",
+      "icon": "bell"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "globe"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "icon": "cog"
+    }
+  ],
+  "panels": [
+    {
+      "id": "accounts",
+      "label": "Accounts",
+      "tab": "accounts",
+      "export": "HubPanel",
+      "itemLabel": "account",
+      "tooltip": "Every account at every branch: owner, branch, balance, when it was opened and last used. Open a row for its transactions (newest first). Adjust balance adds or takes with a reason through the same path as /bankadjust: the player is told, it goes in the account's history and the admin webhook. Changes apply at once."
+    },
+    {
+      "id": "safeboxes",
+      "label": "Safe deposit boxes",
+      "tab": "accounts",
+      "export": "HubPanel",
+      "itemLabel": "box",
+      "tooltip": "Every safe deposit box: the ones bought up and those of every account holder at a branch with boxes. Contents on a row shows what is inside and lets staff add or remove items."
+    },
+    {
+      "id": "loans",
+      "label": "Loans",
+      "tab": "loans",
+      "export": "HubPanel",
+      "itemLabel": "loan",
+      "tooltip": "Every loan: borrower, branch, what was lent and what is still owed, the next payment and its status. Open a row for its payments and what was put up against it. Cancel a loan with no payments yet, seize the collateral of a defaulted loan, write a loan off, or return a seized item from the loan's row. Collect due payments now runs the payment check straight away."
+    },
+    {
+      "id": "treasury",
+      "label": "Ledger",
+      "tab": "treasury",
+      "export": "HubPanel",
+      "itemLabel": "kind",
+      "tooltip": "The ledger's balance, and what came in by kind over the last 7 and 30 days. Open a row for that kind's lines. Adjust the ledger is /bankledger. Needs the ledger module on."
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger lines",
+      "tab": "treasury",
+      "export": "HubPanel",
+      "itemLabel": "entry",
+      "tooltip": "The newest lines of the ledger: every fee, levy, loan interest payment and adjustment. Read-only."
+    }
+  ],
+  "settings": {
+    "Config.Modules": {
+      "label": "Modules",
+      "tab": "general",
+      "tooltip": "Switch whole parts of the bank on or off. The basic bank (accounts, deposits, withdrawals, transfers, wires) is always on."
+    },
+    "Config.Modules.*": {
+      "tab": "general"
+    },
+    "Config.Modules.loans": {
+      "label": "Loans",
+      "tooltip": "Loans against collateral, with payments and interest taken automatically. Players apply at the counter; staff can issue them by hand."
+    },
+    "Config.Modules.safebox": {
+      "label": "Safe deposit boxes",
+      "tooltip": "A storage box per character at each branch that offers one, in your framework's inventory."
+    },
+    "Config.Modules.treasury": {
+      "label": "Ledger",
+      "tooltip": "Every fee, levy and all loan interest is paid into one ledger an admin can read (bank menu, Treasury tab). When off, that money simply leaves the game."
+    },
+    "Config.debug": {
+      "label": "Debug output",
+      "tooltip": "Prints extra lines to the server console. Leave off on a live server.",
+      "tab": "advanced",
+      "group": "Diagnostics",
+      "advanced": true
+    },
+    "Config.currency": {
+      "label": "Currency symbol",
+      "tooltip": "Shown before every amount in the bank and in messages.",
+      "tab": "general",
+      "group": "Display"
+    },
+    "Config.HistoryPageSize": {
+      "label": "Statement rows per page",
+      "tooltip": "How many rows the statement tab shows at a time.",
+      "tab": "general",
+      "group": "Display",
+      "min": 10,
+      "max": 200,
+      "step": 5
+    },
+    "Config.openKey": {
+      "label": "Open key",
+      "tooltip": "The key that opens the bank at a counter.",
+      "tab": "general",
+      "group": "Counter",
+      "options": [
+        {
+          "value": "G",
+          "label": "G"
+        },
+        {
+          "value": "E",
+          "label": "E"
+        },
+        {
+          "value": "F",
+          "label": "F"
+        },
+        {
+          "value": "B",
+          "label": "B"
+        },
+        {
+          "value": "H",
+          "label": "H"
+        },
+        {
+          "value": "I",
+          "label": "I"
+        },
+        {
+          "value": "X",
+          "label": "X"
+        },
+        {
+          "value": "ENTER",
+          "label": "ENTER"
+        }
+      ]
+    },
+    "Config.interactionDistance": {
+      "label": "Counter distance",
+      "tooltip": "How close a player must stand to a counter for the prompt to show.",
+      "tab": "general",
+      "group": "Counter",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.HomeBranch": {
+      "label": "Home branch",
+      "tooltip": "Where money lands when another script pays 'the bank' without naming a branch (wages, sales). A charge the home branch cannot cover is taken from the other branches, largest first.",
+      "tab": "general",
+      "group": "Home branch",
+      "options": [
+        {
+          "value": "last",
+          "label": "Last branch used at a counter"
+        },
+        {
+          "value": "first",
+          "label": "First account opened"
+        }
+      ]
+    },
+    "Config.MirrorFrameworkBank": {
+      "label": "Keep framework bank in step",
+      "tooltip": "On RSG and QBR the framework has its own bank balance. When on, it is kept equal to the character's total across branches, and a change made directly to it is applied to the home branch on next load and logged. No effect on VORP.",
+      "tab": "general",
+      "group": "Home branch",
+      "advanced": true
+    },
+    "Config.BlipSprite": {
+      "label": "Branch blip sprite",
+      "tooltip": "The map blip for every branch, as a sprite hash number. A branch can set its own with blipSprite.",
+      "tab": "locations",
+      "group": "Map blips",
+      "advanced": true
+    },
+    "Config.Wires": {
+      "label": "Wires",
+      "tab": "loans",
+      "tooltip": "Money sent to another branch, your own or another character's. It leaves at once and arrives later."
+    },
+    "Config.Wires.*": {
+      "tab": "loans"
+    },
+    "Config.Wires.enabled": {
+      "label": "Wires allowed",
+      "tooltip": "When off, players cannot send wires."
+    },
+    "Config.Wires.hours": {
+      "label": "Time in transit",
+      "tooltip": "Real hours before a wire arrives. Until then the money cannot be spent. 0 makes wires instant.",
+      "min": 0,
+      "max": 48,
+      "step": 0.25,
+      "unit": "hours"
+    },
+    "Config.Wires.feePct": {
+      "label": "Fee",
+      "tooltip": "Percent of the amount sent. It goes to the ledger when that is on.",
+      "min": 0,
+      "max": 50,
+      "step": 0.25,
+      "unit": "%"
+    },
+    "Config.Wires.feeMin": {
+      "label": "Smallest fee",
+      "tooltip": "The fee is never less than this.",
+      "min": 0,
+      "max": 100,
+      "step": 0.05,
+      "unit": "$"
+    },
+    "Config.Wires.minimum": {
+      "label": "Smallest wire",
+      "tooltip": "The smallest amount that can be wired.",
+      "min": 0.01,
+      "max": 1000,
+      "step": 0.25,
+      "unit": "$"
+    },
+    "Config.Transfers": {
+      "label": "Transfers",
+      "tab": "loans",
+      "tooltip": "Money sent to another character at the same branch. Arrives at once."
+    },
+    "Config.Transfers.*": {
+      "tab": "loans"
+    },
+    "Config.Transfers.enabled": {
+      "label": "Transfers allowed",
+      "tooltip": "When off, players cannot transfer to each other."
+    },
+    "Config.Transfers.feePct": {
+      "label": "Fee",
+      "tooltip": "Percent of the amount sent. It goes to the ledger when that is on.",
+      "min": 0,
+      "max": 50,
+      "step": 0.25,
+      "unit": "%"
+    },
+    "Config.Transfers.feeMin": {
+      "label": "Smallest fee",
+      "tooltip": "The fee is never less than this.",
+      "min": 0,
+      "max": 100,
+      "step": 0.05,
+      "unit": "$"
+    },
+    "Config.Transfers.minimum": {
+      "label": "Smallest transfer",
+      "tooltip": "The smallest amount that can be transferred.",
+      "min": 0.01,
+      "max": 1000,
+      "step": 0.25,
+      "unit": "$"
+    },
+    "Config.Withdrawals": {
+      "label": "Withdrawals",
+      "tab": "loans",
+      "tooltip": "The smallest amount the counter pays out."
+    },
+    "Config.Withdrawals.*": {
+      "tab": "loans"
+    },
+    "Config.Withdrawals.minimum": {
+      "label": "Smallest withdrawal",
+      "tooltip": "The smallest amount that can be taken out at the counter.",
+      "min": 0.01,
+      "max": 1000,
+      "step": 0.25,
+      "unit": "$"
+    },
+    "Config.Jobs": {
+      "label": "Bank staff",
+      "tab": "access",
+      "tooltip": "Which jobs work at the bank. Admins can always do everything."
+    },
+    "Config.Jobs.*": {
+      "tab": "access"
+    },
+    "Config.Jobs.banker": {
+      "label": "Banker",
+      "tooltip": "Staff who may open the Loans Desk in the bank menu: issue loans by hand, look up borrowers, cancel loans. Admins always may."
+    },
+    "Config.Jobs.banker.jobs": {
+      "label": "Jobs",
+      "tooltip": "Job names that count as bankers. Exact names from your framework.",
+      "picker": "job"
+    },
+    "Config.Jobs.banker.minGrade": {
+      "label": "Lowest grade",
+      "tooltip": "The lowest job grade that may open the Loans Desk.",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.Jobs.manager": {
+      "label": "Manager",
+      "tooltip": "Opens the admin ledger: every account, and balance adjustments with a reason."
+    },
+    "Config.Jobs.manager.jobs": {
+      "label": "Jobs",
+      "tooltip": "Job names that count as bank managers.",
+      "picker": "job"
+    },
+    "Config.Jobs.manager.minGrade": {
+      "label": "Lowest grade",
+      "tooltip": "The lowest job grade that may open the admin ledger.",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.Jobs.records": {
+      "label": "Records (the law)",
+      "tooltip": "Who may open the Records tab at any bank: look a person up and read their loans, what they put up, and who holds it now. Read only. Bank staff and admins always may."
+    },
+    "Config.Jobs.records.jobs": {
+      "label": "Jobs",
+      "tooltip": "Job names that may read bank records, such as your law jobs.",
+      "picker": "job"
+    },
+    "Config.Jobs.records.minGrade": {
+      "label": "Lowest grade",
+      "tooltip": "The lowest job grade that may read bank records.",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.Webhooks": {
+      "label": "Discord",
+      "tab": "notifications",
+      "tooltip": "Discord webhook URLs for logs. Leave empty for none. Only discord.com webhooks are accepted."
+    },
+    "Config.Webhooks.*": {
+      "tab": "notifications",
+      "picker": "webhook",
+      "placeholder": "https://discord.com/api/webhooks/..."
+    },
+    "Config.Webhooks.transactions": {
+      "label": "Transactions",
+      "tooltip": "Deposits, withdrawals, transfers and wires."
+    },
+    "Config.Webhooks.admin": {
+      "label": "Admin",
+      "tooltip": "Balance adjustments by admins and managers."
+    },
+    "Config.Webhooks.loans": {
+      "label": "Loans",
+      "tooltip": "Loans issued, paid, missed and defaulted; collateral seized and returned."
+    },
+    "Config.Loans": {
+      "label": "Loans",
+      "tab": "loans",
+      "tooltip": "Only used when the Loans module is on."
+    },
+    "Config.Loans.*": {
+      "tab": "loans"
+    },
+    "Config.Loans.maxAmount": {
+      "label": "Largest loan",
+      "tooltip": "The most the bank lends in one loan, at the counter or from the Loans Desk.",
+      "min": 0,
+      "max": 1000000,
+      "step": 50,
+      "unit": "$"
+    },
+    "Config.Loans.maxPerCharacter": {
+      "label": "Loans per character",
+      "tooltip": "How many open loans one character may hold at once.",
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    "Config.Loans.interest": {
+      "label": "How interest is charged",
+      "tooltip": "periodic: on every payment day the rate is applied to what is still owed and added to that payment, so paying early costs less. flat: the rate is applied once to the whole loan when it is issued. Loans already issued keep the way they were made.",
+      "options": [
+        {
+          "value": "periodic",
+          "label": "On each payment, on what is still owed"
+        },
+        {
+          "value": "flat",
+          "label": "Once, on the whole loan"
+        }
+      ]
+    },
+    "Config.Loans.baseRatePct": {
+      "label": "Base rate",
+      "tooltip": "The rate at the counter for a borrower with the starting credit score, and the starting rate at the Loans Desk. A better or worse score moves it. Per payment with periodic interest, once with flat.",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Loans.minRatePct": {
+      "label": "Lowest rate",
+      "tooltip": "A banker cannot offer a rate below this.",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Loans.maxRatePct": {
+      "label": "Highest rate",
+      "tooltip": "A banker cannot offer a rate above this.",
+      "min": 0,
+      "max": 200,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Loans.termOptions": {
+      "label": "Number of payments",
+      "tooltip": "The choices a banker has for how many payments a loan is split into."
+    },
+    "Config.Loans.graceDays": {
+      "label": "Grace period",
+      "tooltip": "A payment that cannot be taken is retried for this many real days. All that time the borrower's bank screen warns them how many days are left before the loan defaults and what they put up is taken. 0 defaults at once.",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "days"
+    },
+    "Config.Loans.sweepMinutes": {
+      "label": "Payment check interval",
+      "tooltip": "How often the server looks for payments that are due.",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "unit": "minutes",
+      "advanced": true
+    },
+    "Config.Loans.commissionPct": {
+      "label": "Banker commission",
+      "tooltip": "The staff member who issued a loan earns this share of its interest, paid into their account as each payment lands. 0 for none. Loans players take out themselves pay no commission.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Loans.earlyRepayForgivesInterest": {
+      "label": "Early repayment forgives interest",
+      "tooltip": "Flat interest only: on, paying the loan off early forgives the interest not yet reached. Periodic interest never charges it in the first place.",
+      "advanced": true
+    },
+    "Config.Loans.credit": {
+      "label": "Credit score"
+    },
+    "Config.Loans.credit.enabled": {
+      "label": "Keep a credit score",
+      "tooltip": "Each character earns a score with the bank. A better score lowers their rate at the counter and raises what the bank lends against their property. Off, everyone gets the base rate and the usual share."
+    },
+    "Config.Loans.credit.startScore": {
+      "label": "Starting score",
+      "tooltip": "The score of someone the bank has never lent to. At this score they get the base rate and each collateral type's usual share.",
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    "Config.Loans.credit.minScore": {
+      "label": "Lowest score",
+      "tooltip": "The score cannot fall below this. At this score a borrower pays the worst rate.",
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    "Config.Loans.credit.maxScore": {
+      "label": "Highest score",
+      "tooltip": "The score cannot rise above this. At this score a borrower pays the best rate.",
+      "min": 1,
+      "max": 1000,
+      "step": 10
+    },
+    "Config.Loans.credit.onTimePayment": {
+      "label": "Points for a payment on time",
+      "tooltip": "Added each time a payment is taken on its day without being missed first.",
+      "min": 0,
+      "max": 500,
+      "step": 1
+    },
+    "Config.Loans.credit.loanPaidOff": {
+      "label": "Points for paying a loan off",
+      "tooltip": "Added when a loan is paid in full.",
+      "min": 0,
+      "max": 500,
+      "step": 1
+    },
+    "Config.Loans.credit.missedPayment": {
+      "label": "Points for a missed payment",
+      "tooltip": "A negative number: taken off when a payment cannot be taken on its day.",
+      "min": -500,
+      "max": 0,
+      "step": 1
+    },
+    "Config.Loans.credit.loanDefaulted": {
+      "label": "Points for a default",
+      "tooltip": "A negative number: taken off when a loan defaults.",
+      "min": -1000,
+      "max": 0,
+      "step": 1
+    },
+    "Config.Loans.credit.minLoanAmount": {
+      "label": "Smallest loan that counts",
+      "tooltip": "A loan smaller than this never changes a score, so a score cannot be built with token loans.",
+      "min": 0,
+      "max": 1000000,
+      "step": 10,
+      "unit": "$"
+    },
+    "Config.Loans.credit.minLoanDays": {
+      "label": "A pay-off counts after",
+      "tooltip": "A loan paid off sooner than this many real days after it was taken earns no points, so a score cannot be built by borrowing and repaying the same day. The player is told when this happens. Set 0 to make every pay-off count.",
+      "min": 0,
+      "max": 365,
+      "step": 1,
+      "unit": "days"
+    },
+    "Config.Loans.credit.bestRatePct": {
+      "label": "Rate at the best score",
+      "tooltip": "The rate a borrower with the highest score gets at the counter. Scores in between get a rate in between.",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Loans.credit.worstRatePct": {
+      "label": "Rate at the worst score",
+      "tooltip": "The rate a borrower with the lowest score gets at the counter.",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Loans.selfService": {
+      "label": "Players apply at the counter"
+    },
+    "Config.Loans.selfService.enabled": {
+      "label": "Allowed",
+      "tooltip": "Players open the Loans tab at a bank, choose what to put up and borrow against it on the spot, at the rate their credit score earns. Nothing staff need to do."
+    },
+    "Config.Loans.selfService.maxUnsecured": {
+      "label": "Borrowing with nothing put up",
+      "tooltip": "How much a player may borrow at the counter beyond what their collateral covers. 0 means collateral is always required.",
+      "min": 0,
+      "max": 1000000,
+      "step": 10,
+      "unit": "$"
+    },
+    "Config.Loans.staff": {
+      "label": "Staff issue loans"
+    },
+    "Config.Loans.staff.enabled": {
+      "label": "Allowed",
+      "tooltip": "The Loans Desk tab in the bank menu, for the banker jobs and admins: issue a loan to any character by hand, with or without collateral, at any rate between the lowest and highest."
+    },
+    "Config.Collateral": {
+      "label": "Collateral",
+      "tab": "loans",
+      "tooltip": "The rules for everything put up against a loan. The collateral types themselves (horses, wagons, houses...) are made in game: bank menu, Collateral tab, admins only."
+    },
+    "Config.Collateral.*": {
+      "tab": "loans"
+    },
+    "Config.Collateral.onDefault": {
+      "label": "When a loan defaults",
+      "tooltip": "confirm: what was put up waits at the Loans Desk until staff press Seize. auto: the bank takes it by itself the moment the grace period runs out.",
+      "options": [
+        {
+          "value": "confirm",
+          "label": "Staff confirm each seizure"
+        },
+        {
+          "value": "auto",
+          "label": "Taken automatically"
+        }
+      ]
+    },
+    "Config.Collateral.minGrade": {
+      "label": "Banker grade to seize",
+      "tooltip": "The banker grade needed to seize or return collateral and to write a loan off. Admins always may.",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "tab": "access"
+    },
+    "Config.Collateral.lien": {
+      "label": "Liens",
+      "tooltip": "What the bank does when something put up for a loan is traded away, sold or deleted. The bank cannot stop another script's trade, so the debt follows the thing."
+    },
+    "Config.Collateral.lien.enabled": {
+      "label": "Watch what was put up",
+      "tooltip": "On: the bank checks, every sweep, that everything put up still belongs to its borrower, and calls the loan in when it does not. Off: nothing is checked, and a thing traded away simply cannot be taken."
+    },
+    "Config.Collateral.lien.graceDays": {
+      "label": "Days to settle",
+      "tooltip": "How long the borrower has to pay the loan off or get the thing back before the loan defaults.",
+      "min": 0,
+      "max": 60,
+      "step": 1
+    },
+    "Config.Collateral.lien.freeze": {
+      "label": "Freeze the borrower's accounts",
+      "tooltip": "On: while a loan of theirs is called in, the borrower can pay in but cannot withdraw, transfer, wire or borrow."
+    },
+    "Config.Collateral.lien.takeFromHolder": {
+      "label": "Take it from the new holder",
+      "tooltip": "On: when the loan defaults the bank takes the thing from whoever holds it now, even a player who bought it fairly. Off: the bank takes nothing it cannot find with the borrower; the debt, the freeze and the fall in their standing remain."
+    },
+    "Config.Collateral.lien.holderCanPay": {
+      "label": "The new holder may pay the lien off",
+      "tooltip": "On: whoever now holds the thing can pay at any bank (the smaller of what is owed and what was lent against it) and keep it, free of the loan."
+    },
+    "Config.ShopBuyback": {
+      "label": "Buying shops back",
+      "tab": "loans",
+      "tooltip": "The bank buys a Poggy Markets shop back from its owner. Off until you switch it on. Needs Poggy Markets 1.9.0 or newer."
+    },
+    "Config.ShopBuyback.enabled": {
+      "label": "The bank buys shops",
+      "tooltip": "On: a shop owner can ask at any counter for an offer, wait for it, and sell. The money goes into their account; a storefront goes back on sale and a shop founded with a deed is closed. With the ledger on, the money comes out of it. A shop put up against a loan, or repossessed, cannot be sold.",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.waitHours": {
+      "label": "Time to make an offer",
+      "tooltip": "How long the bank takes to answer after the owner asks. 0 answers at once.",
+      "min": 0,
+      "max": 720,
+      "step": 1,
+      "unit": "h",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.offerDays": {
+      "label": "Offer stays open",
+      "tooltip": "Days the owner has to accept before the offer lapses and they must ask again.",
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "days",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.earlyCutPercent": {
+      "label": "Taken off the price paid",
+      "tooltip": "The offer starts from what the owner paid for the shop, less this share. When nothing was recorded, the shop's price in Poggy Markets is used; a shop founded with a deed starts from nothing.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.minDays": {
+      "label": "Owned this long before sales count",
+      "tooltip": "A shop owned for fewer days is worth only the price paid less the cut, plus its stock and ledger.",
+      "min": 0,
+      "max": 365,
+      "step": 1,
+      "unit": "days",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.windowDays": {
+      "label": "Sales read this far back",
+      "tooltip": "The days of sales the bank looks at. Sales from before the present owner never count.",
+      "min": 7,
+      "max": 365,
+      "step": 1,
+      "unit": "days",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.minSaleDays": {
+      "label": "Days with sales needed",
+      "tooltip": "The shop must have sold on at least this many separate days in that time, or its sales add nothing.",
+      "min": 1,
+      "max": 365,
+      "step": 1,
+      "unit": "days",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.weeksOfSales": {
+      "label": "Weeks of sales added",
+      "tooltip": "The bank adds this many weeks of the shop's average weekly sales to its offer.",
+      "min": 0,
+      "max": 104,
+      "step": 1,
+      "unit": "weeks",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.capPercent": {
+      "label": "Most the sales can add",
+      "tooltip": "The sales part is never more than this share of what was paid for the shop. Does not apply to a shop with no price.",
+      "min": 0,
+      "max": 1000,
+      "step": 10,
+      "unit": "%",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.customerSharePercent": {
+      "label": "Most one customer counts",
+      "tooltip": "No one customer counts for more than this share of the shop's sales to players, so two friends trading back and forth do not make a business. What the owner and staff buy never counts.",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.countGhostSales": {
+      "label": "Ghost buyers count",
+      "tooltip": "On: sales to Poggy Markets' ghost buyers count as sales. Off: only what players bought.",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.stockPercent": {
+      "label": "Paid for stock left in the shop",
+      "tooltip": "The bank pays this share of what Poggy Markets' stores pay for each item left on the shelves and in sold items (half a store's selling price when no store buys it). Items no store trades are worth nothing. Counted when the owner accepts, not when they ask.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.maxOffer": {
+      "label": "Largest offer",
+      "tooltip": "The most the bank offers for a shop before its stock and ledger are added. 0 = no limit.",
+      "min": 0,
+      "max": 10000000,
+      "step": 100,
+      "unit": "$",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.setResalePrice": {
+      "label": "Set a new sale price",
+      "tooltip": "On: a storefront the bank bought goes back on sale for what the bank gave for the shop and the stock left on its shelves, plus the markup below. That stock stays in the shop for the buyer. Off: it goes back on sale at its usual price in Poggy Markets.",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.resaleMarkupPercent": {
+      "label": "Markup on resale",
+      "tooltip": "Added to what the bank gave when it sets the new sale price. 25 with a 20% cut puts an unchanged shop back at the price its owner paid.",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "unit": "%",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.deedPrice": {
+      "label": "What a shop deed costs",
+      "tooltip": "A shop founded with a deed has no purchase price. The bank treats this as the price paid for such a shop. 0 = it cost nothing, so the offer is only its sales, stock and ledger.",
+      "min": 0,
+      "max": 10000000,
+      "step": 50,
+      "unit": "$",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.countSlotUpgrades": {
+      "label": "Storage upgrades count as paid",
+      "tooltip": "On: what the owner spent on extra storage slots is added to the price paid.",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.ShopBuyback.minShopValue": {
+      "label": "Least a shop is worth",
+      "tooltip": "The least the bank offers for the shop itself, whatever was paid for it. Sales, stock and the ledger are added on top.",
+      "min": 0,
+      "max": 10000000,
+      "step": 50,
+      "unit": "$",
+      "tab": "loans",
+      "group": "Buying shops back"
+    },
+    "Config.Collateral.connectMarkets": {
+      "label": "Connect Poggy Markets shops",
+      "tooltip": "When Poggy Markets is running, its player shops become collateral by themselves: the bank makes a Shop type once and repossesses through Poggy Markets. Off, the bank never makes it. A type already made stays until you switch it off in the Collateral tab."
+    },
+    "Config.Collateral.connectMarketsPercent": {
+      "label": "Share lent against a shop",
+      "tooltip": "The percent of a shop's price the bank lends when it makes the Shop type. After that, change it in the Collateral tab.",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Collateral.priceCacheMinutes": {
+      "label": "Re-read price lists every",
+      "tooltip": "How long a price list read from another script's config is kept before it is read again.",
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "unit": "minutes",
+      "tab": "advanced"
+    },
+    "Config.Collateral.cash": {
+      "label": "Cash as collateral"
+    },
+    "Config.Collateral.cash.enabled": {
+      "label": "Allowed",
+      "tooltip": "A borrower may put up cash from their account at that branch. It is held by the bank: they can see it but not spend it. It comes back when the loan is paid; on default the bank keeps what is owed and returns the rest."
+    },
+    "Config.Collateral.cash.percent": {
+      "label": "Share of held cash lent",
+      "tooltip": "100 means holding $10,000 lets them borrow up to $10,000.",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Treasury": {
+      "label": "Ledger",
+      "tab": "treasury",
+      "tooltip": "Only used when the Ledger module is on."
+    },
+    "Config.Treasury.*": {
+      "tab": "treasury"
+    },
+    "Config.Treasury.Collect": {
+      "label": "Fees collected",
+      "tooltip": "Which kinds of income are paid into the ledger. A kind switched off simply leaves the game, as it would with the ledger off."
+    },
+    "Config.Treasury.Collect.sales_tax": {
+      "label": "Sales tax"
+    },
+    "Config.Treasury.Collect.listing_fee": {
+      "label": "Listing fees"
+    },
+    "Config.Treasury.Collect.shop_tax": {
+      "label": "Shop tax"
+    },
+    "Config.Treasury.Collect.shipping_fee": {
+      "label": "Shipping fees"
+    },
+    "Config.Treasury.Collect.withdrawal_levy": {
+      "label": "Withdrawal levy"
+    },
+    "Config.Treasury.Collect.transfer_fee": {
+      "label": "Transfer fees"
+    },
+    "Config.Treasury.Collect.wire_fee": {
+      "label": "Wire fees"
+    },
+    "Config.Treasury.Collect.loan_interest": {
+      "label": "Loan interest"
+    },
+    "Config.Treasury.Collect.fine": {
+      "label": "Fines"
+    },
+    "PB.Locale": {
+      "label": "Messages",
+      "tab": "text",
+      "tooltip": "Every message players see. %s is replaced by an amount, a name or a branch: keep the same count of %s."
+    },
+    "PB.Locale.*": {
+      "tab": "text"
+    },
+    "PB.Locale.open_bank": {
+      "group": "Prompts"
+    },
+    "PB.Locale.bank_closed": {
+      "group": "Prompts"
+    },
+    "PB.Locale.account_opened": {
+      "group": "Accounts"
+    },
+    "PB.Locale.deposited": {
+      "group": "Accounts"
+    },
+    "PB.Locale.withdrew": {
+      "group": "Accounts"
+    },
+    "PB.Locale.withdrew_levy": {
+      "group": "Accounts"
+    },
+    "PB.Locale.not_enough_cash": {
+      "group": "Accounts"
+    },
+    "PB.Locale.not_enough_balance": {
+      "group": "Accounts"
+    },
+    "PB.Locale.invalid_amount": {
+      "group": "Accounts"
+    },
+    "PB.Locale.minimum_amount": {
+      "group": "Accounts"
+    },
+    "PB.Locale.no_account_here": {
+      "group": "Accounts"
+    },
+    "PB.Locale.transaction_failed": {
+      "group": "Accounts"
+    },
+    "PB.Locale.transferred": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.received_transfer": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.wire_sent": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.wire_arrived": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.wire_cancelled": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.wire_not_pending": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.recipient_not_found": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.recipient_no_account": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.cannot_pay_self": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.wires_disabled": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.same_branch_wire": {
+      "group": "Transfers and wires"
+    },
+    "PB.Locale.safebox_opened": {
+      "group": "Safe deposit boxes"
+    },
+    "PB.Locale.safebox_none": {
+      "group": "Safe deposit boxes"
+    },
+    "PB.Locale.safebox_upgraded": {
+      "group": "Safe deposit boxes"
+    },
+    "PB.Locale.safebox_max": {
+      "group": "Safe deposit boxes"
+    },
+    "PB.Locale.loan_issued": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_issued_banker": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_payment_taken": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_payment_missed": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_defaulted": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_paid": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_repaid": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_too_large": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_too_many": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_bad_rate": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_not_found": {
+      "group": "Loans"
+    },
+    "PB.Locale.loan_no_funds": {
+      "group": "Loans"
+    },
+    "PB.Locale.commission_paid": {
+      "group": "Loans"
+    },
+    "PB.Locale.restored": {
+      "group": "Loans"
+    },
+    "PB.Locale.no_permission": {
+      "group": "Loans"
+    },
+    "PB.Locale.admin_adjusted": {
+      "group": "Admin adjustments"
+    },
+    "PB.Locale.admin_notified": {
+      "group": "Admin adjustments"
+    },
+    "PB.Locale.treasury_no_funds": {
+      "group": "Treasury"
+    },
+    "Config.Treasury.label": {
+      "label": "Name",
+      "tooltip": "Shown on the admin's Treasury tab in the bank menu."
+    },
+    "Config.Treasury.lendFromLedger": {
+      "label": "Lend from the ledger",
+      "tooltip": "On: a loan's principal is paid out of the ledger and comes back into it as the borrower repays, so the bank can only lend what it holds. Off: principal is created when a loan is issued and removed as it is repaid; only the interest reaches the ledger."
+    },
+    "Config.Treasury.keepDays": {
+      "label": "Keep ledger lines for",
+      "tooltip": "Older lines are cleared. The balance is not affected. 0 keeps them for ever.",
+      "min": 0,
+      "max": 3650,
+      "step": 1,
+      "unit": "days",
+      "tab": "advanced"
+    },
+    "Config.Withdrawals.levyPct": {
+      "label": "Withdrawal levy",
+      "tooltip": "A percent taken on top of every withdrawal. It goes to the ledger when that is on. 0 for none.",
+      "min": 0,
+      "max": 50,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "PB.Locale.loan_written_off": {},
+    "PB.Locale.loan_over_collateral": {},
+    "PB.Locale.collateral_gone": {},
+    "PB.Locale.collateral_pledged": {},
+    "PB.Locale.collateral_no_value": {},
+    "PB.Locale.collateral_none": {},
+    "PB.Locale.collateral_taken": {},
+    "PB.Locale.collateral_seized_staff": {},
+    "PB.Locale.collateral_type_in_use": {},
+    "PB.Locale.reason_needed": {},
+    "Config.JobAccounts": {
+      "label": "Job accounts",
+      "tab": "accounts",
+      "tooltip": "Accounts that belong to a job. Its members open them at any counter, on the Job Accounts tab."
+    },
+    "Config.Jobs.treasurer": {
+      "label": "Treasurer",
+      "tooltip": "Jobs that may open the Treasury tab at the bank: see what the treasury and every job account holds, move money between them, open job accounts and set their ranks and daily limit. Not for a job they hold themselves. Empty means admins only."
+    },
+    "Config.Jobs.treasurer.jobs": {
+      "label": "Jobs",
+      "tooltip": "Job names that run the treasury. Empty means admins only.",
+      "picker": "job"
+    },
+    "Config.Jobs.treasurer.minGrade": {
+      "label": "Lowest grade",
+      "tooltip": "The lowest job grade that may open the Treasury tab.",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.JobAccounts.treasurerDailyLimit": {
+      "label": "Treasurer's daily limit",
+      "tab": "accounts",
+      "tooltip": "The most one treasurer (not an admin) may move out of the treasury into job accounts in 24 hours. 0 means no limit.",
+      "min": 0,
+      "max": 10000000,
+      "step": 1,
+      "unit": "$"
+    }
+  },
+  "lists": {
+    "Config.Branches": {
+      "label": "Branches",
+      "itemLabel": "branch",
+      "tab": "locations",
+      "kind": "map",
+      "tooltip": "Each key is the branch id. Never rename it once players have accounts there: accounts, safe boxes and wires are keyed on it. The label can change freely.",
+      "titleField": "label",
+      "subtitleField": "hours",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "blip",
+          "label": "Blip"
+        },
+        {
+          "field": "safebox.enabled",
+          "label": "Safe boxes"
+        }
+      ],
+      "search": [
+        "label"
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown on the prompt, the blip and in the bank."
+        },
+        "coords": {
+          "label": "Counter position",
+          "tooltip": "Where players stand to open the bank.",
+          "picker": "coords"
+        },
+        "heading": {
+          "label": "Heading",
+          "tooltip": "Used for the clerk if the clerk sets no heading.",
+          "picker": "heading"
+        },
+        "npc": {
+          "label": "Clerk"
+        },
+        "npc.model": {
+          "label": "Clerk model",
+          "tooltip": "Ped model behind the counter. An unknown model falls back to S_M_M_BankClerk_01."
+        },
+        "npc.coords": {
+          "label": "Clerk position",
+          "picker": "coords"
+        },
+        "npc.heading": {
+          "label": "Clerk heading",
+          "picker": "heading"
+        },
+        "blip": {
+          "label": "Show on map",
+          "tooltip": "Adds a map blip for this branch."
+        },
+        "hours": {
+          "label": "Opening hours",
+          "tooltip": "false = always open. Otherwise open and close in game hours; outside them the clerk leaves and the prompt says closed. A close earlier than open means overnight."
+        },
+        "hours.open": {
+          "label": "Opens at",
+          "min": 0,
+          "max": 23,
+          "step": 1,
+          "unit": "game hour"
+        },
+        "hours.close": {
+          "label": "Closes at",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "unit": "game hour"
+        },
+        "safebox": {
+          "label": "Safe deposit boxes"
+        },
+        "safebox.enabled": {
+          "label": "Offered here",
+          "tooltip": "Whether this branch has safe deposit boxes."
+        },
+        "safebox.slots": {
+          "label": "Starting slots",
+          "tooltip": "Slots every box here has until its owner buys more.",
+          "min": 1,
+          "max": 500,
+          "step": 1
+        },
+        "safebox.maxSlots": {
+          "label": "Largest box",
+          "tooltip": "The most slots a player can buy up to.",
+          "min": 1,
+          "max": 1000,
+          "step": 1
+        },
+        "safebox.slotPrice": {
+          "label": "Price per slot",
+          "tooltip": "Cash price of each extra slot.",
+          "min": 0,
+          "max": 10000,
+          "step": 0.5,
+          "unit": "$"
+        },
+        "safebox.weapons": {
+          "label": "Weapons allowed",
+          "tooltip": "Whether weapons can be stored in the box."
+        }
+      },
+      "template": {
+        "label": "New Bank",
+        "coords": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "heading": 0.0,
+        "npc": {
+          "model": "S_M_M_BankClerk_01",
+          "coords": {
+            "__type": "vec3",
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "heading": 0.0
+        },
+        "blip": true,
+        "hours": false,
+        "safebox": {
+          "enabled": true,
+          "slots": 10,
+          "maxSlots": 100,
+          "slotPrice": 10.0,
+          "weapons": true
+        }
+      }
+    },
+    "Config.Loans.schedules": {
+      "label": "Payment schedules",
+      "itemLabel": "schedule",
+      "tab": "loans",
+      "kind": "list",
+      "tooltip": "The schedules a borrower or staff can pick. Loans already issued keep the schedule key they were given, so do not rename a key that is in use.",
+      "titleField": "label",
+      "subtitleField": "days",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "key",
+          "label": "Key"
+        },
+        {
+          "field": "days",
+          "label": "Days"
+        }
+      ],
+      "fields": {
+        "key": {
+          "label": "Key",
+          "tooltip": "Stored on each loan. Short, no spaces."
+        },
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown when choosing."
+        },
+        "days": {
+          "label": "Days between payments",
+          "tooltip": "Real days.",
+          "min": 1,
+          "max": 365,
+          "step": 1,
+          "unit": "days"
+        }
+      },
+      "template": {
+        "key": "daily",
+        "label": "Daily",
+        "days": 1
+      }
+    },
+    "Config.JobAccounts.accounts": {
+      "label": "Job accounts",
+      "itemLabel": "job account",
+      "tab": "accounts",
+      "kind": "list",
+      "tooltip": "One account for a job, such as a newspaper or a saloon. Members use it at any counter. Set who may take money out and how much one member may take out a day. Admins and the treasurer job can also open accounts in game, on the bank's Treasury tab; for the same job, that one is used. Removing a row here closes the account; its money is kept and shows on the Treasury tab.",
+      "titleField": "label",
+      "subtitleField": "job",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "withdraw",
+          "label": "Withdraws from rank"
+        },
+        {
+          "field": "dailyLimit",
+          "label": "Daily limit"
+        }
+      ],
+      "search": [
+        "label",
+        "job"
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "tooltip": "The job's name, exactly as your framework has it. Do not change it once the account holds money: the balance is kept under this name.",
+          "picker": "job"
+        },
+        "label": {
+          "label": "Account name",
+          "tooltip": "Shown on the bank screen."
+        },
+        "view": {
+          "label": "Sees it from rank",
+          "tooltip": "The lowest rank that sees the account and may deposit. 0 means every rank.",
+          "min": 0,
+          "max": 99,
+          "step": 1
+        },
+        "withdraw": {
+          "label": "Withdraws from rank",
+          "tooltip": "The lowest rank that may take money out.",
+          "min": 0,
+          "max": 99,
+          "step": 1
+        },
+        "dailyLimit": {
+          "label": "Daily withdrawal limit",
+          "tooltip": "The most one member may take out in 24 hours. 0 means no limit.",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "unit": "$"
+        },
+        "noLimit": {
+          "label": "No limit from rank",
+          "tooltip": "The lowest rank the daily limit does not apply to, such as the owner. 99 means the limit applies to everyone.",
+          "min": 0,
+          "max": 99,
+          "step": 1
+        }
+      },
+      "template": {
+        "job": "newspaper",
+        "label": "The Tribune",
+        "view": 0,
+        "withdraw": 2,
+        "dailyLimit": 100,
+        "noLimit": 3
+      }
+    }
+  }
+}
