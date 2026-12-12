@@ -1,0 +1,1060 @@
+{
+  "label": "Poggy Screens",
+  "tagline": "Screens players place in the world: words, pictures and video with sound",
+  "category": "Roleplay",
+  "description": "Players put up a screen, give it slides (words, pictures, video with sound) and everyone nearby sees the same thing at the same moment. Staff can schedule shows that start at set times of day. Pictures and videos come from media packs you add to the server.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Placing and editing a screen",
+      "file": "docs/help/placing-and-editing.md"
+    },
+    {
+      "title": "Who can place, change and schedule",
+      "file": "docs/help/permissions.md"
+    },
+    {
+      "title": "Shows at set times",
+      "file": "docs/help/shows.md"
+    },
+    {
+      "title": "Media packs: adding pictures and videos",
+      "file": "docs/help/media-packs.md"
+    },
+    {
+      "title": "Rent: screens and spaces by the day",
+      "file": "docs/help/rent.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/screen",
+      "configPath": "Config.Command",
+      "who": "Everyone",
+      "description": "Opens the screens panel: place a new screen, edit the one beside you, find, bring or remove your screens, pay rent, open the gallery and put a picture or video on a new screen, set your own sound, and (those who may) upload a picture. The words after it are shortcuts for the same things. Who may place, change and schedule is set under Permissions; the server checks it on every action.",
+      "usage": "/screen [help | edit | new | place [s|m|l] [glow|lit] | say <words> | add text <words> | add picture <pack/name> [seconds] | add video <pack/name> [times] | clear | time <seconds> | lamp | range <metres> | size <s|m|l> | kind <glow|lit> | move | remove | media | info | rt <number|off> | sound <0-100|on|off> | show list | show add <pack/name> daily <HH:MM ...> | show add <pack/name> every <minutes> | show remove <number> | pack]",
+      "examples": [
+        "/screen",
+        "/screen place l lit",
+        "/screen say Saloon open tonight",
+        "/screen add video basics/last_train",
+        "/screen show add basics/last_train daily 18:00 21:00 notice 5",
+        "/screen sound 50"
+      ]
+    },
+    {
+      "command": "/screen pack",
+      "configPath": "Config.Command",
+      "who": "Admins, and the jobs and characters listed under Media",
+      "description": "Opens the pack maker: give a link to a picture and it becomes a picture screens can show, with no server restart. Needs the resource poggy_screens_pack_live. The server checks who is asking on every action.",
+      "usage": "/screen pack",
+      "examples": [
+        "/screen pack"
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "general",
+      "label": "General",
+      "icon": "sliders"
+    },
+    {
+      "id": "permissions",
+      "label": "Permissions",
+      "icon": "lock"
+    },
+    {
+      "id": "rent",
+      "label": "Rent",
+      "icon": "coins"
+    },
+    {
+      "id": "shows",
+      "label": "Shows",
+      "icon": "clock"
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "icon": "box"
+    },
+    {
+      "id": "look",
+      "label": "Look and sound",
+      "icon": "eye"
+    },
+    {
+      "id": "text",
+      "label": "Text",
+      "icon": "text"
+    }
+  ],
+  "settings": {
+    "Config.Command": {
+      "label": "Command",
+      "tooltip": "The chat command that places and edits screens, without the slash. Players type it as /screen by default.",
+      "tab": "general",
+      "group": "Command"
+    },
+    "Config.Debug": {
+      "label": "Debug output",
+      "tooltip": "Prints what the script is doing to the console. Leave off on a live server.",
+      "tab": "general",
+      "group": "Diagnostics",
+      "advanced": true
+    },
+    "Config.EditKey": {
+      "label": "Edit key",
+      "tooltip": "The key that opens the editor beside a screen you may change. G by default. This is the game's own code for the key.",
+      "tab": "general",
+      "group": "Command",
+      "advanced": true
+    },
+    "Config.Place.Who": {
+      "label": "Who may place screens",
+      "tooltip": "Everyone, only the jobs and characters listed below, or staff only. Admins may always place.",
+      "tab": "permissions",
+      "group": "Placing",
+      "options": [
+        {
+          "value": "everyone",
+          "label": "Everyone"
+        },
+        {
+          "value": "listed",
+          "label": "Listed jobs and characters"
+        },
+        {
+          "value": "admins",
+          "label": "Staff only"
+        }
+      ]
+    },
+    "Config.Place.Characters": {
+      "label": "Characters who may place",
+      "tooltip": "Character ids that may place screens when placing is set to listed jobs and characters, whatever their job.",
+      "tab": "permissions",
+      "group": "Placing"
+    },
+    "Config.Place.MaxPerCharacter": {
+      "label": "Screens per character",
+      "tooltip": "The most screens one character may have up at once. 0 means no limit. Admins are not limited.",
+      "tab": "permissions",
+      "group": "Placing",
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    "Config.Manage.Characters": {
+      "label": "Characters who may change any screen",
+      "tooltip": "Character ids that may change or remove screens they do not own. A screen's owner and admins always may.",
+      "tab": "permissions",
+      "group": "Changing other players' screens"
+    },
+    "Config.Shows.Enabled": {
+      "label": "Shows",
+      "tooltip": "Off means nobody can schedule shows and none start.",
+      "tab": "shows",
+      "group": "Shows"
+    },
+    "Config.Shows.Characters": {
+      "label": "Characters who may schedule shows",
+      "tooltip": "Character ids that may schedule shows on screens they can change. Admins always may.",
+      "tab": "shows",
+      "group": "Shows"
+    },
+    "Config.Shows.MaxPerScreen": {
+      "label": "Shows per screen",
+      "tooltip": "The most shows one screen may have scheduled.",
+      "tab": "shows",
+      "group": "Limits",
+      "min": 1,
+      "max": 24,
+      "step": 1
+    },
+    "Config.Shows.MaxShowSlides": {
+      "label": "Slides per show",
+      "tooltip": "The most slides one show may hold.",
+      "tab": "shows",
+      "group": "Limits",
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Shows.MinEveryMinutes": {
+      "label": "Shortest repeat",
+      "tooltip": "The shortest gap a repeating show may have, in minutes.",
+      "tab": "shows",
+      "group": "Limits",
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Shows.AnnounceDistance": {
+      "label": "Notice distance",
+      "tooltip": "Players within this many metres of the screen are told a show is about to start.",
+      "tab": "shows",
+      "group": "Shows",
+      "min": 5,
+      "max": 500,
+      "step": 5,
+      "unit": "metres"
+    },
+    "Config.Packs.Enabled": {
+      "label": "Pack maker",
+      "tooltip": "Off means nobody can make pictures in game with /screen pack. Pictures already made stay.",
+      "tab": "media",
+      "group": "Pack maker"
+    },
+    "Config.Packs.Everyone": {
+      "label": "Everyone may upload pictures",
+      "tooltip": "On: every player sees Upload a picture on the /screen panel and in the editor's gallery (so a renter can put their own picture on a space) and may make pictures from a link. Off: only admins and the jobs and characters listed here. A player can remove only the pictures they made.",
+      "tab": "media",
+      "group": "Pack maker"
+    },
+    "Config.Packs.Characters": {
+      "label": "Characters who may use the pack maker",
+      "tooltip": "Character ids that may make pictures in game, whatever their job. Admins always may.",
+      "tab": "media",
+      "group": "Pack maker"
+    },
+    "Config.Packs.MaxDownloadMB": {
+      "label": "Largest picture file",
+      "tooltip": "The largest picture file the server will fetch from a link, in megabytes.",
+      "tab": "media",
+      "group": "Limits",
+      "min": 1,
+      "max": 32,
+      "step": 1,
+      "unit": "MB"
+    },
+    "Config.Packs.MaxPictures": {
+      "label": "Pictures made in game",
+      "tooltip": "The most pictures that can be made in game. Every player downloads them when they join.",
+      "tab": "media",
+      "group": "Limits",
+      "min": 1,
+      "max": 200,
+      "step": 1
+    },
+    "Config.Packs.MaxPerCharacter": {
+      "label": "Pictures per character",
+      "tooltip": "The most pictures one character may have made. 0 means no limit. Admins and the listed jobs and characters are not limited.",
+      "tab": "media",
+      "group": "Limits",
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    "Config.Packs.AllowLarge": {
+      "label": "Allow the sharper quality",
+      "tooltip": "On lets the maker choose 1024 x 576. Off keeps every picture at 512 x 288, a quarter of the download.",
+      "tab": "media",
+      "group": "Limits"
+    },
+    "Config.Packs.UseRefresh": {
+      "label": "Run refresh first",
+      "tooltip": "Leave off unless new pictures show Missing media until the next server restart. On makes the server run refresh before it starts the pack again; that needs the line add_ace resource.poggy_screens command.refresh allow in server.cfg.",
+      "tab": "media",
+      "group": "Pack maker",
+      "advanced": true
+    },
+    "Config.Screens.DefaultSize": {
+      "label": "Size of a new screen",
+      "tooltip": "The size a new screen starts as. Players can change it in the editor.",
+      "tab": "general",
+      "group": "New screens",
+      "options": [
+        {
+          "value": "s",
+          "label": "Small (1.2 m wide)"
+        },
+        {
+          "value": "m",
+          "label": "Medium (2 m wide)"
+        },
+        {
+          "value": "l",
+          "label": "Large (3.6 m wide)"
+        }
+      ]
+    },
+    "Config.Screens.DefaultKind": {
+      "label": "Kind of a new screen",
+      "tooltip": "A painted board is lit by the sun and lamps like any sign. A glowing screen lights itself and is bright at night.",
+      "tab": "general",
+      "group": "New screens",
+      "options": [
+        {
+          "value": "l",
+          "label": "Painted board"
+        },
+        {
+          "value": "g",
+          "label": "Glowing screen"
+        }
+      ]
+    },
+    "Config.Screens.AllowGlow": {
+      "label": "Allow glowing screens",
+      "tooltip": "Off means players can only place painted boards.",
+      "tab": "general",
+      "group": "New screens"
+    },
+    "Config.Screens.DefaultRange": {
+      "label": "Range of a new screen",
+      "tooltip": "How near, in metres, a player must be to hear a new screen. Its picture is seen from further (Look, Pictures are seen from), or from this range if that is larger.",
+      "tab": "general",
+      "group": "New screens",
+      "min": 5,
+      "max": 100,
+      "step": 1,
+      "unit": "metres"
+    },
+    "Config.Screens.MinRange": {
+      "label": "Smallest range",
+      "tooltip": "The smallest range a player may give a screen, in metres.",
+      "tab": "general",
+      "group": "New screens",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "metres"
+    },
+    "Config.Screens.MaxRange": {
+      "label": "Largest range",
+      "tooltip": "The largest range a player may give a screen, in metres. Sound carries this far too.",
+      "tab": "general",
+      "group": "New screens",
+      "min": 5,
+      "max": 150,
+      "step": 1,
+      "unit": "metres"
+    },
+    "Config.Screens.PlaceDistance": {
+      "label": "Where a new screen appears",
+      "tooltip": "How far in front of the player, in metres, a new screen first appears.",
+      "tab": "general",
+      "group": "Placing",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Screens.MaxPlaceDistance": {
+      "label": "Furthest a screen may be put",
+      "tooltip": "How far from themselves, in metres, a player may put or move a screen.",
+      "tab": "general",
+      "group": "Placing",
+      "min": 3,
+      "max": 50,
+      "step": 1,
+      "unit": "metres"
+    },
+    "Config.Screens.EditDistance": {
+      "label": "Edit distance",
+      "tooltip": "How near, in metres, a player must stand to a screen to be offered Edit screen.",
+      "tab": "general",
+      "group": "Placing",
+      "min": 1,
+      "max": 15,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Screens.EditPrompt": {
+      "label": "Edit prompt",
+      "tooltip": "On: a player standing beside a screen they may change is offered Edit screen and the Edit key opens the editor. Off: no prompt is shown and the key does nothing there; players change a screen from the /screen panel or with /screen edit.",
+      "tab": "general",
+      "group": "Placing"
+    },
+    "Config.Screens.HomeNearby": {
+      "label": "Panel lists screens within",
+      "tooltip": "How far, in metres, the /screen panel looks for other players' screens a player may change. A player's own screens are always listed, wherever they are.",
+      "tab": "general",
+      "group": "Placing",
+      "min": 10,
+      "max": 500,
+      "step": 10,
+      "unit": "metres"
+    },
+    "Config.Slides.MaxSlides": {
+      "label": "Slides per screen",
+      "tooltip": "The most slides in one screen's playlist.",
+      "tab": "general",
+      "group": "Slides",
+      "min": 1,
+      "max": 40,
+      "step": 1
+    },
+    "Config.Slides.MaxTextLength": {
+      "label": "Letters per text slide",
+      "tooltip": "The most letters on one text slide.",
+      "tab": "general",
+      "group": "Slides",
+      "min": 20,
+      "max": 600,
+      "step": 10
+    },
+    "Config.Slides.DefaultSeconds": {
+      "label": "Time on screen",
+      "tooltip": "How long a new slide stays, in seconds.",
+      "tab": "general",
+      "group": "Slides",
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Slides.MinSeconds": {
+      "label": "Shortest time on screen",
+      "tooltip": "The shortest a slide may stay, in seconds.",
+      "tab": "general",
+      "group": "Slides",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Slides.MaxSeconds": {
+      "label": "Longest time on screen",
+      "tooltip": "The longest a slide may stay, in seconds. Videos always play their full length.",
+      "tab": "general",
+      "group": "Slides",
+      "min": 5,
+      "max": 3600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.Slides.MissingSeconds": {
+      "label": "Missing media card",
+      "tooltip": "How long the Missing media card stays when a slide's picture or video is not on the server, in seconds.",
+      "tab": "general",
+      "group": "Slides",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Draw.SeeFrom": {
+      "label": "Pictures are seen from",
+      "tooltip": "Every screen's picture is seen from this far, in metres, however short the screen's own range. The range is then how far its sound carries. 0: a picture is seen only inside its screen's range. Only the nearest six screens of one shape and size show a picture at once.",
+      "tab": "look",
+      "group": "Drawing",
+      "min": 0,
+      "max": 115,
+      "step": 5,
+      "unit": "metres"
+    },
+    "Config.Draw.Fade": {
+      "label": "Pictures fade in and out",
+      "tooltip": "On: a picture comes in and goes out softly over the last fifth of the distance it is seen from. Off: it appears and goes all at once.",
+      "tab": "look",
+      "group": "Drawing"
+    },
+    "Config.Draw.MaxDistance": {
+      "label": "Most a screen's range counts for",
+      "tooltip": "A screen's own range never counts for more than this, in metres, however large it was set.",
+      "tab": "look",
+      "group": "Drawing",
+      "min": 10,
+      "max": 150,
+      "step": 5,
+      "unit": "metres"
+    },
+    "Config.Draw.HideBehind": {
+      "label": "Screens seen from behind give way first",
+      "tooltip": "At most six screens of one shape and size are drawn at once. On: the ones a player stands behind are the first to go without. Leave on.",
+      "tab": "look",
+      "group": "Drawing",
+      "advanced": true
+    },
+    "Config.Draw.ColourPower": {
+      "label": "Colour correction",
+      "tooltip": "Words and plain colours come out paler on a screen than asked for; they are darkened by this power first. 2.2 suits most displays; 1 is no correction.",
+      "tab": "look",
+      "group": "Drawing",
+      "min": 1,
+      "max": 3,
+      "step": 0.1,
+      "advanced": true
+    },
+    "Config.Draw.TextAspect": {
+      "label": "Word placement",
+      "tooltip": "0 works out where words land from each player's display. Set a number such as 1.78 only if words sit off-centre for everyone.",
+      "tab": "look",
+      "group": "Drawing",
+      "min": 0,
+      "max": 4,
+      "step": 0.01,
+      "advanced": true
+    },
+    "Config.Night.Dim": {
+      "label": "Dim glowing screens at night",
+      "tooltip": "Glowing screens are dimmed after dark so they are not a bright slab.",
+      "tab": "look",
+      "group": "Glowing screens after dark"
+    },
+    "Config.Night.Percent": {
+      "label": "Night brightness",
+      "tooltip": "How bright a glowing screen is at night, in percent of its daytime brightness.",
+      "tab": "look",
+      "group": "Glowing screens after dark",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Night.From": {
+      "label": "Night starts",
+      "tooltip": "The in-game hour night starts (0 to 23).",
+      "tab": "look",
+      "group": "Glowing screens after dark",
+      "min": 0,
+      "max": 23,
+      "step": 1
+    },
+    "Config.Night.To": {
+      "label": "Night ends",
+      "tooltip": "The in-game hour night ends (0 to 23).",
+      "tab": "look",
+      "group": "Glowing screens after dark",
+      "min": 0,
+      "max": 23,
+      "step": 1
+    },
+    "Config.Lamp.Colour": {
+      "label": "Lamp colour",
+      "tooltip": "The colour of the light a screen's lamp throws.",
+      "tab": "look",
+      "group": "Lamp",
+      "picker": "color"
+    },
+    "Config.Lamp.Reach": {
+      "label": "Lamp reach",
+      "tooltip": "How far the lamp's light reaches, in metres. Larger screens reach a little farther.",
+      "tab": "look",
+      "group": "Lamp",
+      "min": 1,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Lamp.Strength": {
+      "label": "Lamp strength",
+      "tooltip": "How strong the lamp's light is.",
+      "tab": "look",
+      "group": "Lamp",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Sound.Enabled": {
+      "label": "Video sound",
+      "tooltip": "Off means videos play without sound for everyone.",
+      "tab": "look",
+      "group": "Sound"
+    },
+    "Config.Sound.Volume": {
+      "label": "Volume",
+      "tooltip": "How loud video sound is, in percent. Players can turn it down for themselves with /screen sound.",
+      "tab": "look",
+      "group": "Sound",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Sound.MaxAtOnce": {
+      "label": "Screens heard at once",
+      "tooltip": "The most screens a player hears at the same time; the loudest win.",
+      "tab": "look",
+      "group": "Sound",
+      "min": 1,
+      "max": 6,
+      "step": 1
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tooltip": "The language players see. Add your own language in translations.lua.",
+      "tab": "text",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "Translations.*": {
+      "tab": "text"
+    },
+    "Config.Screens.Collision": {
+      "label": "Solid styles",
+      "tab": "general",
+      "group": "Placing",
+      "tooltip": "On: frames, billboards, easels and the like are solid. Off: players walk through them."
+    },
+    "Config.Rent.Anywhere": {
+      "label": "Rent on screens placed anywhere",
+      "tooltip": "On: a screen a player places costs rent for each day it is up, by its size. When the time is up it goes blank until they pay again. Screens already up when you switch this on stay free.",
+      "tab": "rent",
+      "group": "What is rented"
+    },
+    "Config.Rent.Spaces": {
+      "label": "Spaces to rent",
+      "tooltip": "On: staff mark a screen as a space in the editor, and a player standing beside it can rent it by the day and choose what it shows. When the time is up it is empty for the next player.",
+      "tab": "rent",
+      "group": "What is rented"
+    },
+    "Config.Rent.Prices.s": {
+      "label": "Small screen, a day",
+      "tooltip": "What a small screen costs for one day.",
+      "tab": "rent",
+      "group": "Prices",
+      "min": 0,
+      "max": 1000000,
+      "step": 1
+    },
+    "Config.Rent.Prices.m": {
+      "label": "Medium screen, a day",
+      "tooltip": "What a medium screen costs for one day.",
+      "tab": "rent",
+      "group": "Prices",
+      "min": 0,
+      "max": 1000000,
+      "step": 1
+    },
+    "Config.Rent.Prices.l": {
+      "label": "Large screen, a day",
+      "tooltip": "What a large screen costs for one day. A space can have a price of its own, set in the editor.",
+      "tab": "rent",
+      "group": "Prices",
+      "min": 0,
+      "max": 1000000,
+      "step": 1
+    },
+    "Config.Rent.Currency": {
+      "label": "Paid in",
+      "tooltip": "The money rent is paid in: money (cash), or another currency your framework has, such as gold.",
+      "tab": "rent",
+      "group": "Prices"
+    },
+    "Config.Rent.MinDays": {
+      "label": "Fewest days",
+      "tooltip": "The fewest days that can be paid for at once.",
+      "tab": "rent",
+      "group": "Time",
+      "min": 1,
+      "max": 365,
+      "step": 1
+    },
+    "Config.Rent.MaxDays": {
+      "label": "Most days ahead",
+      "tooltip": "Nobody can be paid up further ahead than this many days.",
+      "tab": "rent",
+      "group": "Time",
+      "min": 1,
+      "max": 365,
+      "step": 1
+    },
+    "Config.Rent.DayHours": {
+      "label": "Length of a day (real hours)",
+      "tooltip": "How long one rented day lasts, in real hours. 24 is a real day.",
+      "tab": "rent",
+      "group": "Time",
+      "min": 0.05,
+      "max": 240,
+      "step": 1
+    },
+    "Config.Rent.RemoveAfterDays": {
+      "label": "Take blank screens down after (days)",
+      "tooltip": "A screen placed anywhere is taken down for good this many days after its rent ran out. 0 means never: it stays up, blank, until its owner pays or removes it. Spaces are never taken down.",
+      "tab": "rent",
+      "group": "Time",
+      "min": 0,
+      "max": 365,
+      "step": 1
+    },
+    "Config.Rent.ShowToRentCard": {
+      "label": "Empty spaces say Space to rent",
+      "tooltip": "On: a space nobody rents shows Space for rent, Advertise here and its price, or your own picture for its shape (below). Off: it is blank.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Rent.ToRentPictures.landscape": {
+      "label": "Empty landscape space shows",
+      "tooltip": "A picture of your own for an empty landscape space, in place of the words. Give its name as /screen media lists it, such as live/space_landscape. Leave empty for the words. Best made at 1024 x 576.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Rent.ToRentPictures.portrait": {
+      "label": "Empty portrait space shows",
+      "tooltip": "A picture of your own for an empty portrait space, in place of the words. Give its name as /screen media lists it, such as live/space_portrait. Leave empty for the words. Best made at 576 x 1024.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Rent.ToRentPictures.square": {
+      "label": "Empty square space shows",
+      "tooltip": "A picture of your own for an empty square space, in place of the words. Give its name as /screen media lists it, such as live/space_square. Leave empty for the words. Best made at 768 x 768.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Rent.ToRentPictures.banner": {
+      "label": "Empty banner space shows",
+      "tooltip": "A picture of your own for an empty banner space, in place of the words. Give its name as /screen media lists it, such as live/space_banner. Leave empty for the words. Best made at 1536 x 512.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Rent.ToRentPictures.nameplate": {
+      "label": "Empty nameplate space shows",
+      "tooltip": "A picture of your own for an empty nameplate space, in place of the words. Give its name as /screen media lists it, such as live/space_nameplate. Leave empty for the words. Best made at 1536 x 512.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Rent.MaxSpacesPerCharacter": {
+      "label": "Spaces per character",
+      "tooltip": "The most spaces one character may rent at once. 0 means no limit.",
+      "tab": "rent",
+      "group": "Spaces",
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    "Config.Rent.FreeCharacters": {
+      "label": "Characters who pay no rent",
+      "tooltip": "Character ids that pay nothing for screens they place anywhere. Admins never pay.",
+      "tab": "rent",
+      "group": "Who pays"
+    },
+    "Config.Rent.SpaceCharacters": {
+      "label": "Characters who may put up spaces",
+      "tooltip": "Character ids that may mark a screen as a space and set its price, whatever their job. To change spaces later they must also be allowed to change any screen (Permissions). Admins always may.",
+      "tab": "rent",
+      "group": "Spaces"
+    },
+    "Config.Draw.GallerySoften": {
+      "label": "Soften gallery thumbnails (%)",
+      "tooltip": "Thumbnails in the gallery are drawn straight onto the display, where a picture looks stronger than on a screen in the world. This softens them a little. Raise it if they look too strong, lower it if they look washed out. 0 means not softened.",
+      "tab": "look",
+      "group": "Drawing",
+      "min": 0,
+      "max": 60,
+      "step": 5
+    },
+    "Config.Rent.PayToBank": {
+      "tab": "rent",
+      "group": "Spaces",
+      "label": "Pay job rent into the bank",
+      "tooltip": "With Poggy Banking 3.1.0 or newer: rent for a job's spaces goes straight into the job's account at the bank, when it has one. A job with no job account keeps its takings on /screen. Off: never use the bank."
+    }
+  },
+  "lists": {
+    "Config.Place.Jobs": {
+      "label": "Jobs that may place",
+      "itemLabel": "job",
+      "tab": "permissions",
+      "kind": "list",
+      "titleField": "job",
+      "subtitleField": "rank",
+      "tooltip": "Jobs that may place screens when placing is set to listed jobs and characters.",
+      "columns": [
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "rank",
+          "label": "Lowest rank"
+        }
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "picker": "job",
+          "tooltip": "The job name, exactly as your framework spells it."
+        },
+        "rank": {
+          "label": "Lowest rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank of that job that is allowed. 0 means every rank."
+        }
+      },
+      "template": {
+        "job": "sheriff",
+        "rank": 0
+      }
+    },
+    "Config.Manage.Jobs": {
+      "label": "Jobs that may change any screen",
+      "itemLabel": "job",
+      "tab": "permissions",
+      "kind": "list",
+      "titleField": "job",
+      "subtitleField": "rank",
+      "tooltip": "Jobs that may change or remove screens they do not own. A screen's owner and admins always may.",
+      "columns": [
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "rank",
+          "label": "Lowest rank"
+        }
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "picker": "job",
+          "tooltip": "The job name, exactly as your framework spells it."
+        },
+        "rank": {
+          "label": "Lowest rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank of that job that is allowed. 0 means every rank."
+        }
+      },
+      "template": {
+        "job": "sheriff",
+        "rank": 0
+      }
+    },
+    "Config.Shows.Jobs": {
+      "label": "Jobs that may schedule shows",
+      "itemLabel": "job",
+      "tab": "shows",
+      "kind": "list",
+      "titleField": "job",
+      "subtitleField": "rank",
+      "tooltip": "Jobs that may schedule shows on screens they can change. Admins always may.",
+      "columns": [
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "rank",
+          "label": "Lowest rank"
+        }
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "picker": "job",
+          "tooltip": "The job name, exactly as your framework spells it."
+        },
+        "rank": {
+          "label": "Lowest rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank of that job that is allowed. 0 means every rank."
+        }
+      },
+      "template": {
+        "job": "sheriff",
+        "rank": 0
+      }
+    },
+    "Config.Packs.Jobs": {
+      "label": "Jobs that may use the pack maker",
+      "itemLabel": "job",
+      "tab": "media",
+      "kind": "list",
+      "titleField": "job",
+      "subtitleField": "rank",
+      "tooltip": "Jobs that may make pictures in game with /screen pack. Admins always may.",
+      "columns": [
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "rank",
+          "label": "Lowest rank"
+        }
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "picker": "job",
+          "tooltip": "The job name, exactly as your framework spells it."
+        },
+        "rank": {
+          "label": "Lowest rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank of that job that is allowed. 0 means every rank."
+        }
+      },
+      "template": {
+        "job": "newspaper",
+        "rank": 0
+      }
+    },
+    "Config.Colours": {
+      "label": "Editor colours",
+      "itemLabel": "colour",
+      "tab": "look",
+      "kind": "list",
+      "titleField": "name",
+      "subtitleField": "colour",
+      "tooltip": "The colours offered in the editor for words and backgrounds.",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Name"
+        },
+        {
+          "field": "colour",
+          "label": "Colour"
+        }
+      ],
+      "fields": {
+        "name": {
+          "label": "Name",
+          "tooltip": "Shown to the player when they point at the colour."
+        },
+        "colour": {
+          "label": "Colour",
+          "picker": "color"
+        }
+      },
+      "template": {
+        "name": "New colour",
+        "colour": "#ffffff"
+      }
+    },
+    "Config.Fonts": {
+      "label": "Editor letterings",
+      "itemLabel": "lettering",
+      "tab": "look",
+      "kind": "list",
+      "titleField": "name",
+      "subtitleField": "id",
+      "tooltip": "The letterings offered in the editor for the words on a slide.",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Name"
+        },
+        {
+          "field": "id",
+          "label": "Game number"
+        },
+        {
+          "field": "wide",
+          "label": "Letters across"
+        }
+      ],
+      "fields": {
+        "name": {
+          "label": "Name",
+          "tooltip": "Shown to the player in the editor."
+        },
+        "id": {
+          "label": "Game number",
+          "min": 0,
+          "max": 60,
+          "tooltip": "The game's own number for this lettering."
+        },
+        "wide": {
+          "label": "Letters across",
+          "min": 0,
+          "max": 120,
+          "tooltip": "How much room this lettering takes. 0 (or 20, the old value) uses the measured width. Set a number only if long lines in this lettering run off the edge (lower it) or stop well short (raise it). Poster is 40."
+        }
+      },
+      "template": {
+        "name": "New lettering",
+        "id": 1,
+        "wide": 0
+      }
+    },
+    "Config.Rent.FreeJobs": {
+      "label": "Jobs that pay no rent",
+      "itemLabel": "job",
+      "tab": "rent",
+      "kind": "list",
+      "titleField": "job",
+      "subtitleField": "rank",
+      "tooltip": "Jobs that pay nothing for screens they place anywhere. Admins never pay.",
+      "columns": [
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "rank",
+          "label": "Lowest rank"
+        }
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "picker": "job",
+          "tooltip": "The job name, exactly as your framework spells it."
+        },
+        "rank": {
+          "label": "Lowest rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank of that job that is allowed. 0 means every rank."
+        }
+      },
+      "template": {
+        "job": "newspaper",
+        "rank": 0
+      }
+    },
+    "Config.Rent.SpaceJobs": {
+      "label": "Jobs that run spaces",
+      "itemLabel": "job",
+      "tab": "rent",
+      "kind": "list",
+      "titleField": "job",
+      "subtitleField": "rank",
+      "tooltip": "Jobs that run spaces of their own, such as a newspaper selling advertising. Members put up spaces for the job, set the price, move and remove them. The rent players pay is the job's takings, collected from the /screen panel.",
+      "columns": [
+        {
+          "field": "job",
+          "label": "Job"
+        },
+        {
+          "field": "rank",
+          "label": "Lowest rank"
+        },
+        {
+          "field": "collect",
+          "label": "Collects from rank"
+        }
+      ],
+      "fields": {
+        "job": {
+          "label": "Job",
+          "picker": "job",
+          "tooltip": "The job name, exactly as your framework spells it."
+        },
+        "rank": {
+          "label": "Lowest rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank that may put up and run the job's spaces. 0 means every rank."
+        },
+        "collect": {
+          "label": "Collects from rank",
+          "min": 0,
+          "max": 99,
+          "tooltip": "The lowest rank that may collect the job's takings. 0 means every rank that runs its spaces."
+        }
+      },
+      "template": {
+        "job": "newspaper",
+        "rank": 0,
+        "collect": 2
+      }
+    }
+  }
+}
