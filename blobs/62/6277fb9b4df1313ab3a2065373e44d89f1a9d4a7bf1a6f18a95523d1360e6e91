@@ -1,0 +1,17 @@
+{
+  "label": "Poggy Scenes Sign Pack",
+  "tagline": "More sign boards, three letterings and gold leaf for Poggy Scenes",
+  "category": "Roleplay",
+  "description": "A pack of 3D prop models for Poggy Scenes 2.0: ten more sign boards in a medium and a big size, painted faces in ten colours, the Tuscan, Slab and Roman letterings in four sizes, and gilt letters, symbols and borders. It has no settings of its own. Each part is a folder under stream; delete a folder to leave that part out.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Using the Sign Pack",
+      "file": "docs/help/using-the-sign-pack.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [],
+  "settings": {},
+  "lists": {}
+}
