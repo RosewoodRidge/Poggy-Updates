@@ -1,0 +1,7 @@
+-- ============================================================================
+--  poggy_police · migration 001
+--  ---------------------------------------------------------------------------
+--  Runs once, tracked in poggy_migrations. Nothing to do yet: this file keeps
+--  the migrations folder in the first release, so later updates never have to
+--  create it.
+-- ============================================================================

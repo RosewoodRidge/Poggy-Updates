@@ -1,0 +1,35 @@
+/* ==========================================================================
+   poggy_police — the duty card (duty.js). Always on screen while on duty,
+   never takes the mouse. Colours only from var(--pg-*); numbers in the body
+   font (.pg-num), labels in the display font.
+   ========================================================================== */
+.pp-dutycard {
+    position: fixed; right: 1.5rem; top: 1.5rem; width: 15.5rem;
+    padding: .6rem .8rem .55rem .95rem;
+    background: var(--pg-panel-bg); border: 1px solid var(--pg-border);
+    border-radius: var(--pg-radius); box-shadow: var(--pg-shadow);
+    color: var(--pg-text); font-family: var(--pg-font-body); font-size: .8rem;
+    pointer-events: none; z-index: 40;
+}
+.pp-dutycard.hidden { display: none; }
+.pp-dutycard.at-top-left     { left: 1.5rem; right: auto; top: 1.5rem; bottom: auto; }
+.pp-dutycard.at-right        { right: 1.5rem; left: auto; top: 38%; bottom: auto; }
+.pp-dutycard.at-bottom-right { right: 1.5rem; left: auto; top: auto; bottom: 6rem; }
+.pp-dutycard::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--pg-accent);
+}
+.pp-dutycard.is-help::before { background: var(--pg-danger); }
+.pp-dutycard.is-afk::before  { background: var(--pg-warning); }
+.pp-dutycard__head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: .5rem;
+    font-family: var(--pg-font-display); font-size: .95rem; color: var(--pg-accent-hi);
+}
+.pp-dutycard__rank { font-family: var(--pg-font-display); font-size: .78rem; color: var(--pg-text-muted); }
+.pp-dutycard__row { display: flex; justify-content: space-between; gap: .5rem; margin-top: .25rem; }
+.pp-dutycard__label { font-family: var(--pg-font-display); color: var(--pg-text-muted); }
+.pp-dutycard__value { color: var(--pg-text); text-align: right; }
+.pp-dutycard__status { color: var(--pg-text); }
+.pp-dutycard.is-help .pp-dutycard__status { color: var(--pg-danger); }
+.pp-dutycard__afk { margin-top: .35rem; color: var(--pg-warning); font-size: .75rem; }
+.pp-dutycard__afk.hidden { display: none; }

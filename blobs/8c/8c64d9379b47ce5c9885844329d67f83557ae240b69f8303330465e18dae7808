@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<!-- Built by tools/ui-vue from poggy_police/ui-src. Edit the source there, not this file.
+     The Sheriff's Ledger: a Poggy UI kit page (Vue and the kit from poggy_core 0.28.0+).
+     index.html shows it in a frame (ledger-host.js) the first time a lawman opens the Ledger,
+     so the witness designer and the alert cards on index.html are never touched by it. -->
+<html lang="en" data-pg-native>
+<head>
+    <meta charset="UTF-8">
+    <title>Sheriff's Ledger</title>
+    <script>
+        // In a frame, the resource name comes from this page's own address (cfx-nui-<resource>).
+        if (typeof window.GetParentResourceName !== 'function') {
+            window.GetParentResourceName = function () {
+                try { if (window.parent && typeof window.parent.GetParentResourceName === 'function') return window.parent.GetParentResourceName(); } catch (e) {}
+                var h = String(location.hostname || '');
+                return h.indexOf('cfx-nui-') === 0 ? h.slice(8) : 'poggy_police';
+            };
+        }
+    </script>
+    <link rel="stylesheet" href="https://cfx-nui-poggy_core/ui/hub/poggy-ui.css">
+    <link rel="stylesheet" href="ledger.css">
+    <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body>
+    <div id="app"></div>
+    <script src="https://cfx-nui-poggy_core/ui/hub/vue.runtime.global.prod.js"></script>
+    <script src="https://cfx-nui-poggy_core/ui/hub/poggy-ui.js"></script>
+    <script src="ledger.js"></script>
+</body>
+</html>
