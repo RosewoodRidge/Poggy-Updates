@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Police &amp; Witnesses</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="duty.css">
+    <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body>
+    <!-- Views that take the mouse (the designer; the Ledger later). Built by the scripts. -->
+    <div id="view-designer" class="pp-view hidden"></div>
+
+    <!-- Always on: alert cards and hints. They never take the mouse. -->
+    <div id="alerts" class="pp-alerts"></div>
+    <div id="pickhint" class="pp-pickhint hidden"></div>
+    <div id="toasts" class="pp-toasts"></div>
+
+    <script src="app.js"></script>
+    <script src="alert.js"></script>
+    <script src="legirons.js"></script>
+    <script src="designer.js"></script>
+    <script src="duty.js"></script>
+    <script src="linkcard.js"></script>
+    <!-- ==== phase3:B ==== the Sheriff's Ledger, in a frame made on first use -->
+    <script src="ledger-host.js"></script>
+    <!-- ==== /phase3:B ==== -->
+</body>
+</html>

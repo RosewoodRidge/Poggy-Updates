@@ -1,0 +1,4465 @@
+{
+  "label": "Police & Witnesses",
+  "tagline": "NPC witnesses who can be chased, paid off or silenced, and your own crime events made in game",
+  "category": "Roleplay",
+  "description": "A crime is an event with a name. The game (shooting, fighting, horse theft ...), another script, a place or a command sets it off; townsfolk who saw it run for the law, and the suspect can chase them, pay them off, scare them quiet or silence them for good. The law hears only when a witness gets through, after a delay, and is given an area rather than the spot, which narrows as more witnesses report. Make and change events in the designer (Open the designer, or /witnessdesigner); everything else is here. Your Witnesses 1.x settings and jail sentences are brought over on the first start.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Departments, ranks and duty",
+      "file": "docs/help/departments-and-duty.md"
+    },
+    {
+      "title": "Cuffs, escort, wagons and searching",
+      "file": "docs/help/cuffs-escort-search.md"
+    },
+    {
+      "title": "The Sheriff's Ledger and the Medical Register",
+      "file": "docs/help/ledger.md"
+    },
+    {
+      "title": "The SOP and the police jobs",
+      "file": "docs/help/sop.md"
+    },
+    {
+      "title": "The MDT on poggy.app",
+      "file": "docs/help/mdt-website.md"
+    },
+    {
+      "title": "Reporting a crime from your own script",
+      "file": "docs/help/reporting-from-scripts.md"
+    },
+    {
+      "title": "The event designer",
+      "file": "docs/help/designer.md"
+    },
+    {
+      "title": "Who gets alerts: jobs and duty",
+      "file": "docs/help/duty-and-alerts.md"
+    },
+    {
+      "title": "The NPC posse and the Sisika jail",
+      "file": "docs/help/npc-law-and-jail.md"
+    },
+    {
+      "title": "Moving from Witnesses 1.x",
+      "file": "docs/help/moving-from-witnesses.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/witnessdesigner",
+      "configPath": "Config.Witnesses.DesignerCommand",
+      "who": "ACE poggy_police.designer (or poggy_police.admin), or a framework admin",
+      "description": "Opens the event designer: every crime event, what sets it off, who may see it, what the law is told. Test fire and Copy call are there too.",
+      "usage": "/witnessdesigner",
+      "examples": [
+        "/witnessdesigner"
+      ]
+    },
+    {
+      "command": "/witnesstest",
+      "who": "ACE poggy_police.designer (or poggy_police.admin), or a framework admin",
+      "description": "Fires an event where you stand as a test: the witnesses are real, the alert comes to you only (add 'law' to send it to on-duty law too, marked TEST), no NPC posse, stored as a test. From the console: witnesstest <player id> <event id> [law].",
+      "usage": "/witnesstest <event id> [law]",
+      "examples": [
+        "/witnesstest shooting",
+        "/witnesstest bank_vault_breach law"
+      ]
+    },
+    {
+      "command": "/callpolice",
+      "who": "Everyone",
+      "description": "Sends for the law: an alert with a blip at your position to on-duty law. 120 second cooldown. It is the built-in event 'Call for the law'; change its text, jobs or command in the designer.",
+      "usage": "/callpolice [what happened]",
+      "examples": [
+        "/callpolice",
+        "/callpolice a man is shooting at the saloon"
+      ]
+    },
+    {
+      "command": "/calldoctor",
+      "who": "Everyone",
+      "description": "Sends for a doctor (the @medical jobs). 120 second cooldown. The built-in event 'Call for a doctor'.",
+      "usage": "/calldoctor [what happened]",
+      "examples": [
+        "/calldoctor"
+      ]
+    },
+    {
+      "command": "/undertaker",
+      "who": "Everyone",
+      "description": "Sends for the undertaker job. The built-in event 'Call for the undertaker'. /alertundertaker does the same (its 1.x name).",
+      "usage": "/undertaker",
+      "examples": [
+        "/undertaker"
+      ]
+    },
+    {
+      "command": "/alertundertaker",
+      "who": "Everyone",
+      "description": "The 1.x name of /undertaker; runs it.",
+      "usage": "/alertundertaker",
+      "examples": [
+        "/alertundertaker"
+      ]
+    },
+    {
+      "command": "/calltrain",
+      "who": "Everyone",
+      "description": "Asks the conductor job for a ride. The built-in event 'Ask for a ride'.",
+      "usage": "/calltrain",
+      "examples": [
+        "/calltrain"
+      ]
+    },
+    {
+      "command": "/telegrams",
+      "configPath": "Config.Witnesses.Telegrams.Command",
+      "who": "Anyone who gets that event's alerts (lawmen)",
+      "description": "At a telegraph office: reads the telegram alerts waiting there. They are also handed over when you walk up to the office.",
+      "usage": "/telegrams",
+      "examples": [
+        "/telegrams"
+      ]
+    },
+    {
+      "command": "/clearalerts",
+      "who": "Everyone",
+      "description": "Removes every alert blip and the route from your map.",
+      "usage": "/clearalerts",
+      "examples": [
+        "/clearalerts"
+      ]
+    },
+    {
+      "command": "/cleanalertblips",
+      "who": "Everyone",
+      "description": "Removes the alert blips from your map and keeps the route.",
+      "usage": "/cleanalertblips",
+      "examples": [
+        "/cleanalertblips"
+      ]
+    },
+    {
+      "command": "/clearwaypoint",
+      "who": "Everyone",
+      "description": "Clears the route an alert drew.",
+      "usage": "/clearwaypoint",
+      "examples": [
+        "/clearwaypoint"
+      ]
+    },
+    {
+      "command": "/clearmarker",
+      "who": "Everyone",
+      "description": "Clears the route an alert drew (the 1.x name).",
+      "usage": "/clearmarker",
+      "examples": [
+        "/clearmarker"
+      ]
+    },
+    {
+      "command": "/witnesscheck",
+      "who": "Everyone",
+      "description": "Writes to the F8 console who around you would see a crime right now, and why the rest would not. Changes nothing.",
+      "usage": "/witnesscheck [radius] [hearing]",
+      "examples": [
+        "/witnesscheck",
+        "/witnesscheck 60 80"
+      ]
+    },
+    {
+      "command": "/policedescribe",
+      "who": "Everyone",
+      "description": "Writes to the F8 console how a witness would describe you right now.",
+      "usage": "/policedescribe",
+      "examples": [
+        "/policedescribe"
+      ]
+    },
+    {
+      "command": "/policenative",
+      "who": "Everyone",
+      "description": "Writes to the F8 console whether the game's own law and witnesses are kept quiet.",
+      "usage": "/policenative",
+      "examples": [
+        "/policenative"
+      ]
+    },
+    {
+      "command": "/policezones",
+      "who": "Everyone",
+      "description": "Draws the event zones near you, to check them. Run it again to stop.",
+      "usage": "/policezones",
+      "examples": [
+        "/policezones"
+      ]
+    },
+    {
+      "command": "/witnessduty",
+      "who": "Console, or ACE command.witnessduty",
+      "description": "Shows which duty script is read, what jails after an NPC arrest, and every lawman's duty state.",
+      "usage": "/witnessduty",
+      "examples": [
+        "/witnessduty"
+      ]
+    },
+    {
+      "command": "/jail",
+      "configPath": "Config.Witnesses.LawResponse.BuiltinJail.JailCommand",
+      "who": "Console, or ACE command.jail (command.witnessjail)",
+      "description": "Sends a player to the default prison. Named /witnessjail when another police script with its own /jail is on the server, or whatever you set.",
+      "usage": "/jail <id|me> <minutes> [reason]",
+      "examples": [
+        "/jail 12 20 Horse theft"
+      ]
+    },
+    {
+      "command": "/unjail",
+      "configPath": "Config.Witnesses.LawResponse.BuiltinJail.UnjailCommand",
+      "who": "Console, or ACE command.unjail (command.witnessunjail)",
+      "description": "Releases a player from prison. /witnessunjail when another police script is on the server.",
+      "usage": "/unjail <id|me>",
+      "examples": [
+        "/unjail 12"
+      ]
+    },
+    {
+      "command": "/duty",
+      "configPath": "Config.Police.Duty.Commands.Toggle",
+      "who": "Officers (anyone wearing an office's job)",
+      "description": "Goes on duty, or off when already on. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/duty",
+      "examples": [
+        "/duty"
+      ]
+    },
+    {
+      "command": "/onduty",
+      "configPath": "Config.Police.Duty.Commands.On",
+      "who": "Officers",
+      "description": "Goes on duty. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/onduty",
+      "examples": [
+        "/onduty"
+      ]
+    },
+    {
+      "command": "/offduty",
+      "configPath": "Config.Police.Duty.Commands.Off",
+      "who": "Officers",
+      "description": "Goes off duty. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/offduty",
+      "examples": [
+        "/offduty"
+      ]
+    },
+    {
+      "command": "/dutystatus",
+      "configPath": "Config.Police.Duty.Commands.Status",
+      "who": "Officers on duty",
+      "description": "Changes your status. With no word it lists the statuses. A help status tells everyone on duty in your office. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/dutystatus [status id]",
+      "examples": [
+        "/dutystatus",
+        "/dutystatus pursuit"
+      ]
+    },
+    {
+      "command": "/callsign",
+      "configPath": "Config.Police.Duty.Commands.Callsign",
+      "who": "Officers (when Officers set their own is on)",
+      "description": "Sets your own call-sign. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/callsign <call-sign>",
+      "examples": [
+        "/callsign Valentine 2"
+      ]
+    },
+    {
+      "command": "/dutytime",
+      "configPath": "Config.Police.Duty.Commands.Time",
+      "who": "Officers",
+      "description": "Your hours on duty today, this week, this month and all time. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/dutytime",
+      "examples": [
+        "/dutytime"
+      ]
+    },
+    {
+      "command": "/checkdutytime",
+      "configPath": "Config.Police.Duty.Commands.CheckOther",
+      "who": "Power Supervise (same office), ACE poggy_police.admin, or a framework admin, or the console",
+      "description": "Someone's hours this week and all time. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/checkdutytime <id>",
+      "examples": [
+        "/checkdutytime 12"
+      ]
+    },
+    {
+      "command": "/dutycheck",
+      "configPath": "Config.Police.Duty.Commands.Check",
+      "who": "Officers and admins",
+      "description": "How many lawmen are on duty, per office. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/dutycheck",
+      "examples": [
+        "/dutycheck"
+      ]
+    },
+    {
+      "command": "/dutycard",
+      "who": "Everyone (it only does something for officers)",
+      "description": "Hides or shows the duty card in the corner. Remembered between sessions.",
+      "usage": "/dutycard",
+      "examples": [
+        "/dutycard"
+      ]
+    },
+    {
+      "command": "/lawhire",
+      "configPath": "Config.Police.Management.Commands.Hire",
+      "who": "Power Hire (own office, up to its grade), or admins",
+      "description": "Hires a connected player into your office, at the lowest rank or the grade given.",
+      "usage": "/lawhire <id> [grade]",
+      "examples": [
+        "/lawhire 12",
+        "/lawhire 12 2"
+      ]
+    },
+    {
+      "command": "/lawfire",
+      "configPath": "Config.Police.Management.Commands.Fire",
+      "who": "Power Dismiss (lower ranks of your office), or admins",
+      "description": "Dismisses someone from your office. A character id works for someone not connected (Hire people who are not on).",
+      "usage": "/lawfire <id>",
+      "examples": [
+        "/lawfire 12"
+      ]
+    },
+    {
+      "command": "/lawrank",
+      "configPath": "Config.Police.Management.Commands.Rank",
+      "who": "Power Change ranks (lower ranks of your office), or admins",
+      "description": "Sets someone's grade in your office.",
+      "usage": "/lawrank <id> <grade>",
+      "examples": [
+        "/lawrank 12 1"
+      ]
+    },
+    {
+      "command": "policeimport",
+      "who": "The server console, ACE command.policeimport, or a police admin",
+      "description": "Brings vorp_police's departments, ranks, pay and hiring rules over into the offices here, any time (also after the automatic first-start import); or a penal code into the statute book (statutes: a charges file, then an optional modifiers file; a https:// address, @resource/file.json, a .json in poggy_police, or from the console a path on the server). dry only lists what would change. Ranks and starter laws it replaces are archived, never deleted.",
+      "usage": "policeimport vorp_police [dry] | policeimport statutes <charges.json> [modifiers.json] [dry]",
+      "examples": [
+        "policeimport vorp_police dry",
+        "policeimport vorp_police",
+        "policeimport statutes https://example.com/json/charges.json https://example.com/json/modifiers.json dry",
+        "policeimport statutes @my_resource/charges.json"
+      ]
+    },
+    {
+      "command": "/police",
+      "configPath": "Config.Police.Belt.Command",
+      "who": "Lawmen (officers of a law office)",
+      "description": "Opens the Lawman's Belt: duty, the person in front of you, the office and the Ledger, in one screen. Its key (F10 at first) does the same; each player can change it in Settings > Key Bindings.",
+      "usage": "/police",
+      "examples": [
+        "/police"
+      ]
+    },
+    {
+      "command": "/suspect",
+      "configPath": "Config.Police.Interact.Commands.Menu",
+      "who": "Lawmen on duty; anyone with the cuffs item for cuffing",
+      "description": "Opens the small cuff menu (a lawman gets the Belt instead). Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/suspect",
+      "examples": [
+        "/suspect"
+      ]
+    },
+    {
+      "command": "/ppcuff",
+      "configPath": "Config.Police.Interact.Commands.Cuff",
+      "who": "Power Cuff and restrain (on duty), or anyone with the cuffs item",
+      "description": "Cuffs or uncuffs the nearest person. They must have hands up, be hogtied or down. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/ppcuff",
+      "examples": [
+        "/ppcuff"
+      ]
+    },
+    {
+      "command": "/pplegirons",
+      "configPath": "Config.Police.Interact.Commands.Ankles",
+      "who": "Power Cuff and restrain (on duty)",
+      "description": "Puts leg irons on, or takes them off, the nearest cuffed person. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/pplegirons",
+      "examples": [
+        "/pplegirons"
+      ]
+    },
+    {
+      "command": "/ppescort",
+      "configPath": "Config.Police.Interact.Commands.Escort",
+      "who": "Power Cuff and restrain (on duty)",
+      "description": "Leads the nearest cuffed person by the arm, or lets go. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/ppescort",
+      "examples": [
+        "/ppescort"
+      ]
+    },
+    {
+      "command": "/ppseat",
+      "configPath": "Config.Police.Interact.Commands.Seat",
+      "who": "Power Cuff and restrain (on duty)",
+      "description": "Puts the prisoner into the wagon beside you, or behind the rider on a horse. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/ppseat",
+      "examples": [
+        "/ppseat"
+      ]
+    },
+    {
+      "command": "/pptakeout",
+      "configPath": "Config.Police.Interact.Commands.TakeOut",
+      "who": "Power Cuff and restrain (on duty)",
+      "description": "Takes the prisoner out of the wagon or off the horse; you lead them again. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/pptakeout",
+      "examples": [
+        "/pptakeout"
+      ]
+    },
+    {
+      "command": "/ppsearch",
+      "configPath": "Config.Police.Interact.Commands.Search",
+      "who": "Power Search people (on duty)",
+      "description": "Pats down the nearest person, then shows their pockets; pick a line to seize it. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/ppsearch",
+      "examples": [
+        "/ppsearch"
+      ]
+    },
+    {
+      "command": "/handsup",
+      "configPath": "Config.Police.Restraint.HandsUp.Command",
+      "who": "Everyone",
+      "description": "Puts your hands up, or down. Also a key (X at first; Settings > Key Bindings) and Poggy Menu's wheel.",
+      "usage": "/handsup",
+      "examples": [
+        "/handsup"
+      ]
+    },
+    {
+      "command": "/evidence",
+      "configPath": "Config.Police.Lockers.Evidence.Command",
+      "who": "Power Process evidence (on duty), at an office",
+      "description": "Opens the evidence locker. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/evidence",
+      "examples": [
+        "/evidence"
+      ]
+    },
+    {
+      "command": "/ppreturn",
+      "configPath": "Config.Police.Lockers.Return.Command",
+      "who": "Power Process evidence (on duty), at an office",
+      "description": "Lists what was seized from the owner beside you (or the player id given); pick a line to give it back. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/ppreturn [id]",
+      "examples": [
+        "/ppreturn",
+        "/ppreturn 12"
+      ]
+    },
+    {
+      "command": "/armoury",
+      "configPath": "Config.Police.Lockers.Armoury.Command",
+      "who": "Power Use the armoury (on duty), at an office",
+      "description": "Opens your office's shared storage. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/armoury",
+      "examples": [
+        "/armoury"
+      ]
+    },
+    {
+      "command": "/detain",
+      "configPath": "Config.Police.Detain.Command",
+      "who": "Power Send to jail (on duty)",
+      "description": "Puts the prisoner you lead (or the nearest one in cuffs) into the nearest free holding cell, for the default or the minutes given, up to Longest hold. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/detain [minutes]",
+      "examples": [
+        "/detain",
+        "/detain 20"
+      ]
+    },
+    {
+      "command": "/undetain",
+      "configPath": "Config.Police.Detain.UndetainCommand",
+      "who": "Power Send to jail (on duty)",
+      "description": "Lets the nearest held prisoner (or the player id given) out early. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/undetain [id]",
+      "examples": [
+        "/undetain",
+        "/undetain 12"
+      ]
+    },
+    {
+      "command": "/ppfree",
+      "configPath": "Config.Police.Restraint.Cuff.AdminCommand",
+      "who": "ACE poggy_police.admin, or a framework admin, or the console",
+      "description": "Frees a player from every restraint, a holding cell and jail included.",
+      "usage": "/ppfree <id|me>",
+      "examples": [
+        "/ppfree 12",
+        "/ppfree me"
+      ]
+    },
+    {
+      "command": "/ppstaffcuff",
+      "configPath": "Config.Police.Restraint.Cuff.AdminCuffCommand",
+      "who": "ACE poggy_police.admin, or a framework admin, or the console",
+      "description": "Cuffs or uncuffs a player from anywhere, without the usual checks.",
+      "usage": "/ppstaffcuff <id|me>",
+      "examples": [
+        "/ppstaffcuff 12"
+      ]
+    },
+    {
+      "command": "/pp_shackletest",
+      "configPath": "Config.Police.Restraint.ShackleTest",
+      "who": "Anyone, only while the Shackles fitting command is on",
+      "description": "Puts the game's leg shackles on your own ankles with the numbers you give, so you can find the best fit, and prints the lines to paste into the config. Only you see them.",
+      "usage": "/pp_shackletest [1-5] [x y z rx ry rz] | off",
+      "examples": [
+        "/pp_shackletest",
+        "/pp_shackletest 3 0 0 0 90 0 0",
+        "/pp_shackletest 3 0 0 0 0 90 0",
+        "/pp_shackletest off"
+      ]
+    },
+    {
+      "command": "/mdt",
+      "configPath": "Config.Ledger.Command",
+      "who": "Officers of a law, judge or medical office",
+      "description": "Opens the Sheriff's Ledger (the Medical Register for medical offices). At a desk: the whole book. Away from a desk: the whole book when Where the whole book opens is anywhere, else the Case Book.",
+      "usage": "/mdt",
+      "examples": [
+        "/mdt"
+      ]
+    },
+    {
+      "command": "/lawreport",
+      "configPath": "Config.Ledger.QuickCommand",
+      "who": "Officers with Write records",
+      "description": "Opens a blank form straight away. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/lawreport <arrest|warrant|incident|fine>",
+      "examples": [
+        "/lawreport arrest",
+        "/lawreport warrant"
+      ]
+    },
+    {
+      "command": "/casebook",
+      "configPath": "Config.Ledger.CaseBook.Command",
+      "who": "Officers",
+      "description": "Opens the Case Book: person look-up, the open case, statements, a fine, a quick report. Off by default: the Lawman's Belt does this; the owner can name the command in config.",
+      "usage": "/casebook",
+      "examples": [
+        "/casebook"
+      ]
+    },
+    {
+      "command": "/payfine",
+      "configPath": "Config.Ledger.Fines.PayCommand",
+      "who": "Everyone, at an office desk",
+      "description": "Pays your fines from your cash: all of them, or the one whose number you give.",
+      "usage": "/payfine [fine number]",
+      "examples": [
+        "/payfine",
+        "/payfine VAL-1899-F0003"
+      ]
+    },
+    {
+      "command": "/policeweb",
+      "configPath": "Config.Web.Commands.Admin",
+      "who": "Console, or ACE poggy_police.admin, or a framework admin",
+      "description": "The website link: status, register with the setup code from poggy.app, send everything again, or unlink a character.",
+      "usage": "policeweb <status|register <code>|resync|unlink <charId>>",
+      "examples": [
+        "policeweb status",
+        "policeweb register ABCD-1234",
+        "policeweb resync"
+      ]
+    },
+    {
+      "command": "/mdtlink",
+      "configPath": "Config.Web.Commands.Link",
+      "who": "Officers and admins (when the website is on)",
+      "description": "Gives a six-letter code to link this character on poggy.app/mdt. Good for ten minutes; never give it to anyone.",
+      "usage": "/mdtlink",
+      "examples": [
+        "/mdtlink"
+      ]
+    },
+    {
+      "command": "/mdtunlink",
+      "configPath": "Config.Web.Commands.Unlink",
+      "who": "Everyone with a linked character",
+      "description": "Takes this character off the website.",
+      "usage": "/mdtunlink",
+      "examples": [
+        "/mdtunlink"
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "events",
+      "label": "Crime events",
+      "icon": "target"
+    },
+    {
+      "id": "general",
+      "label": "Witnesses",
+      "icon": "users"
+    },
+    {
+      "id": "alerts",
+      "label": "Reports & alerts",
+      "icon": "bell"
+    },
+    {
+      "id": "places",
+      "label": "Towns & offices",
+      "icon": "map"
+    },
+    {
+      "id": "jobs",
+      "label": "Jobs & duty",
+      "icon": "shield"
+    },
+    {
+      "id": "police",
+      "label": "Police",
+      "icon": "badge"
+    },
+    {
+      "id": "restraint",
+      "label": "Cuffs & search",
+      "icon": "user"
+    },
+    {
+      "id": "ledger",
+      "label": "Ledger",
+      "icon": "book"
+    },
+    {
+      "id": "web",
+      "label": "Website",
+      "icon": "link"
+    },
+    {
+      "id": "npclaw",
+      "label": "NPC posse",
+      "icon": "users"
+    },
+    {
+      "id": "jail",
+      "label": "Jail rules",
+      "icon": "lock"
+    },
+    {
+      "id": "client",
+      "label": "Players' games",
+      "icon": "sliders"
+    },
+    {
+      "id": "moved",
+      "label": "From Witnesses 1.x",
+      "icon": "download"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "globe"
+    }
+  ],
+  "panels": [
+    {
+      "id": "events",
+      "label": "Crime events",
+      "tab": "events",
+      "export": "HubPanel",
+      "itemLabel": "event",
+      "tooltip": "Every crime event: switch one on or off, test it where you stand, put a built-in back as shipped, or open the designer to change what it does. Changes apply at once."
+    },
+    {
+      "id": "incidents",
+      "label": "Recent incidents",
+      "tab": "events",
+      "export": "HubPanel",
+      "itemLabel": "incident",
+      "tooltip": "The last 25 incidents: the event, the suspect, the town, how it ended (reported, silenced, bribed, nobody saw it) and what set it off."
+    },
+    {
+      "id": "moved",
+      "label": "Brought over from Witnesses 1.x",
+      "tab": "moved",
+      "export": "HubPanel",
+      "itemLabel": "line",
+      "tooltip": "What the first start brought over from Witnesses 1.x, and the settings to copy by hand."
+    }
+  ],
+  "settings": {
+    "Config.Debug": {
+      "label": "Debug output",
+      "tooltip": "Prints what the script decides (incidents, witnesses, alerts, duty) to the server console. Leave off on a live server.",
+      "tab": "general",
+      "group": "Diagnostics",
+      "advanced": true
+    },
+    "Config.Witnesses.Enabled": {
+      "label": "Witness engine",
+      "tooltip": "Off: no witnesses, no alerts from crimes, no NPC posse. It also stays off while Witnesses 1.x (poggy_witnesses) runs, and says so in the console.",
+      "tab": "general",
+      "group": "Engine"
+    },
+    "Config.Witnesses.MaxActiveWitnesses": {
+      "label": "Most witnesses per crime",
+      "tooltip": "The most witnesses one crime can have, whatever an event asks for.",
+      "tab": "general",
+      "group": "Engine",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Witnesses.HostAnswerSeconds": {
+      "label": "Time to find witnesses",
+      "tooltip": "Seconds the suspect's game has to say who saw the crime. No answer in time counts as the witness getting away (each event's 'if the suspect leaves' setting).",
+      "tab": "general",
+      "group": "Engine",
+      "min": 3,
+      "max": 120,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Witnesses.WitnessTimeout": {
+      "label": "Longest a witness takes",
+      "tooltip": "Seconds after which a witness who has neither reported nor been silenced is settled by the event's 'if the suspect leaves' setting (normally: they reported).",
+      "tab": "general",
+      "group": "Engine",
+      "min": 20,
+      "max": 1800,
+      "step": 10,
+      "unit": "seconds"
+    },
+    "Config.Witnesses.ProposalDistance": {
+      "label": "Trust distance",
+      "tooltip": "How far a point a player's game sends may be from where the server sees that player. Anything further is refused.",
+      "tab": "general",
+      "group": "Checks",
+      "min": 5,
+      "max": 200,
+      "step": 1,
+      "unit": "m",
+      "advanced": true
+    },
+    "Config.Witnesses.ZoneTolerance": {
+      "label": "Zone edge tolerance",
+      "tooltip": "How far outside an event's zone a player may stand and still count as inside (the server and the game see a moving player a little apart).",
+      "tab": "general",
+      "group": "Checks",
+      "min": 0,
+      "max": 50,
+      "step": 0.5,
+      "unit": "m",
+      "advanced": true
+    },
+    "Config.Witnesses.HostSearchRadius": {
+      "label": "Who runs a spot's witnesses",
+      "tooltip": "A crime reported with a place but no suspect: the nearest player within this distance runs its witnesses. Nobody that close: no witnesses.",
+      "tab": "general",
+      "group": "Checks",
+      "min": 10,
+      "max": 1000,
+      "step": 5,
+      "unit": "m",
+      "advanced": true
+    },
+    "Config.Witnesses.BribeDistance": {
+      "label": "Bribe distance (server)",
+      "tooltip": "How close a player must be to a witness to bribe them. The server checks this with its own positions.",
+      "tab": "general",
+      "group": "Silencing",
+      "min": 1,
+      "max": 20,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Witnesses.IntimidateDistance": {
+      "label": "Threat distance (server)",
+      "tooltip": "How close a player must be to a witness to scare them quiet. The server checks this.",
+      "tab": "general",
+      "group": "Silencing",
+      "min": 2,
+      "max": 40,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Witnesses.AllowPlayersAsVictims": {
+      "label": "Players can be victims",
+      "tooltip": "Crimes against players (aiming at, fighting, lassoing, trampling them) can be witnessed. Players are never witnesses themselves.",
+      "tab": "general",
+      "group": "Crimes the game detects"
+    },
+    "Config.Witnesses.EnforceTownLimits": {
+      "label": "Only in towns",
+      "tooltip": "Crimes the game detects (shooting, fighting ...) count only inside the Towns. Events set off by scripts, zones and commands are not limited by this.",
+      "tab": "general",
+      "group": "Crimes the game detects"
+    },
+    "Config.Witnesses.EnforceBlacklistTowns": {
+      "label": "Use blacklisted areas",
+      "tooltip": "Crimes the game detects never count inside the Blacklisted areas, even where they overlap a town.",
+      "tab": "general",
+      "group": "Crimes the game detects"
+    },
+    "Config.Witnesses.SuppressNativeLaw": {
+      "label": "Keep the game's own law quiet",
+      "tooltip": "Stops RDR2's own witnesses and lawmen reporting crimes, every frame, so they never fight this script's witnesses. /policenative checks it.",
+      "tab": "general",
+      "group": "Crimes the game detects"
+    },
+    "Config.Witnesses.NonThreateningAimItems": {
+      "label": "Items that are not threatening",
+      "tooltip": "Aiming these (lassos, cameras, binoculars, lanterns, fishing rods ...) never counts as a threat. Weapon names such as WEAPON_LASSO.",
+      "tab": "general",
+      "group": "Crimes the game detects"
+    },
+    "Config.Witnesses.BlacklistNPCs": {
+      "label": "NPCs that never witness",
+      "tooltip": "Ped models never picked as witnesses: lawmen, guards, bandits, job NPCs from other scripts. The model name, e.g. s_m_m_bankclerk_01.",
+      "tab": "general",
+      "group": "NPCs that never witness"
+    },
+    "Config.Witnesses.PoachingAnimals": {
+      "label": "Poaching: protected animals",
+      "tooltip": "Animal models whose killing counts as poaching, for poaching events that do not list their own (e.g. a_c_buffalo_01).",
+      "tab": "general",
+      "group": "Crimes the game detects"
+    },
+    "Config.Witnesses.DesignerCommand": {
+      "label": "Designer command",
+      "tooltip": "The command that opens the event designer (ACE poggy_police.designer). Restart after changing it.",
+      "tab": "general",
+      "group": "Engine",
+      "advanced": true
+    },
+    "Config.Witnesses.Merge": {
+      "label": "Merging reports",
+      "tooltip": "Reports of the same event this close together and this soon after each other become one call, whose area gets smaller.",
+      "tab": "alerts",
+      "group": "One call per crime"
+    },
+    "Config.Witnesses.Merge.Distance": {
+      "label": "Merge distance",
+      "tooltip": "How close two reports must be to become one call.",
+      "tab": "alerts",
+      "group": "One call per crime",
+      "min": 0,
+      "max": 500,
+      "step": 5,
+      "unit": "m"
+    },
+    "Config.Witnesses.Merge.Seconds": {
+      "label": "Merge time",
+      "tooltip": "How soon after the first report a second one still joins its call.",
+      "tab": "alerts",
+      "group": "One call per crime",
+      "min": 0,
+      "max": 600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.Witnesses.Reports": {
+      "label": "Report delay",
+      "tooltip": "How long a report takes to reach the law after a witness makes it, for events whose alert delay is 'as the witness reports'.",
+      "tab": "alerts",
+      "group": "Report delay"
+    },
+    "Config.Witnesses.Reports.Delay": {
+      "label": "How reports travel",
+      "tooltip": "At once, by messenger (a short wait) or by telegraph (a longer one). An event can choose its own in the designer.",
+      "tab": "alerts",
+      "group": "Report delay",
+      "options": [
+        {
+          "value": "instant",
+          "label": "At once"
+        },
+        {
+          "value": "messenger",
+          "label": "By messenger"
+        },
+        {
+          "value": "telegraph",
+          "label": "By telegraph"
+        }
+      ]
+    },
+    "Config.Witnesses.Reports.Messenger": {
+      "label": "Messenger wait",
+      "tooltip": "Seconds, a random wait between the two numbers.",
+      "tab": "alerts",
+      "group": "Report delay"
+    },
+    "Config.Witnesses.Reports.Telegraph": {
+      "label": "Telegraph wait",
+      "tooltip": "Seconds, a random wait between the two numbers.",
+      "tab": "alerts",
+      "group": "Report delay"
+    },
+    "Config.Witnesses.Telegrams": {
+      "label": "Telegram alerts",
+      "tooltip": "Alerts sent 'by telegram' wait at the nearest telegraph office until a lawman comes by, or types the command there.",
+      "tab": "alerts",
+      "group": "Telegrams"
+    },
+    "Config.Witnesses.Telegrams.Radius": {
+      "label": "Pick-up distance",
+      "tooltip": "How close to the office a lawman must come to be handed the waiting telegrams.",
+      "tab": "alerts",
+      "group": "Telegrams",
+      "min": 2,
+      "max": 100,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.Witnesses.Telegrams.KeepMinutes": {
+      "label": "Kept for",
+      "tooltip": "Minutes a telegram waits before it is thrown away.",
+      "tab": "alerts",
+      "group": "Telegrams",
+      "min": 1,
+      "max": 1440,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Witnesses.Telegrams.Command": {
+      "label": "Telegrams command",
+      "tooltip": "The command a lawman types at an office to read what waits there (no slash). Restart after changing it.",
+      "tab": "alerts",
+      "group": "Telegrams",
+      "advanced": true
+    },
+    "Config.Witnesses.AlertHeldJobs": {
+      "label": "Alert held jobs too",
+      "tooltip": "On multi-job servers: also alert players who hold a job but are not wearing it right now. Off: only the job they wear counts (duty always goes by the worn job).",
+      "tab": "alerts",
+      "group": "Who is alerted"
+    },
+    "Config.Jobs": {
+      "label": "Where jobs come from",
+      "tooltip": "Which job store poggy_core should prefer when a server has more than one.",
+      "tab": "jobs",
+      "group": "Jobs"
+    },
+    "Config.Jobs.Source": {
+      "label": "Job source",
+      "tooltip": "Automatic: poggy_core decides (poggy_multijob when it runs, else VORP's own multijob, else the framework's one job). Framework: only the worn job. Custom: your own resource, below.",
+      "tab": "jobs",
+      "group": "Jobs",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic"
+        },
+        {
+          "value": "framework",
+          "label": "The framework's job only"
+        },
+        {
+          "value": "poggy_multijob",
+          "label": "poggy_multijob"
+        },
+        {
+          "value": "vorp_multijob",
+          "label": "VORP's multijob"
+        },
+        {
+          "value": "custom",
+          "label": "Custom (below)"
+        }
+      ]
+    },
+    "Config.Jobs.Custom": {
+      "label": "Your own job script",
+      "tooltip": "Used when Job source is Custom.",
+      "tab": "jobs",
+      "group": "Jobs",
+      "advanced": true
+    },
+    "Config.Jobs.Custom.Resource": {
+      "label": "Resource name",
+      "tooltip": "Your job script's resource (folder) name.",
+      "tab": "jobs",
+      "group": "Jobs",
+      "advanced": true
+    },
+    "Config.Jobs.Custom.HasJobExport": {
+      "label": "Has-job export",
+      "tooltip": "Its server export (source, job) that returns true when the player holds the job.",
+      "tab": "jobs",
+      "group": "Jobs",
+      "advanced": true
+    },
+    "Config.Jobs.Custom.JobsOfExport": {
+      "label": "Jobs-of export",
+      "tooltip": "Its server export (source) that returns a list of { name, grade, active }.",
+      "tab": "jobs",
+      "group": "Jobs",
+      "advanced": true
+    },
+    "Config.Jobs.HeldJobsCount": {
+      "label": "Held jobs count for records",
+      "tooltip": "Held jobs count for the roster and records. Only the worn job counts for duty, alerts and powers.",
+      "tab": "jobs",
+      "group": "Jobs"
+    },
+    "Config.LawJobs": {
+      "label": "Law jobs",
+      "tooltip": "What '@law' means in an event's alert and exempt lists, and the jobs the duty check looks at. Exact job names. poggy_core's own law list also counts. vallaw rholaw blklaw strlaw stdenlaw are RSG's stock law jobs.",
+      "tab": "jobs",
+      "group": "Law and medical jobs",
+      "picker": "job"
+    },
+    "Config.MedicalJobs": {
+      "label": "Medical jobs",
+      "tooltip": "What '@medical' means in an event's alert list (/calldoctor). poggy_core's own medical list also counts.",
+      "tab": "jobs",
+      "group": "Law and medical jobs",
+      "picker": "job"
+    },
+    "Config.DutyCheckEnabled": {
+      "label": "Only alert on-duty law",
+      "tooltip": "Law jobs get law alerts only while on duty (Duty script below), and the NPC posse rides only when none are on duty. Off: every lawman counts as on duty.",
+      "tab": "jobs",
+      "group": "Duty"
+    },
+    "Config.Duty": {
+      "label": "Duty script",
+      "tooltip": "Which duty script decides who is an on-duty lawman.",
+      "tab": "jobs",
+      "group": "Duty"
+    },
+    "Config.Duty.Preset": {
+      "label": "Duty script",
+      "tooltip": "Where the on-duty answer comes from. Automatic uses the first one it finds running: outsider_policeman, vorp_police, rsg-lawman, qbr-policejob, bcc-law, then your framework through poggy_core. /witnessduty shows which one is in use.",
+      "tab": "jobs",
+      "group": "Duty",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automatic (first one found)"
+        },
+        {
+          "value": "outsider_policeman",
+          "label": "outsider_policeman"
+        },
+        {
+          "value": "vorp_police",
+          "label": "vorp_police"
+        },
+        {
+          "value": "rsg_lawman",
+          "label": "rsg-lawman"
+        },
+        {
+          "value": "qbr_policejob",
+          "label": "qbr-policejob"
+        },
+        {
+          "value": "bcc_law",
+          "label": "bcc-law / bcc-society"
+        },
+        {
+          "value": "framework",
+          "label": "My framework (through poggy_core)"
+        },
+        {
+          "value": "job_only",
+          "label": "Everyone with a law job"
+        },
+        {
+          "value": "custom",
+          "label": "Custom (Your own duty script)"
+        }
+      ]
+    },
+    "Config.Duty.Fallback": {
+      "label": "When the duty script cannot say",
+      "tooltip": "Everyone with a law job: law jobs count as on duty when no duty script can answer. Nobody: they count as off duty and get no law alerts.",
+      "tab": "jobs",
+      "group": "Duty",
+      "options": [
+        {
+          "value": "job_only",
+          "label": "Everyone with a law job"
+        },
+        {
+          "value": "off_duty",
+          "label": "Nobody"
+        }
+      ]
+    },
+    "Config.Duty.CacheSeconds": {
+      "label": "Remember duty for",
+      "tooltip": "Seconds a player's duty answer is remembered. A duty state bag or job change forgets it at once.",
+      "tab": "jobs",
+      "group": "Duty",
+      "min": 0,
+      "max": 300,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Duty.Custom": {
+      "label": "Your own duty script",
+      "tooltip": "Used when Duty script is Custom: a server export and/or a state bag of your duty script, and optionally its jail.",
+      "tab": "jobs",
+      "group": "Duty"
+    },
+    "Config.Duty.Custom.Resource": {
+      "label": "Resource name",
+      "tooltip": "Your duty script's resource (folder) name, e.g. my_duty.",
+      "tab": "jobs",
+      "group": "Duty",
+      "placeholder": "my_duty"
+    },
+    "Config.Duty.Custom.Export": {
+      "label": "Server export",
+      "tooltip": "Its server export that takes (source, job) and returns true when on duty, e.g. IsOnDuty.",
+      "tab": "jobs",
+      "group": "Duty",
+      "placeholder": "IsOnDuty"
+    },
+    "Config.Duty.Custom.StateBag": {
+      "label": "Player state bag",
+      "tooltip": "A player state bag key that is true when on duty, e.g. onDuty.",
+      "tab": "jobs",
+      "group": "Duty",
+      "placeholder": "onDuty"
+    },
+    "Config.Duty.Custom.IsJailedExport": {
+      "label": "Is-jailed export",
+      "tooltip": "Optional: an export (source) that returns true when the player is in jail. A jailed player is never reported or chased.",
+      "tab": "jobs",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Duty.Custom.JailedStateBag": {
+      "label": "Jailed state bag",
+      "tooltip": "Optional: a player state bag that is true while jailed.",
+      "tab": "jobs",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Duty.Custom.JailExport": {
+      "label": "Jail export",
+      "tooltip": "Optional: an export (source, minutes, reason) that jails a player after an NPC arrest.",
+      "tab": "jobs",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.DutyExportCall": {
+      "label": "Custom duty check (Lua)",
+      "tooltip": "Older way to plug in a duty script: one line of Lua, run on the server, that returns true when a player is on duty. These names can be used in it as they are: playerid, job, jobGrade, charId, identifier. Used while Duty script is Automatic or Custom.",
+      "tab": "jobs",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse": {
+      "label": "NPC posse",
+      "tooltip": "Lawmen who ride out when a witness reports a crime whose event asks for them, and no player lawman is on duty.",
+      "tab": "npclaw"
+    },
+    "Config.Witnesses.LawResponse.Enabled": {
+      "label": "Enabled",
+      "tooltip": "Master switch for the posse. Which crimes send it is each event's 'NPC law' setting in the designer.",
+      "tab": "npclaw",
+      "group": "Posse"
+    },
+    "Config.Witnesses.LawResponse.Debug": {
+      "label": "Posse debug",
+      "tooltip": "Prints the posse's decisions to the server console.",
+      "tab": "npclaw",
+      "group": "Posse",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.ResponseTime": {
+      "label": "Response time",
+      "tooltip": "How long after the report the posse sets out. The player is warned at once.",
+      "tab": "npclaw",
+      "group": "Posse",
+      "min": 0,
+      "max": 120000,
+      "step": 1000,
+      "unit": "ms"
+    },
+    "Config.Witnesses.LawResponse.Duration": {
+      "label": "Response duration",
+      "tooltip": "The longest a posse hunts. After this the player has got away.",
+      "tab": "npclaw",
+      "group": "Posse",
+      "min": 60000,
+      "max": 1800000,
+      "step": 30000,
+      "unit": "ms"
+    },
+    "Config.Witnesses.LawResponse.SpawnDistance": {
+      "label": "Spawn distance",
+      "tooltip": "How far from the player the officers appear.",
+      "tab": "npclaw",
+      "group": "Posse",
+      "min": 70,
+      "max": 300,
+      "step": 5,
+      "unit": "m"
+    },
+    "Config.Witnesses.LawResponse.DespawnDistance": {
+      "label": "Escape distance",
+      "tooltip": "Get this far from every officer and the player has escaped. The server measures it.",
+      "tab": "npclaw",
+      "group": "Posse",
+      "min": 50,
+      "max": 500,
+      "step": 5,
+      "unit": "m"
+    },
+    "Config.Witnesses.LawResponse.PlayerLEOPriority": {
+      "label": "Player lawmen first",
+      "tooltip": "NPC law rides only while no player lawman is on duty.",
+      "tab": "npclaw",
+      "group": "Posse"
+    },
+    "Config.Witnesses.LawResponse.EnableBlips": {
+      "label": "Officer blips",
+      "tooltip": "Shows each NPC officer on the wanted player's map.",
+      "tab": "npclaw",
+      "group": "Officer blips"
+    },
+    "Config.Witnesses.LawResponse.BlipSprite": {
+      "label": "Officer blip sprite",
+      "tooltip": "The blip sprite for NPC officers, e.g. blip_ambient_law.",
+      "tab": "npclaw",
+      "group": "Officer blips",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.BlipScale": {
+      "label": "Officer blip size",
+      "tooltip": "Size of the officer blips. 1.0 is normal.",
+      "tab": "npclaw",
+      "group": "Officer blips",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1
+    },
+    "Config.Witnesses.LawResponse.AllowSurrender": {
+      "label": "Allow surrender",
+      "tooltip": "A wanted player can put their hands up and be arrested instead of fighting.",
+      "tab": "npclaw",
+      "group": "Surrender and arrest"
+    },
+    "Config.Witnesses.LawResponse.ArrestDistance": {
+      "label": "Arrest distance",
+      "tooltip": "How close a lawman must be to a surrendered player to arrest them. The server measures it.",
+      "tab": "npclaw",
+      "group": "Surrender and arrest",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Witnesses.LawResponse.ArrestWaitSeconds": {
+      "label": "Server arrest after",
+      "tooltip": "Seconds a surrendered player may stand with a lawman at arm's length before the server arrests them itself (their game usually asks first).",
+      "tab": "npclaw",
+      "group": "Surrender and arrest",
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.ReleaseSeconds": {
+      "label": "Let go after",
+      "tooltip": "Seconds the lawmen take to let a player go with a warning when no jail can take them.",
+      "tab": "npclaw",
+      "group": "Surrender and arrest",
+      "min": 5,
+      "max": 300,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.DespawnTimeout": {
+      "label": "Ride-off time",
+      "tooltip": "Seconds the lawmen get to ride off out of sight before whatever is left of the posse is removed.",
+      "tab": "npclaw",
+      "group": "Posse",
+      "min": 5,
+      "max": 300,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.SurrenderMovementTolerance": {
+      "label": "Surrender movement tolerance",
+      "tooltip": "How far a surrendering player can move before it counts as running.",
+      "tab": "npclaw",
+      "group": "Surrender and arrest",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Witnesses.LawResponse.JailTime": {
+      "label": "Jail time by severity",
+      "tooltip": "Minutes in jail after an arrest, by the event's severity. Used only when something can jail: the Jail call, a jail export under Your own duty script, or the built-in Sisika jail.",
+      "tab": "npclaw",
+      "group": "Surrender and arrest"
+    },
+    "Config.Witnesses.LawResponse.JailTime.*": {
+      "min": 0,
+      "max": 240,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Witnesses.LawResponse.JailExportCall": {
+      "label": "Jail call (Lua)",
+      "tooltip": "One line of Lua, run on the server, that jails an arrested player through your jail script. These names can be used in it as they are: src, charId, timeInSeconds, minutes, reason. Leave empty to use the built-in jail (when on) or let the arrest stand on its own.",
+      "tab": "npclaw",
+      "group": "Surrender and arrest",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.HorseModels": {
+      "label": "Officer horses",
+      "tooltip": "Horse models mounted officers ride. One is picked at random.",
+      "tab": "npclaw",
+      "group": "Officer horses and weapons",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.Weapons": {
+      "label": "Officer weapons",
+      "tooltip": "Weapons officers may carry. One is picked at random for each.",
+      "tab": "npclaw",
+      "group": "Officer horses and weapons",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.FallbackModels": {
+      "label": "Fallback lawmen",
+      "tooltip": "Lawmen used when a town's model does not load. The server only accepts posse members of the town's models, these, and the horses.",
+      "tab": "npclaw",
+      "group": "Officer horses and weapons",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes": {
+      "label": "Posse by severity",
+      "tooltip": "How big and how aggressive the posse is for each severity (each event picks its severity).",
+      "tab": "npclaw"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.LOW": {
+      "label": "Low severity posse",
+      "tab": "npclaw"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.LOW.MinOfficers": {
+      "label": "Fewest officers",
+      "tooltip": "The smallest posse for this severity.",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.LOW.MaxOfficers": {
+      "label": "Most officers",
+      "tooltip": "The largest posse for this severity.",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.LOW.Aggressiveness": {
+      "label": "Aggressiveness",
+      "tooltip": "How hard they fight: their aim, and how long they warn.",
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.LOW.MountedPercent": {
+      "label": "Mounted officers",
+      "tooltip": "Percent who ride in on horseback.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.LOW.Probability": {
+      "label": "Chance to respond",
+      "tooltip": "Percent chance the posse rides out at all.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.MEDIUM": {
+      "label": "Medium severity posse",
+      "tab": "npclaw"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.MEDIUM.MinOfficers": {
+      "label": "Fewest officers",
+      "tooltip": "The smallest posse for this severity.",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.MEDIUM.MaxOfficers": {
+      "label": "Most officers",
+      "tooltip": "The largest posse for this severity.",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.MEDIUM.Aggressiveness": {
+      "label": "Aggressiveness",
+      "tooltip": "How hard they fight: their aim, and how long they warn.",
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.MEDIUM.MountedPercent": {
+      "label": "Mounted officers",
+      "tooltip": "Percent who ride in on horseback.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.MEDIUM.Probability": {
+      "label": "Chance to respond",
+      "tooltip": "Percent chance the posse rides out at all.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.HIGH": {
+      "label": "High severity posse",
+      "tab": "npclaw"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.HIGH.MinOfficers": {
+      "label": "Fewest officers",
+      "tooltip": "The smallest posse for this severity.",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.HIGH.MaxOfficers": {
+      "label": "Most officers",
+      "tooltip": "The largest posse for this severity.",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.HIGH.Aggressiveness": {
+      "label": "Aggressiveness",
+      "tooltip": "How hard they fight: their aim, and how long they warn.",
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.HIGH.MountedPercent": {
+      "label": "Mounted officers",
+      "tooltip": "Percent who ride in on horseback.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Witnesses.LawResponse.ResponseTypes.HIGH.Probability": {
+      "label": "Chance to respond",
+      "tooltip": "Percent chance the posse rides out at all.",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Witnesses.DefaultLawModels": {
+      "label": "Posse models outside towns",
+      "tooltip": "Ped models used for the posse outside the towns.",
+      "tab": "npclaw",
+      "group": "Officer horses and weapons",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail": {
+      "label": "The built-in Sisika jail",
+      "tooltip": "What every prison shares (uniform, how time counts, the longest sentence, escapes) and the grounds of Sisika. The switch sends NPC arrests there too, when the Jail call is empty and no jail export is set.",
+      "tab": "jail"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.Enabled": {
+      "label": "Jail NPC arrests too",
+      "tooltip": "On: an arrested player is taken to Sisika for the jail time of the crime's severity, in the prison uniform, kept on the grounds by the server, the time left on screen.",
+      "tab": "jail",
+      "group": "Jail"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.TimeCounts": {
+      "label": "Time counts",
+      "tooltip": "While they play: the time runs only while the prisoner is online. Always: it runs offline too.",
+      "tab": "jail",
+      "group": "Jail",
+      "options": [
+        {
+          "value": "online",
+          "label": "While they play"
+        },
+        {
+          "value": "always",
+          "label": "Always"
+        }
+      ]
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.Center": {
+      "label": "Prison grounds centre",
+      "tooltip": "The middle of the prison grounds.",
+      "tab": "jail",
+      "group": "The grounds",
+      "picker": "coords"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.Radius": {
+      "label": "Grounds radius",
+      "tooltip": "How far the grounds reach from the middle.",
+      "tab": "jail",
+      "group": "The grounds",
+      "min": 10,
+      "max": 1000,
+      "step": 5,
+      "unit": "m"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.Spawn": {
+      "label": "Where prisoners are put",
+      "tooltip": "The spot a prisoner arrives at.",
+      "tab": "jail",
+      "group": "The grounds",
+      "picker": "coords"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.SpawnHeading": {
+      "label": "Facing on arrival",
+      "tooltip": "The way they face there.",
+      "tab": "jail",
+      "group": "The grounds",
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.Release": {
+      "label": "Where they are let out",
+      "tooltip": "The spot a prisoner is released at.",
+      "tab": "jail",
+      "group": "The grounds",
+      "picker": "coords"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.ReleaseHeading": {
+      "label": "Facing on release",
+      "tooltip": "The way they face there.",
+      "tab": "jail",
+      "group": "The grounds",
+      "min": 0,
+      "max": 360,
+      "step": 1
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.Outfit": {
+      "label": "Prison uniform",
+      "tooltip": "Put prisoners in the uniform; their own clothes come back on release.",
+      "tab": "jail",
+      "group": "Jail"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.RestoreCommand": {
+      "label": "Clothing reload command",
+      "tooltip": "A command run on the prisoner's game to put their own clothes back on release, only when poggy_core cannot reload them itself. Empty: none.",
+      "tab": "jail",
+      "group": "Jail",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.MaxMinutes": {
+      "label": "Longest sentence",
+      "tooltip": "The longest sentence, in minutes.",
+      "tab": "jail",
+      "group": "Jail",
+      "min": 1,
+      "max": 10080,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.AllowEscape": {
+      "label": "Escapes possible",
+      "tooltip": "Getting far enough past the walls is an escape. Off: they are brought back.",
+      "tab": "jail",
+      "group": "Escapes"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.EscapeDistance": {
+      "label": "Escape distance",
+      "tooltip": "How far past the grounds counts as escaped.",
+      "tab": "jail",
+      "group": "Escapes",
+      "min": 5,
+      "max": 1000,
+      "step": 5,
+      "unit": "m"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.EscapeAlert": {
+      "label": "Alert the law on an escape",
+      "tooltip": "An escape sends an alert to on-duty law.",
+      "tab": "jail",
+      "group": "Escapes"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.CheckSeconds": {
+      "label": "Wall check every",
+      "tooltip": "How often the server checks that prisoners are inside.",
+      "tab": "jail",
+      "group": "Escapes",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.ReturnMargin": {
+      "label": "Brought back past",
+      "tooltip": "How far past the grounds before the server brings a prisoner back itself.",
+      "tab": "jail",
+      "group": "Escapes",
+      "min": 2,
+      "max": 200,
+      "step": 1,
+      "unit": "m",
+      "advanced": true
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.JailCommand": {
+      "label": "Jail command",
+      "tooltip": "The staff command that jails (no slash). Empty: /jail, or /witnessjail when another police script with its own /jail is on the server. Restart after changing it.",
+      "tab": "jail",
+      "group": "Commands"
+    },
+    "Config.Witnesses.LawResponse.BuiltinJail.UnjailCommand": {
+      "label": "Release command",
+      "tooltip": "The staff command that releases (no slash). Empty: /unjail, or /witnessunjail when another police script is on the server.",
+      "tab": "jail",
+      "group": "Commands"
+    },
+    "Config.Witnesses.Client": {
+      "label": "Players' games",
+      "tooltip": "Settings only the players' games read: how witnesses move, look and report, and how alerts show.",
+      "tab": "client"
+    },
+    "Config.Witnesses.Client.Debug": {
+      "label": "Client debug",
+      "tooltip": "Prints the witness engine's decisions to the F8 console.",
+      "tab": "client",
+      "group": "Diagnostics",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.Speech": {
+      "label": "Witnesses speak",
+      "tooltip": "Witnesses shout and plead out loud.",
+      "tab": "client",
+      "group": "Witnesses"
+    },
+    "Config.Witnesses.Client.WitnessBlips": {
+      "label": "Witness blips",
+      "tooltip": "A blip on each witness, coloured by how close they are to the law.",
+      "tab": "client",
+      "group": "Witnesses"
+    },
+    "Config.Witnesses.Client.WitnessBlipSprite": {
+      "label": "Witness blip sprite",
+      "tooltip": "The blip on a witness, e.g. blip_ambient_eyewitness.",
+      "tab": "client",
+      "group": "Witnesses",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.WitnessBlipScale": {
+      "label": "Witness blip size",
+      "tooltip": "1.0 is normal.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1
+    },
+    "Config.Witnesses.Client.ReactionDelay": {
+      "label": "Reaction delay",
+      "tooltip": "How long a witness turns toward the crime before running. 0 makes them flee at once.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 0,
+      "max": 5000,
+      "step": 100,
+      "unit": "ms"
+    },
+    "Config.Witnesses.Client.RequiredDistance": {
+      "label": "Escape distance",
+      "tooltip": "How far a witness must get from the suspect before reporting.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 2,
+      "max": 500,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.Witnesses.Client.ReportGracePeriod": {
+      "label": "Time to report",
+      "tooltip": "Seconds a witness must stay away before the report counts: the suspect's last chance.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Witnesses.Client.ForcedReportMultiplier": {
+      "label": "Instant report multiplier",
+      "tooltip": "A witness this many times the escape distance away reports at once.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 1,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Witnesses.Client.MaxEscapeTime": {
+      "label": "Give-up time",
+      "tooltip": "Seconds before a witness who cannot get away gives up.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 20,
+      "max": 1800,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.Witnesses.Client.TelegraphMaxTime": {
+      "label": "Telegraph walk time",
+      "tooltip": "Seconds a 'telegraph' witness may take to reach the office.",
+      "tab": "client",
+      "group": "Witnesses",
+      "min": 30,
+      "max": 1800,
+      "step": 10,
+      "unit": "seconds"
+    },
+    "Config.Witnesses.Client.SuspectNotices": {
+      "label": "'Someone saw you' messages",
+      "tooltip": "Tell the suspect when someone saw what they did.",
+      "tab": "client",
+      "group": "Witnesses"
+    },
+    "Config.Witnesses.Client.IgnoreScriptPeds": {
+      "label": "Ignore other scripts' NPCs",
+      "tooltip": "Townsfolk other scripts placed (shopkeepers, job NPCs) are never witnesses.",
+      "tab": "client",
+      "group": "Witnesses"
+    },
+    "Config.Witnesses.Client.Temperament": {
+      "label": "Temperament",
+      "tooltip": "How witnesses react after the first turn, in parts: they run, cower (and report once the suspect has gone), or put their hands up (only when the suspect is armed).",
+      "tab": "client",
+      "group": "Witnesses"
+    },
+    "Config.Witnesses.Client.ProposeGap": {
+      "label": "Proposal gap",
+      "tooltip": "Seconds before a player's game proposes the same event again (a zone or a detected crime).",
+      "tab": "client",
+      "group": "Checks",
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.ProposalsPerMinute": {
+      "label": "Proposals per minute",
+      "tooltip": "The most proposals a player's game sends in a minute. The server refuses more than 10.",
+      "tab": "client",
+      "group": "Checks",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "advanced": true
+    },
+    "Config.Witnesses.Client.IntimidateSeconds": {
+      "label": "Threat hold time",
+      "tooltip": "Seconds a player must keep a gun on a witness who can see them before the server rolls the event's intimidation chance.",
+      "tab": "client",
+      "group": "Silencing",
+      "min": 1,
+      "max": 15,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Witnesses.Client.BribeDistance": {
+      "label": "Bribe prompt distance",
+      "tooltip": "How close a player stands to a witness for the bribe prompt. Keep it below Bribe distance (server).",
+      "tab": "client",
+      "group": "Silencing",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Witnesses.Client.IntimidateDistance": {
+      "label": "Threat distance",
+      "tooltip": "How close a player aims at a witness to scare them. Keep it below Threat distance (server).",
+      "tab": "client",
+      "group": "Silencing",
+      "min": 2,
+      "max": 25,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Witnesses.Client.BribeControl": {
+      "label": "Bribe key",
+      "tooltip": "The key for 'Pay to forget' (a control name such as INPUT_INTERACT_OPTION1).",
+      "tab": "client",
+      "group": "Silencing",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.AlertRoutes": {
+      "label": "Routes to alerts",
+      "tooltip": "Alerts that ask for a route draw one on the lawman's map.",
+      "tab": "client",
+      "group": "Alerts"
+    },
+    "Config.Witnesses.Client.PersistentBlips": {
+      "label": "Blips that wait",
+      "tooltip": "Alert blips that wait until the lawman arrives stay until then.",
+      "tab": "client",
+      "group": "Alerts"
+    },
+    "Config.Witnesses.Client.PersistentClearDistance": {
+      "label": "Arrival distance",
+      "tooltip": "How close a lawman must come to clear a blip that waits for him.",
+      "tab": "client",
+      "group": "Alerts",
+      "min": 5,
+      "max": 500,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.Witnesses.Client.AlertBlipScale": {
+      "label": "Alert blip size",
+      "tooltip": "The size of the blip in the middle of an alert's area.",
+      "tab": "client",
+      "group": "Alerts",
+      "min": 0.2,
+      "max": 3,
+      "step": 0.1
+    },
+    "Config.Witnesses.Client.AlertVolume": {
+      "label": "Alert sound volume",
+      "tooltip": "How loud the alert card's sound plays: 0 silent, 1 full.",
+      "tab": "client",
+      "group": "Alerts",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Witnesses.Client.AlertFrontendSound": {
+      "label": "Game chime with alerts",
+      "tooltip": "The game's own chime with an alert, as a sound name and sound set, on top of the page's sound. Off (false): the page's sound only.",
+      "tab": "client",
+      "group": "Alerts",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.CheckInterval": {
+      "label": "Witness check interval",
+      "tooltip": "Milliseconds between witness checks while any witness is running.",
+      "tab": "client",
+      "group": "Performance",
+      "min": 100,
+      "max": 2000,
+      "step": 50,
+      "unit": "ms",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.MaxCandidates": {
+      "label": "Townsfolk looked at",
+      "tooltip": "The most townsfolk looked at for one crime (nearest first).",
+      "tab": "client",
+      "group": "Performance",
+      "min": 5,
+      "max": 80,
+      "step": 1,
+      "advanced": true
+    },
+    "Config.Witnesses.Client.ArmedTick": {
+      "label": "Weapon check interval",
+      "tooltip": "Milliseconds between checks of the player's weapon for the shooting and threatening detectors.",
+      "tab": "client",
+      "group": "Performance",
+      "min": 100,
+      "max": 1000,
+      "step": 50,
+      "unit": "ms",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.ZoneTick": {
+      "label": "Zone check interval",
+      "tooltip": "Milliseconds between zone checks.",
+      "tab": "client",
+      "group": "Performance",
+      "min": 250,
+      "max": 5000,
+      "step": 50,
+      "unit": "ms",
+      "advanced": true
+    },
+    "Config.Witnesses.Client.ZonePrefilter": {
+      "label": "Zone reach",
+      "tooltip": "Zones further away than this are not checked at all.",
+      "tab": "client",
+      "group": "Performance",
+      "min": 20,
+      "max": 2000,
+      "step": 10,
+      "unit": "m",
+      "advanced": true
+    },
+    "Config.Police.Enabled": {
+      "label": "Police side",
+      "tooltip": "OFF until you switch it on. Off, only the witnesses run. On: departments and ranks, duty and duty pay, hiring, cuffs, escort, wagons, searching, the evidence locker, the armoury and holding cells. The Sheriff's Ledger and the website each have their own switch as well, and both need this on. Restart poggy_police after changing it.",
+      "tab": "police",
+      "group": "Switch"
+    },
+    "Config.Police.Admin": {
+      "label": "Police admins",
+      "tooltip": "Who sets up offices, ranks and grants, edits the statute book, and may hire, dismiss and supervise in any office. Admins never cuff or jail unless they are also an officer on duty.",
+      "tab": "police",
+      "group": "Admins"
+    },
+    "Config.Police.Admin.Ace": {
+      "label": "Admin ACE",
+      "tooltip": "The ACE that makes someone a police admin. Give it in server.cfg: add_ace group.admin poggy_police.admin allow. The website's console command (policeweb) always checks poggy_police.admin.",
+      "tab": "police",
+      "group": "Admins",
+      "advanced": true
+    },
+    "Config.Police.Admin.FrameworkAdmins": {
+      "label": "Framework admins",
+      "tooltip": "On: your framework's admins are police admins too, with no ACE line.",
+      "tab": "police",
+      "group": "Admins"
+    },
+    "Config.Police.Admin.OpenMdt": {
+      "label": "Admins open the MDT",
+      "tooltip": "On: admins may link to the website MDT and read police and medical records with no badge. They are not listed as police or shown on duty unless they also hold the job. Off: the website and the Medical Register need a post.",
+      "tab": "police",
+      "group": "Admins"
+    },
+    "Config.Police.Departments": {
+      "label": "Departments",
+      "tooltip": "Offices and their ranks live in the database and are made in the Ledger (Admin, Departments). The first start makes a Sheriff's Office (Deputy, Undersheriff, Sheriff) and The Bench (Judge), and never touches them again.",
+      "tab": "police",
+      "group": "Departments"
+    },
+    "Config.Police.Departments.SeedFromJobs": {
+      "label": "Make offices from law jobs",
+      "tooltip": "RSG and QBR: at start, make an office for every law job that has grade names and no office yet. VORP keeps no grade names, so on VORP you make offices by hand in the Ledger.",
+      "tab": "police",
+      "group": "Departments"
+    },
+    "Config.Police.Departments.SeedPay": {
+      "label": "Pay for new ranks",
+      "tooltip": "What every rank of an office made from a job is paid each pay interval. Change it per rank afterwards.",
+      "tab": "police",
+      "group": "Departments",
+      "min": 0,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "$"
+    },
+    "Config.Police.Departments.SeedPowers": {
+      "label": "Starting powers",
+      "tooltip": "The powers the ranks of an office made from a job start with: the lowest grade, the grades in between, and the top grade. Change them per rank in the Ledger afterwards.",
+      "tab": "police",
+      "group": "Departments",
+      "advanced": true
+    },
+    "Config.Police.Departments.SeedPowers.lowest": {
+      "label": "Starting powers: lowest grade",
+      "tooltip": "Power names, one chip each. The names: cuff, search, jail, fine, warrant_request, warrant_sign, bounty_post, records_write, records_delete, records_purge, evidence_process, investigate, deputise, hire, fire, promote, manage_any_department, armoury, designer, roster_view, roster_view_all, roster_manage, roster_hidden, admin.",
+      "tab": "police",
+      "group": "Departments",
+      "advanced": true
+    },
+    "Config.Police.Departments.SeedPowers.middle": {
+      "label": "Starting powers: middle grades",
+      "tooltip": "Power names, one chip each. The names: cuff, search, jail, fine, warrant_request, warrant_sign, bounty_post, records_write, records_delete, records_purge, evidence_process, investigate, deputise, hire, fire, promote, manage_any_department, armoury, designer, roster_view, roster_view_all, roster_manage, roster_hidden, admin.",
+      "tab": "police",
+      "group": "Departments",
+      "advanced": true
+    },
+    "Config.Police.Departments.SeedPowers.top": {
+      "label": "Starting powers: top grade",
+      "tooltip": "Power names, one chip each. The names: cuff, search, jail, fine, warrant_request, warrant_sign, bounty_post, records_write, records_delete, records_purge, evidence_process, investigate, deputise, hire, fire, promote, manage_any_department, armoury, designer, roster_view, roster_view_all, roster_manage, roster_hidden, admin.",
+      "tab": "police",
+      "group": "Departments",
+      "advanced": true
+    },
+    "Config.Police.Departments.FieldGrantsNeedBadge": {
+      "label": "Field grants need a badge",
+      "tooltip": "A power given to one person (cuff, search, jail, fine ...) works only while they are an officer on duty. Off: someone with such a grant and no badge uses it anywhere, with no duty at all. Usually leave it on.",
+      "tab": "police",
+      "group": "Departments"
+    },
+    "Config.Police.Departments.ImportVorpPolice": {
+      "label": "Bring over vorp_police",
+      "tooltip": "once: at the first start, read vorp_police's config (even with vorp_police stopped) and make its departments and ranks here, with the same pay per hour and the same hiring rules. Skipped if you already edited departments here. off: never by itself. The console command policeimport vorp_police runs it any time.",
+      "tab": "police",
+      "group": "Departments",
+      "options": [
+        {
+          "value": "once",
+          "label": "Once, at the first start"
+        },
+        {
+          "value": "off",
+          "label": "Off"
+        }
+      ]
+    },
+    "Config.Police.Departments.VorpPoliceResource": {
+      "label": "vorp_police's folder name",
+      "tooltip": "The resource the import reads configs/config.lua from.",
+      "tab": "police",
+      "group": "Departments",
+      "advanced": true
+    },
+    "Config.Police.Departments.RankBy": {
+      "label": "Find the rank by",
+      "tooltip": "auto: a job label that names a rank wins (vorp_police keeps the rank there, often at grade 0), else the grade. grade: the grade only. label: the job label only. Hiring and promoting also write the rank's name as the job label.",
+      "tab": "police",
+      "group": "Departments",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Label, then grade"
+        },
+        {
+          "value": "grade",
+          "label": "Grade"
+        },
+        {
+          "value": "label",
+          "label": "Label"
+        }
+      ]
+    },
+    "Config.Police.Duty": {
+      "label": "Duty",
+      "tooltip": "Clocking in and out, statuses, call-signs, the roster, timesheets and duty pay.",
+      "tab": "police",
+      "group": "Duty"
+    },
+    "Config.Police.Duty.Own": {
+      "label": "Keep duty here",
+      "tooltip": "On: poggy_police keeps duty itself for every office's job and tells other scripts who is on duty. Off: the duty script picked under Jobs & duty decides, and the duty commands below are not used.",
+      "tab": "police",
+      "group": "Duty"
+    },
+    "Config.Police.Duty.MirrorToFramework": {
+      "label": "Set the framework's duty too",
+      "tooltip": "Also switch the framework's own on/off duty. Skipped while Pay mode is poggy, so RSG and QBR paychecks do not pay a second time. With Pay mode framework, this is what makes the framework pay.",
+      "tab": "police",
+      "group": "Duty"
+    },
+    "Config.Police.Duty.LegacyBag": {
+      "label": "Duty flag for vorp_police scripts",
+      "tooltip": "The on/off duty flag that scripts made for vorp_police read (doors, billing, robberies, vorp_paycheck). Set for law offices and the bench, never medical. Empty switches it off. If vorp_paycheck pays your law jobs on this flag while Pay mode is poggy, officers are paid twice.",
+      "tab": "police",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Police.Duty.DefaultStatus": {
+      "label": "Status at clock-in",
+      "tooltip": "The status id an officer starts a shift with. Must be one of the ids in Statuses.",
+      "tab": "police",
+      "group": "Duty"
+    },
+    "Config.Police.Duty.HelpAlertMinutes": {
+      "label": "Help alert minutes",
+      "tooltip": "A help status (In pursuit) alerts the office at most once per officer in this many minutes. 0: every time.",
+      "tab": "police",
+      "group": "Duty",
+      "min": 0,
+      "max": 60,
+      "unit": "minutes"
+    },
+    "Config.Police.Duty.Notice": {
+      "label": "On / off duty notice",
+      "tooltip": "The notice someone sees going on or off duty.",
+      "tab": "police",
+      "group": "Duty"
+    },
+    "Config.Police.Duty.Notice.Style": {
+      "label": "Notice style",
+      "tooltip": "advanced: the right-hand notice with a sheriff star, green going on and red going off, as vorp_police shows it. plain: the ordinary notice.",
+      "tab": "police",
+      "group": "Duty",
+      "options": [
+        {
+          "value": "advanced",
+          "label": "Advanced (vorp_police)"
+        },
+        {
+          "value": "plain",
+          "label": "Plain"
+        }
+      ]
+    },
+    "Config.Police.Duty.Notice.Dict": {
+      "label": "Notice icon set",
+      "tooltip": "The texture dictionary of the notice's icon.",
+      "tab": "police",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Police.Duty.Notice.Icon": {
+      "label": "Notice icon",
+      "tooltip": "The icon in the notice.",
+      "tab": "police",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Police.Duty.Notice.OnColor": {
+      "label": "Going on duty colour",
+      "tooltip": "The game colour name of the notice going on duty.",
+      "tab": "police",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Police.Duty.Notice.OffColor": {
+      "label": "Going off duty colour",
+      "tooltip": "The game colour name of the notice going off duty.",
+      "tab": "police",
+      "group": "Duty",
+      "advanced": true
+    },
+    "Config.Police.Duty.Notice.Duration": {
+      "label": "Notice time",
+      "tooltip": "How long the notice stays, in milliseconds.",
+      "tab": "police",
+      "group": "Duty",
+      "min": 1000,
+      "max": 20000,
+      "unit": "ms"
+    },
+    "Config.Police.Duty.CardPosition": {
+      "label": "Duty card position",
+      "tooltip": "Where the duty card (call-sign, status, time and pay) sits on screen. off: no card. Each player can still hide their own with /dutycard.",
+      "tab": "police",
+      "group": "Duty",
+      "options": [
+        {
+          "value": "top-right",
+          "label": "Top right"
+        },
+        {
+          "value": "top-left",
+          "label": "Top left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "bottom-right",
+          "label": "Bottom right"
+        },
+        {
+          "value": "off",
+          "label": "No card"
+        }
+      ]
+    },
+    "Config.Police.Duty.AutoCallsign": {
+      "label": "Give call-signs",
+      "tooltip": "Give each officer a call-sign from the office's pattern at their first shift (\"Sheriff 3\").",
+      "tab": "police",
+      "group": "Call-signs"
+    },
+    "Config.Police.Duty.SelfCallsign": {
+      "label": "Officers set their own",
+      "tooltip": "Officers may set their own call-sign with /callsign. Off: only those who may hire (and admins) set them.",
+      "tab": "police",
+      "group": "Call-signs"
+    },
+    "Config.Police.Duty.UniqueCallsigns": {
+      "label": "One call-sign each",
+      "tooltip": "Two officers of the same office never share a call-sign.",
+      "tab": "police",
+      "group": "Call-signs"
+    },
+    "Config.Police.Duty.CallsignMax": {
+      "label": "Longest call-sign",
+      "tooltip": "Letters allowed in a call-sign (2 to 24).",
+      "tab": "police",
+      "group": "Call-signs",
+      "min": 2,
+      "max": 24
+    },
+    "Config.Police.Duty.AfkMinutes": {
+      "label": "Idle minutes",
+      "tooltip": "No movement and no key pressed for this long pauses duty pay; the officer is told, and pay resumes when they move. 0: never pause.",
+      "tab": "police",
+      "group": "Duty",
+      "min": 0,
+      "max": 120,
+      "unit": "minutes"
+    },
+    "Config.Police.Duty.TickSeconds": {
+      "label": "Count every",
+      "tooltip": "How often duty time and pay are counted.",
+      "tab": "police",
+      "group": "Duty",
+      "min": 5,
+      "max": 300,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Duty.MaxShiftHours": {
+      "label": "Max shift hours",
+      "tooltip": "A supervisor's correction may not make a shift longer than this.",
+      "tab": "police",
+      "group": "Duty",
+      "min": 1,
+      "max": 72,
+      "unit": "hours"
+    },
+    "Config.Police.Duty.Pay": {
+      "label": "Duty pay",
+      "tooltip": "Who pays officers for time on duty.",
+      "tab": "police",
+      "group": "Duty pay"
+    },
+    "Config.Police.Duty.Pay.Mode": {
+      "label": "Pay mode",
+      "tooltip": "none: nobody is paid here. framework: your framework's paycheck pays and the duty card shows hours only. poggy: each rank's pay, every pay interval on duty.",
+      "tab": "police",
+      "group": "Duty pay",
+      "options": [
+        {
+          "value": "none",
+          "label": "None"
+        },
+        {
+          "value": "framework",
+          "label": "Framework paycheck"
+        },
+        {
+          "value": "poggy",
+          "label": "Each rank's pay (here)"
+        }
+      ]
+    },
+    "Config.Police.Duty.Pay.IntervalMinutes": {
+      "label": "Pay interval",
+      "tooltip": "Every this many active minutes on duty, the officer gets their rank's pay.",
+      "tab": "police",
+      "group": "Duty pay",
+      "min": 1,
+      "max": 240,
+      "unit": "minutes"
+    },
+    "Config.Police.Duty.Pay.Source": {
+      "label": "Pay from",
+      "tooltip": "server: new money. account: from the office's job account in Poggy Banking.",
+      "tab": "police",
+      "group": "Duty pay",
+      "options": [
+        {
+          "value": "server",
+          "label": "New money"
+        },
+        {
+          "value": "account",
+          "label": "The office's bank account"
+        }
+      ]
+    },
+    "Config.Police.Duty.Pay.FallbackToServer": {
+      "label": "New money when there is no account",
+      "tooltip": "With Pay from account: pay new money when Poggy Banking is not running or the job has no account. An account that is simply empty never falls back: the officer is told the office cannot pay.",
+      "tab": "police",
+      "group": "Duty pay"
+    },
+    "Config.Police.Duty.Pay.Currency": {
+      "label": "Currency",
+      "tooltip": "Which money pay is given in. Empty means cash. Set it in config/police.lua.",
+      "tab": "police",
+      "group": "Duty pay",
+      "advanced": true
+    },
+    "Config.Police.Duty.Pay.MaxPerInterval": {
+      "label": "Highest rank pay",
+      "tooltip": "The most a rank may be set to pay per interval; the Ledger's Admin screen refuses more.",
+      "tab": "police",
+      "group": "Duty pay",
+      "min": 0,
+      "max": 100000,
+      "unit": "$"
+    },
+    "Config.Police.Duty.Commands": {
+      "label": "Duty commands",
+      "tooltip": "The names of the duty chat commands. All empty by default: the Lawman's Belt has duty on and off, the status, the call-sign and the hours. A name brings one back; vorp_police already uses onduty, offduty, dutytime, checkdutytime and dutycheck, so pick other names if it runs. /dutycard is always there.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.Toggle": {
+      "label": "On or off duty",
+      "tooltip": "/duty: on duty, or off when already on. Empty by default (the Belt).",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.On": {
+      "label": "On duty",
+      "tooltip": "/onduty. Empty by default (the Belt). vorp_police uses this name too.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.Off": {
+      "label": "Off duty",
+      "tooltip": "/offduty. Empty by default (the Belt). vorp_police uses this name too.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.Status": {
+      "label": "Change status",
+      "tooltip": "/dutystatus pursuit. With no word it lists the statuses. Empty by default (the Belt).",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.Callsign": {
+      "label": "Set call-sign",
+      "tooltip": "/callsign Valentine 2. Empty by default (the Belt).",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.Time": {
+      "label": "Own hours",
+      "tooltip": "/dutytime: your hours today, this week, this month and all time. Empty by default. vorp_police uses this name too.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.CheckOther": {
+      "label": "Someone's hours",
+      "tooltip": "/checkdutytime <id>: supervisors of that office, and admins. Empty by default (the Ledger's roster). vorp_police uses this name too.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Duty.Commands.Check": {
+      "label": "Lawmen on duty",
+      "tooltip": "/dutycheck: how many lawmen are on duty in each office. Empty by default (the Ledger's roster). vorp_police uses this name too.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Management": {
+      "label": "Hiring and ranks",
+      "tooltip": "Hiring, dismissing and changing ranks, from the Ledger's personnel page or the commands below. Only a rank with the power, in its own office, over lower ranks.",
+      "tab": "police",
+      "group": "Hiring and ranks"
+    },
+    "Config.Police.Management.HireDistance": {
+      "label": "Hire in person within",
+      "tooltip": "How close the boss must stand to someone they hire in person. 0: anywhere.",
+      "tab": "police",
+      "group": "Hiring and ranks",
+      "min": 0,
+      "max": 100,
+      "unit": "metres"
+    },
+    "Config.Police.Management.OfflineHire": {
+      "label": "Hire people who are not on",
+      "tooltip": "Hire, dismiss or re-rank someone who is not connected. Needs a multi-job script poggy_core reads (Poggy Multijob); without one only connected players can be changed.",
+      "tab": "police",
+      "group": "Hiring and ranks"
+    },
+    "Config.Police.Management.FireToJob": {
+      "label": "Job after dismissal",
+      "tooltip": "The job someone dismissed is given when no multi-job script runs.",
+      "tab": "police",
+      "group": "Hiring and ranks",
+      "picker": "job"
+    },
+    "Config.Police.Management.FireToGrade": {
+      "label": "Grade after dismissal",
+      "tooltip": "The grade of that job.",
+      "tab": "police",
+      "group": "Hiring and ranks",
+      "min": 0,
+      "max": 20
+    },
+    "Config.Police.Management.CapPromotions": {
+      "label": "Cap promotions",
+      "tooltip": "A rank's \"Hire up to grade\" also caps the grades it may promote someone to.",
+      "tab": "police",
+      "group": "Hiring and ranks"
+    },
+    "Config.Police.Management.Commands": {
+      "label": "Hiring commands",
+      "tooltip": "Chat commands for bosses on servers that do not use the Ledger. Empty switches one off.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Management.Commands.Hire": {
+      "label": "Hire",
+      "tooltip": "/lawhire <id> [grade].",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Management.Commands.Fire": {
+      "label": "Dismiss",
+      "tooltip": "/lawfire <id>.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Management.Commands.Rank": {
+      "label": "Change rank",
+      "tooltip": "/lawrank <id> <grade>.",
+      "tab": "police",
+      "group": "Commands"
+    },
+    "Config.Police.Restraint": {
+      "label": "Restraint",
+      "tooltip": "Cuffs, hands up, leg irons, keys and lockpicks. Needs Police on (Police tab).",
+      "tab": "restraint",
+      "group": "Restraint"
+    },
+    "Config.Police.Restraint.Enabled": {
+      "label": "Cuffs and the lawman's menu",
+      "tooltip": "Cuffs, hands up, lockpicks, escort, wagons, searching, the lockers and holding cells. Off: none of this tab works. Needs Police on (Police tab).",
+      "tab": "restraint",
+      "group": "Restraint"
+    },
+    "Config.Police.Restraint.RequireDuty": {
+      "label": "Lawmen must be on duty",
+      "tooltip": "Lawmen must be on duty to cuff, escort, seat, search or open a locker.",
+      "tab": "restraint",
+      "group": "Restraint"
+    },
+    "Config.Police.Restraint.ShackleTest": {
+      "label": "Shackles fitting command",
+      "tooltip": "On: /pp_shackletest puts the leg shackles on your own ankles with any position and turn you type, and prints the lines to paste under Leg irons as seen. Only you see them. Leave off.",
+      "tab": "restraint",
+      "group": "Leg irons",
+      "advanced": true
+    },
+    "Config.Police.Restraint.ReleaseOnRespawn": {
+      "label": "Release on respawn",
+      "tooltip": "A cuffed player who dies and respawns somewhere else is freed. One revived where they fell keeps the cuffs.",
+      "tab": "restraint",
+      "group": "Restraint"
+    },
+    "Config.Police.Restraint.RespawnDistance": {
+      "label": "Respawn distance",
+      "tooltip": "How far from where they died counts as somewhere else.",
+      "tab": "restraint",
+      "group": "Restraint",
+      "min": 1,
+      "max": 500,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Distance": {
+      "label": "Distances",
+      "tooltip": "How close the lawman must be, measured by the server.",
+      "tab": "restraint",
+      "group": "Distances"
+    },
+    "Config.Police.Restraint.Distance.Cuff": {
+      "label": "Cuff",
+      "tooltip": "Metres between the two people for this action.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Distance.Escort": {
+      "label": "Escort",
+      "tooltip": "Metres between the two people for this action.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Distance.Search": {
+      "label": "Search",
+      "tooltip": "Metres between the two people for this action.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Distance.Seat": {
+      "label": "Into a wagon or onto a horse",
+      "tooltip": "Metres between the two people for this action.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Distance.TakeOut": {
+      "label": "Take out",
+      "tooltip": "Metres between the two people for this action.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Distance.Lockpick": {
+      "label": "Lockpick",
+      "tooltip": "Metres between the two people for this action.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Restraint.Cooldowns": {
+      "label": "Cooldowns",
+      "tooltip": "Seconds between two uses of the same action by one player.",
+      "tab": "restraint",
+      "group": "Distances",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cooldowns.cuff": {
+      "label": "Cuff cooldown",
+      "tooltip": "Seconds before the same player can do it again.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cooldowns.escort": {
+      "label": "Escort cooldown",
+      "tooltip": "Seconds before the same player can do it again.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cooldowns.seat": {
+      "label": "Seat cooldown",
+      "tooltip": "Seconds before the same player can do it again.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cooldowns.search": {
+      "label": "Search cooldown",
+      "tooltip": "Seconds before the same player can do it again.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cooldowns.lockpick": {
+      "label": "Lockpick cooldown",
+      "tooltip": "Seconds before the same player can do it again.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cooldowns.ankles": {
+      "label": "Leg irons cooldown",
+      "tooltip": "Seconds before the same player can do it again.",
+      "tab": "restraint",
+      "group": "Distances",
+      "min": 0,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Restraint.Cuff": {
+      "label": "Cuffs",
+      "tooltip": "Who may cuff, and with what.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.RequireVulnerable": {
+      "label": "Civilians need hands up",
+      "tooltip": "Lawmen cuff anyone. On: a civilian holding cuffs can only cuff someone with hands up, hogtied or down. Off: civilians cuff anyone too (easily used to grief).",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.Item": {
+      "label": "Cuffs item",
+      "tooltip": "The handcuffs item. Anyone holding it may cuff when Allow civilians is on.",
+      "tab": "restraint",
+      "group": "Cuffs",
+      "picker": "item"
+    },
+    "Config.Police.Restraint.Cuff.LawNeedsItem": {
+      "label": "Lawmen need the item",
+      "tooltip": "On: lawmen need the cuffs item too. Off: their badge is enough.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.TakeItem": {
+      "label": "Cuffs move with the prisoner",
+      "tooltip": "On: the cuffs leave the pockets of whoever cuffs and go to whoever uncuffs.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.KeyItem": {
+      "label": "Key item",
+      "tooltip": "Anyone holding this item may uncuff. Empty: lawmen only.",
+      "tab": "restraint",
+      "group": "Cuffs",
+      "picker": "item"
+    },
+    "Config.Police.Restraint.Cuff.AllowCivilians": {
+      "label": "Allow civilians",
+      "tooltip": "Anyone holding the cuffs item may cuff, lawman or not.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.LegIrons": {
+      "label": "Leg irons",
+      "tooltip": "Offer leg irons in the menu: the prisoner shuffles and cannot run.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.Persist": {
+      "label": "Cuffs survive a disconnect",
+      "tooltip": "Cuffs stay on through a disconnect and go back on at login.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.HideRadar": {
+      "label": "Hide the minimap while cuffed",
+      "tooltip": "The prisoner's minimap is hidden.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.AdminCommand": {
+      "label": "Staff: free command",
+      "tooltip": "/ppfree <id|me>: frees a player from cuffs, a holding cell and jail. ACE poggy_police.admin or a framework admin.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.Cuff.AdminCuffCommand": {
+      "label": "Staff: cuff command",
+      "tooltip": "/ppstaffcuff <id|me>: cuffs or uncuffs a player from anywhere, without the usual checks.",
+      "tab": "restraint",
+      "group": "Cuffs"
+    },
+    "Config.Police.Restraint.LegIrons": {
+      "label": "Leg irons as seen and heard",
+      "tooltip": "How leg irons look and sound to everyone nearby: a shackle on each ankle, a short chain between them, and the chain dragging while the prisoner walks. Each player's own game draws them, so nothing extra is sent over the network. Leg irons are offered at all under Cuffs.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual": {
+      "label": "Shackles",
+      "tooltip": "A shackle on each ankle of a prisoner in leg irons, seen by everyone nearby.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Enabled": {
+      "label": "Show the shackles",
+      "tooltip": "Off: leg irons still slow the prisoner, but nothing shows on the ankles and there is no chain.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Model": {
+      "label": "Shackle model",
+      "tooltip": "The game's own shackle: p_cs_shackleleg01x to p_cs_shackleleg05x.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.LeftBone": {
+      "label": "Left ankle bone",
+      "tooltip": "The bone the left shackle hangs from.",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.RightBone": {
+      "label": "Right ankle bone",
+      "tooltip": "The bone the right shackle hangs from.",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Offset": {
+      "label": "Position",
+      "tooltip": "How far from the ankle bone, in metres. The Shackles fitting command prints these.",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Offset.x": {
+      "label": "X",
+      "tooltip": "Metres from the ankle bone.",
+      "min": -0.5,
+      "max": 0.5,
+      "unit": "metres",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Offset.y": {
+      "label": "Y",
+      "tooltip": "Metres from the ankle bone.",
+      "min": -0.5,
+      "max": 0.5,
+      "unit": "metres",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Offset.z": {
+      "label": "Z",
+      "tooltip": "Metres from the ankle bone.",
+      "min": -0.5,
+      "max": 0.5,
+      "unit": "metres",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Rotation": {
+      "label": "Turn",
+      "tooltip": "How the shackle is turned on the ankle, in degrees. The Shackles fitting command prints these.",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Rotation.x": {
+      "label": "X",
+      "tooltip": "Degrees around this axis of the ankle bone.",
+      "min": -360,
+      "max": 360,
+      "unit": "degrees",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Rotation.y": {
+      "label": "Y",
+      "tooltip": "Degrees around this axis of the ankle bone.",
+      "min": -360,
+      "max": 360,
+      "unit": "degrees",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Visual.Rotation.z": {
+      "label": "Z",
+      "tooltip": "Degrees around this axis of the ankle bone.",
+      "min": -360,
+      "max": 360,
+      "unit": "degrees",
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Chain": {
+      "label": "Chain",
+      "tooltip": "A short chain from ankle to ankle. If the game will not make it, the shackles show without it.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Chain.Enabled": {
+      "label": "Show the chain",
+      "tooltip": "A chain between the two shackles.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Chain.Length": {
+      "label": "Chain length",
+      "tooltip": "From ankle to ankle; a little longer than the stride leaves it slack.",
+      "min": 0.1,
+      "max": 1.5,
+      "unit": "metres",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Chain.RopeType": {
+      "label": "Chain style",
+      "tooltip": "Which of the game's rope styles draws the chain (0 to 18). 7 is the thin chain on a balloon's burner.",
+      "min": 0,
+      "max": 18,
+      "advanced": true,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Sound": {
+      "label": "Chain sound",
+      "tooltip": "The chain dragging while a prisoner in leg irons walks. It stops when they stand still and carries on when they move again.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Sound.Enabled": {
+      "label": "Chain sound",
+      "tooltip": "Everyone near, the prisoner included, hears the chain while the prisoner walks.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Sound.Volume": {
+      "label": "Volume",
+      "tooltip": "How loud right beside the prisoner, 0 to 1. It fades with distance.",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Sound.MaxDistance": {
+      "label": "Heard up to",
+      "tooltip": "Beyond this nobody hears the chain.",
+      "min": 1,
+      "max": 60,
+      "unit": "metres",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.LegIrons.Sound.Stereo": {
+      "label": "From their side",
+      "tooltip": "The chain is louder in the ear on the prisoner's side, so you can tell where they are.",
+      "tab": "restraint",
+      "group": "Leg irons"
+    },
+    "Config.Police.Restraint.HandsUp": {
+      "label": "Hands up",
+      "tooltip": "Putting your hands up, for everyone.",
+      "tab": "restraint",
+      "group": "Hands up"
+    },
+    "Config.Police.Restraint.HandsUp.Enabled": {
+      "label": "Hands up",
+      "tooltip": "Players can put their hands up.",
+      "tab": "restraint",
+      "group": "Hands up"
+    },
+    "Config.Police.Restraint.HandsUp.Command": {
+      "label": "Command",
+      "tooltip": "The hands up command (/handsup).",
+      "tab": "restraint",
+      "group": "Hands up"
+    },
+    "Config.Police.Restraint.HandsUp.Mapping": {
+      "label": "Key",
+      "tooltip": "The key for hands up at first (K). Pick a key nothing else on your server uses. Each player can change it in Settings > Key Bindings. Empty: no key.",
+      "tab": "restraint",
+      "group": "Hands up"
+    },
+    "Config.Police.Restraint.HandsUp.Key": {
+      "label": "Game control",
+      "tooltip": "Also a game control that toggles hands up, by its name (INPUT_...). Empty: none. Set it in config/police.lua.",
+      "tab": "restraint",
+      "group": "Hands up",
+      "picker": "key"
+    },
+    "Config.Police.Restraint.Lockpick": {
+      "label": "Lockpick",
+      "tooltip": "Picking someone's cuffs open.",
+      "tab": "restraint",
+      "group": "Lockpick"
+    },
+    "Config.Police.Restraint.Lockpick.Enabled": {
+      "label": "Lockpicks open cuffs",
+      "tooltip": "Using the lockpick item beside someone in cuffs tries to open them.",
+      "tab": "restraint",
+      "group": "Lockpick"
+    },
+    "Config.Police.Restraint.Lockpick.Item": {
+      "label": "Lockpick item",
+      "tooltip": "The item used.",
+      "tab": "restraint",
+      "group": "Lockpick",
+      "picker": "item"
+    },
+    "Config.Police.Restraint.Lockpick.Chance": {
+      "label": "Chance to open",
+      "tooltip": "The chance the cuffs open, rolled by the server.",
+      "tab": "restraint",
+      "group": "Lockpick",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "Config.Police.Restraint.Lockpick.BreakChance": {
+      "label": "Chance to break",
+      "tooltip": "The chance a failed pick is used up.",
+      "tab": "restraint",
+      "group": "Lockpick",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "Config.Police.Restraint.Lockpick.Seconds": {
+      "label": "Time to pick",
+      "tooltip": "How long picking takes; both must stay close the whole time.",
+      "tab": "restraint",
+      "group": "Lockpick",
+      "min": 1,
+      "max": 60,
+      "unit": "seconds"
+    },
+    "Config.Police.Restraint.Lockpick.WhileEscorted": {
+      "label": "Pick while led",
+      "tooltip": "Allow picking the cuffs of someone a lawman is leading.",
+      "tab": "restraint",
+      "group": "Lockpick"
+    },
+    "Config.Police.Escort": {
+      "label": "Escort",
+      "tooltip": "Leading a cuffed person on foot.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Escort.Enabled": {
+      "label": "Escort",
+      "tooltip": "Lawmen can lead a cuffed person by the arm.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Escort.BreakDistance": {
+      "label": "Break distance",
+      "tooltip": "The server lets go when the two end up further apart than this.",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "min": 2,
+      "max": 50,
+      "unit": "metres"
+    },
+    "Config.Police.Escort.Bone": {
+      "label": "Held at bone",
+      "tooltip": "Where the prisoner is held: a bone number (11816, as vorp_police) or a bone name. Some named bones are turned and lay the prisoner flat.",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Offset": {
+      "label": "Hold offset",
+      "tooltip": "Where the prisoner is held, from that bone (metres).",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Rotation": {
+      "label": "Hold rotation",
+      "tooltip": "The prisoner's turn, from that bone (degrees).",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Offset.x": {
+      "label": "Offset x",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Offset.y": {
+      "label": "Offset y",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Offset.z": {
+      "label": "Offset z",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Rotation.x": {
+      "label": "Rotation x",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Rotation.y": {
+      "label": "Rotation y",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Escort.Rotation.z": {
+      "label": "Rotation z",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "advanced": true
+    },
+    "Config.Police.Transport": {
+      "label": "Transport",
+      "tooltip": "A wagon seat, or behind the rider on a horse.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Transport.Enabled": {
+      "label": "Transport",
+      "tooltip": "Lawmen can put a prisoner into a wagon or onto a horse.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Transport.Wagons": {
+      "label": "Wagons",
+      "tooltip": "Prisoners can be put into a free wagon seat.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Transport.Horses": {
+      "label": "Horses",
+      "tooltip": "Prisoners can be put behind the rider on a horse.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Transport.HorseSeat": {
+      "label": "Seat on the horse",
+      "tooltip": "0 should be behind the rider. If your prisoner lands in the saddle, try 1.",
+      "tab": "restraint",
+      "group": "Escort and transport",
+      "min": -1,
+      "max": 2,
+      "advanced": true
+    },
+    "Config.Police.Transport.EscortOnTakeOut": {
+      "label": "Led after taking out",
+      "tooltip": "Someone taken out of a wagon or off a horse is led by the lawman who took them out.",
+      "tab": "restraint",
+      "group": "Escort and transport"
+    },
+    "Config.Police.Search": {
+      "label": "Search",
+      "tooltip": "A pat-down, then the person's pockets on the lawman's screen.",
+      "tab": "restraint",
+      "group": "Search"
+    },
+    "Config.Police.Search.Enabled": {
+      "label": "Search",
+      "tooltip": "Lawmen can search people (power: Search people).",
+      "tab": "restraint",
+      "group": "Search"
+    },
+    "Config.Police.Search.Seconds": {
+      "label": "Pat-down time",
+      "tooltip": "How long the pat-down takes; both must stay close.",
+      "tab": "restraint",
+      "group": "Search",
+      "min": 0,
+      "max": 30,
+      "unit": "seconds"
+    },
+    "Config.Police.Search.ShowMoney": {
+      "label": "Show money",
+      "tooltip": "The search shows the money they carry.",
+      "tab": "restraint",
+      "group": "Search"
+    },
+    "Config.Police.Search.SeizeItems": {
+      "label": "Seize items",
+      "tooltip": "Items can be taken into the evidence locker.",
+      "tab": "restraint",
+      "group": "Search"
+    },
+    "Config.Police.Search.SeizeWeapons": {
+      "label": "Seize weapons",
+      "tooltip": "Weapons can be taken, through the inventory, so a seized gun does not come back at the next login.",
+      "tab": "restraint",
+      "group": "Search"
+    },
+    "Config.Police.Search.SeizeMoney": {
+      "label": "Seize money",
+      "tooltip": "Money can be taken. It is recorded, not put in the locker.",
+      "tab": "restraint",
+      "group": "Search"
+    },
+    "Config.Police.Search.EvidenceStorage": {
+      "label": "Evidence locker id",
+      "tooltip": "The container seized items and weapons go into. Changing it hides what is already inside.",
+      "tab": "restraint",
+      "group": "Search",
+      "advanced": true
+    },
+    "Config.Police.Search.EvidenceSlots": {
+      "label": "Evidence locker size",
+      "tooltip": "Slots in the evidence locker.",
+      "tab": "restraint",
+      "group": "Search",
+      "min": 10,
+      "max": 10000
+    },
+    "Config.Police.Search.Hidden": {
+      "label": "Never shown",
+      "tooltip": "Items a search never shows (badges, the character's papers ...).",
+      "tab": "restraint",
+      "group": "Search",
+      "picker": "item"
+    },
+    "Config.Police.Offices": {
+      "label": "Law offices",
+      "tooltip": "Where the evidence locker and armoury open and seized things are given back. A lawman must stand this close to a point. The defaults are stock map stations: move them onto your own desks.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Offices.Distance": {
+      "label": "Office radius",
+      "tooltip": "How close to a point counts as at the office.",
+      "tab": "restraint",
+      "group": "Offices and lockers",
+      "min": 1,
+      "max": 50,
+      "unit": "metres"
+    },
+    "Config.Police.Lockers": {
+      "label": "Lockers",
+      "tooltip": "The evidence locker, giving back, and each office's armoury.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Evidence": {
+      "label": "Evidence locker",
+      "tooltip": "The container seized things go into.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Evidence.Enabled": {
+      "label": "Evidence locker",
+      "tooltip": "/evidence at an office opens it (power: Process evidence).",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Evidence.Command": {
+      "label": "Evidence command",
+      "tooltip": "The old /evidence command. Off by default: the Lawman's Belt does this. A name brings the command back.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Return": {
+      "label": "Giving back",
+      "tooltip": "Returning what was seized to its owner.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Return.Enabled": {
+      "label": "Giving back",
+      "tooltip": "/ppreturn at an office, the owner beside you, lists what was seized from them (power: Process evidence).",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Return.Command": {
+      "label": "Give-back command",
+      "tooltip": "The old /ppreturn command. Off by default: the Lawman's Belt does this. A name brings the command back.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Return.OwnerDistance": {
+      "label": "Owner within",
+      "tooltip": "How close the owner must stand.",
+      "tab": "restraint",
+      "group": "Offices and lockers",
+      "min": 1,
+      "max": 20,
+      "unit": "metres"
+    },
+    "Config.Police.Lockers.Armoury": {
+      "label": "Armoury",
+      "tooltip": "Each office's own shared storage.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Armoury.Enabled": {
+      "label": "Armoury",
+      "tooltip": "/armoury at an office opens your office's storage (power: Use the armoury).",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Armoury.Command": {
+      "label": "Armoury command",
+      "tooltip": "The old /armoury command. Off by default: the Lawman's Belt does this. A name brings the command back.",
+      "tab": "restraint",
+      "group": "Offices and lockers"
+    },
+    "Config.Police.Lockers.Armoury.Prefix": {
+      "label": "Armoury id prefix",
+      "tooltip": "Each armoury's container id is this plus the office. Changing it hides what is already stored.",
+      "tab": "restraint",
+      "group": "Offices and lockers",
+      "advanced": true
+    },
+    "Config.Police.Lockers.Armoury.Slots": {
+      "label": "Armoury size",
+      "tooltip": "Slots in each armoury.",
+      "tab": "restraint",
+      "group": "Offices and lockers",
+      "min": 10,
+      "max": 10000
+    },
+    "Config.Police.Jails": {
+      "label": "Prisons",
+      "tooltip": "Where the Belt's Jail button, booking in the Ledger and /jail send people. Power: Send to jail.",
+      "tab": "restraint",
+      "group": "Prisons"
+    },
+    "Config.Police.Jails.Enabled": {
+      "label": "Prisons",
+      "tooltip": "Off when another script jails people: then only the holding cells are offered.",
+      "tab": "restraint",
+      "group": "Prisons"
+    },
+    "Config.Police.Jails.Default": {
+      "label": "Default prison",
+      "tooltip": "The id of the prison used when none is picked.",
+      "tab": "restraint",
+      "group": "Prisons"
+    },
+    "Config.Police.Detain.DoorOpenSeconds": {
+      "label": "Doors stay open",
+      "tooltip": "Seconds a cell's doors and its way out stay open after someone is let out, then they are locked again. 0: they stay open.",
+      "tab": "restraint",
+      "group": "Holding cells",
+      "min": 0,
+      "max": 3600,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Police.Detain": {
+      "label": "Holding cells",
+      "tooltip": "/detain puts the cuffed person you lead (or the nearest one) into the nearest free cell; the server keeps them inside and lets them out on time, also across a disconnect. Power: Send to jail. No cells listed: the commands say so.",
+      "tab": "restraint",
+      "group": "Holding cells"
+    },
+    "Config.Police.Detain.Enabled": {
+      "label": "Holding cells",
+      "tooltip": "Lawmen can hold prisoners in the cells below.",
+      "tab": "restraint",
+      "group": "Holding cells"
+    },
+    "Config.Police.Detain.Command": {
+      "label": "Detain command",
+      "tooltip": "The old /detain [minutes] command. Off by default: the Lawman's Belt does this. A name brings the command back.",
+      "tab": "restraint",
+      "group": "Holding cells"
+    },
+    "Config.Police.Detain.UndetainCommand": {
+      "label": "Let-out command",
+      "tooltip": "The old /undetain [id] command. Off by default: the Lawman's Belt does this. A name brings the command back.",
+      "tab": "restraint",
+      "group": "Holding cells"
+    },
+    "Config.Police.Detain.DefaultMinutes": {
+      "label": "Default hold",
+      "tooltip": "Minutes when /detain is given no number.",
+      "tab": "restraint",
+      "group": "Holding cells",
+      "min": 1,
+      "max": 600,
+      "unit": "minutes"
+    },
+    "Config.Police.Detain.MaxMinutes": {
+      "label": "Longest hold",
+      "tooltip": "The most /detain may give.",
+      "tab": "restraint",
+      "group": "Holding cells",
+      "min": 1,
+      "max": 1440,
+      "unit": "minutes"
+    },
+    "Config.Police.Detain.CellDistance": {
+      "label": "Cell within",
+      "tooltip": "How close the lawman must be to the cell.",
+      "tab": "restraint",
+      "group": "Holding cells",
+      "min": 2,
+      "max": 100,
+      "unit": "metres"
+    },
+    "Config.Police.Detain.Uncuff": {
+      "label": "Uncuff in the cell",
+      "tooltip": "The cuffs come off when someone is put in a cell.",
+      "tab": "restraint",
+      "group": "Holding cells"
+    },
+    "Config.Police.Detain.DoorEvent": {
+      "label": "Door event",
+      "tooltip": "A server event your door script listens to: called (doorId, true) to lock a cell's doors when someone is put in, and (doorId, false) when let out. Empty: no doors are touched. Set it in config/police.lua.",
+      "tab": "restraint",
+      "group": "Holding cells",
+      "advanced": true
+    },
+    "Config.Police.Belt": {
+      "label": "The Lawman's Belt",
+      "tooltip": "One screen for a lawman: duty, the person in front of him (cuffs, leg irons, lead, wagon, search, holding cell, book), the office (evidence, property, armoury) and the way into the Ledger.",
+      "tab": "restraint",
+      "group": "The Lawman's Belt"
+    },
+    "Config.Police.Belt.Enabled": {
+      "label": "The Lawman's Belt",
+      "tooltip": "Lawmen open the Belt with its key, /police or Poggy Menu. Off: the old menu and commands only.",
+      "tab": "restraint",
+      "group": "The Lawman's Belt"
+    },
+    "Config.Police.Belt.Command": {
+      "label": "Command",
+      "tooltip": "/police opens the Belt. Empty: no command (the key and Poggy Menu still work). Restart after changing it.",
+      "tab": "restraint",
+      "group": "The Lawman's Belt"
+    },
+    "Config.Police.Belt.Key": {
+      "label": "Key",
+      "tooltip": "The key that opens the Belt at first (F10). Each player can change it in Settings > Key Bindings. Empty: no key.",
+      "tab": "restraint",
+      "group": "The Lawman's Belt"
+    },
+    "Config.Police.Interact": {
+      "label": "The lawman's menu",
+      "tooltip": "Beside a person: the prompt while you focus on them with the right mouse button (a lawman gets the Belt, a civilian with cuffs a small menu), and the old one-per-action commands.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Prompt": {
+      "label": "Prompt",
+      "tooltip": "Show a prompt when someone who may cuff focuses on the person beside them (holds the right mouse button). It never shows just for standing near. For a lawman it opens the Belt.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.PromptKey": {
+      "label": "Prompt key",
+      "tooltip": "The control the prompt uses.",
+      "tab": "restraint",
+      "group": "Beside a person",
+      "picker": "key"
+    },
+    "Config.Police.Interact.Distance": {
+      "label": "Prompt within",
+      "tooltip": "How close someone must be for the prompt.",
+      "tab": "restraint",
+      "group": "Beside a person",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Police.Interact.Radial": {
+      "label": "Use Poggy Menu's wheel",
+      "tooltip": "Civilians with cuffs: their small menu on Poggy Menu's wheel when it runs, else as a list.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.AddToMainMenu": {
+      "label": "Add to Poggy Menu",
+      "tooltip": "Add the Lawman's Belt to Poggy Menu's Police menu, and hands up to the wheel.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands": {
+      "label": "Menu commands",
+      "tooltip": "The old one-per-action commands. All empty by default: the Lawman's Belt does each of these. A name brings one back.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.Menu": {
+      "label": "Menu",
+      "tooltip": "Empty by default. \"suspect\" brings back /suspect.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.Cuff": {
+      "label": "Cuff",
+      "tooltip": "Empty by default. \"ppcuff\" brings back /ppcuff.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.Escort": {
+      "label": "Escort",
+      "tooltip": "Empty by default. \"ppescort\" brings back /ppescort.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.Seat": {
+      "label": "Into wagon or onto horse",
+      "tooltip": "Empty by default. \"ppseat\" brings back /ppseat.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.TakeOut": {
+      "label": "Take out",
+      "tooltip": "Empty by default. \"pptakeout\" brings back /pptakeout.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.Search": {
+      "label": "Search",
+      "tooltip": "Empty by default. \"ppsearch\" brings back /ppsearch.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Police.Interact.Commands.Ankles": {
+      "label": "Leg irons",
+      "tooltip": "Empty by default. \"pplegirons\" brings back /pplegirons.",
+      "tab": "restraint",
+      "group": "Beside a person"
+    },
+    "Config.Ledger.Enabled": {
+      "label": "The Sheriff's Ledger",
+      "tooltip": "OFF until you switch it on. The records book at office desks and with /mdt: reports, booking, fines, warrants, circulars, cases, statements, the Register of Persons and the statute book; medical offices get the Medical Register. Needs Police on as well (Police tab). Restart poggy_police after changing it.",
+      "tab": "ledger",
+      "group": "Switch"
+    },
+    "Config.Ledger.Words": {
+      "label": "Wording",
+      "tooltip": "period: Sheriff's Ledger, Circular, Day Book. modern: MDT, BOLO, Dashboard.",
+      "tab": "ledger",
+      "group": "Switch",
+      "options": [
+        {
+          "value": "period",
+          "label": "Period (Sheriff's Ledger)"
+        },
+        {
+          "value": "modern",
+          "label": "Modern (MDT)"
+        }
+      ]
+    },
+    "Config.Ledger.FieldAccess": {
+      "label": "Where the whole book opens",
+      "tooltip": "desk: only at an office desk; in the field, /mdt opens the Case Book. anywhere: /mdt opens the whole book anywhere for lawmen. Booking always needs the prisoner close by.",
+      "tab": "ledger",
+      "group": "Opening it",
+      "options": [
+        {
+          "value": "desk",
+          "label": "Only at a desk"
+        },
+        {
+          "value": "anywhere",
+          "label": "Anywhere"
+        }
+      ]
+    },
+    "Config.Ledger.Command": {
+      "label": "Ledger command",
+      "tooltip": "/mdt. Empty switches it off.",
+      "tab": "ledger",
+      "group": "Opening it"
+    },
+    "Config.Ledger.QuickCommand": {
+      "label": "Quick report command",
+      "tooltip": "/lawreport arrest | warrant | incident | fine opens a blank form straight away. Empty by default: the Belt's Book button opens the arrest report. Old poggy_mdt uses /lawreport too: only one of the two may have it.",
+      "tab": "ledger",
+      "group": "Opening it"
+    },
+    "Config.Ledger.CaseBook": {
+      "label": "Case Book",
+      "tooltip": "The field part of the Ledger: look up a person, the open case, statements, a fine, a quick report.",
+      "tab": "ledger",
+      "group": "Opening it"
+    },
+    "Config.Ledger.CaseBook.Command": {
+      "label": "Case Book command",
+      "tooltip": "/casebook. Empty by default: the Belt's Ledger button opens the Case Book in the field.",
+      "tab": "ledger",
+      "group": "Opening it"
+    },
+    "Config.Ledger.CaseBook.Item": {
+      "label": "Case Book item",
+      "tooltip": "Using this inventory item opens the Case Book. Empty: no item.",
+      "tab": "ledger",
+      "group": "Opening it",
+      "picker": "item"
+    },
+    "Config.Ledger.DeskRadius": {
+      "label": "Desk radius",
+      "tooltip": "How close to a desk the prompt shows.",
+      "tab": "ledger",
+      "group": "Opening it",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.5,
+      "unit": "metres"
+    },
+    "Config.Ledger.Numbers": {
+      "label": "Record numbers",
+      "tooltip": "How record numbers read, e.g. VAL-1899-R0042. Each office, year and kind counts by itself.",
+      "tab": "ledger",
+      "group": "Record numbers"
+    },
+    "Config.Ledger.Numbers.Pattern": {
+      "label": "Pattern",
+      "tooltip": "{office} the desk's code, {year} the in-character year, {kind} the letter for the kind of record, {seq} the running number.",
+      "tab": "ledger",
+      "group": "Record numbers"
+    },
+    "Config.Ledger.Numbers.Office": {
+      "label": "Office code away from a desk",
+      "tooltip": "The code used when a record is written away from a desk (Case Book, website).",
+      "tab": "ledger",
+      "group": "Record numbers"
+    },
+    "Config.Ledger.Numbers.YearOffset": {
+      "label": "Year offset",
+      "tooltip": "Added to the real year: -127 makes 2026 read as 1899.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "min": -500,
+      "max": 500
+    },
+    "Config.Ledger.Numbers.Pad": {
+      "label": "Digits",
+      "tooltip": "The running number is padded to this many digits.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "min": 1,
+      "max": 8
+    },
+    "Config.Ledger.Numbers.Kinds": {
+      "label": "Letters per kind",
+      "tooltip": "The letter for each kind of record.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.report": {
+      "label": "Report",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.warrant": {
+      "label": "Warrant",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.fine": {
+      "label": "Fine",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.circular": {
+      "label": "Circular",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.case": {
+      "label": "Case",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.statement": {
+      "label": "Statement",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.med_report": {
+      "label": "Medical report",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.med_procedure": {
+      "label": "Procedure",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.death_cert": {
+      "label": "Death certificate",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Numbers.Kinds.med_case": {
+      "label": "Medical case",
+      "tooltip": "The letter(s) for this kind.",
+      "tab": "ledger",
+      "group": "Record numbers",
+      "advanced": true
+    },
+    "Config.Ledger.Sentencing": {
+      "label": "Sentencing",
+      "tooltip": "The server works the sentence out from the counts; nobody's game sends a number. Each count's days and fine stay inside the statute's range, times the number of counts; then the plea and any reduction come off; then the officer's rank cap applies.",
+      "tab": "ledger",
+      "group": "Sentencing"
+    },
+    "Config.Ledger.Sentencing.GuiltyPleaPercent": {
+      "label": "Off for a guilty plea",
+      "tooltip": "Taken off the days and the fine.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "Config.Ledger.Sentencing.NoContestPercent": {
+      "label": "Off for no contest",
+      "tooltip": "Taken off the days and the fine.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "Config.Ledger.Sentencing.MaxReductionPercent": {
+      "label": "Most an officer may take off",
+      "tooltip": "A reduction the officer may give on top of the plea.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "Config.Ledger.Sentencing.MinutesPerDay": {
+      "label": "Jail minutes per day",
+      "tooltip": "Real minutes in jail for one sentenced day.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0.1,
+      "max": 60,
+      "step": 0.1,
+      "unit": "minutes"
+    },
+    "Config.Ledger.Sentencing.RepeatMultiplier": {
+      "label": "Repeat offender multiplier",
+      "tooltip": "Days are multiplied by this when the person was sentenced within the repeat window. 1: no change.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 1,
+      "max": 5,
+      "step": 0.1
+    },
+    "Config.Ledger.Sentencing.RepeatWindowDays": {
+      "label": "Repeat window",
+      "tooltip": "Real days a past sentence counts as recent.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0,
+      "max": 365,
+      "unit": "days"
+    },
+    "Config.Ledger.Sentencing.DefaultJailCapDays": {
+      "label": "Default jail cap",
+      "tooltip": "The most days an officer may give when their rank sets no cap.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0,
+      "max": 10000,
+      "unit": "days"
+    },
+    "Config.Ledger.Sentencing.DefaultFineCap": {
+      "label": "Default fine cap",
+      "tooltip": "The largest fine an officer may give when their rank sets no cap.",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 0,
+      "max": 1000000,
+      "unit": "$"
+    },
+    "Config.Ledger.Sentencing.BookingDistance": {
+      "label": "Booking distance",
+      "tooltip": "Jailing from the Ledger needs the prisoner this close to the officer (and a fine is taken from their cash on the spot only within this distance).",
+      "tab": "ledger",
+      "group": "Sentencing",
+      "min": 1,
+      "max": 100,
+      "unit": "metres"
+    },
+    "Config.Ledger.Statutes": {
+      "label": "Importing a penal code",
+      "tooltip": "Bring in your own laws from a penal code file (a list of charges, such as a website's charge calculator reads). Also by hand any time: Ledger, Statutes, Import a penal code, or `policeimport statutes <file> [modifiers file] [dry]` in the console.",
+      "tab": "ledger",
+      "group": "Penal code import"
+    },
+    "Config.Ledger.Statutes.ImportFrom": {
+      "label": "Import at first start from",
+      "tooltip": "Read once at start while the book still holds only the starter laws: a https:// address, @resource/file.json (a file in any resource) or a .json file inside poggy_police. Empty: no import at start.",
+      "tab": "ledger",
+      "group": "Penal code import"
+    },
+    "Config.Ledger.Statutes.ImportModifiersFrom": {
+      "label": "Modifiers file",
+      "tooltip": "The same, for the sentencing modifiers file (attempt, aiding and abetting ...). Optional.",
+      "tab": "ledger",
+      "group": "Penal code import"
+    },
+    "Config.Ledger.Statutes.MonthsAs": {
+      "label": "Sentence days for one month",
+      "tooltip": "Penal codes usually count in months. One month in the file becomes this many sentence days here (and each sentence day is Jail minutes per day real minutes).",
+      "tab": "ledger",
+      "group": "Penal code import",
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "unit": "days"
+    },
+    "Config.Ledger.Statutes.LeastPercent": {
+      "label": "Least, as a share of the most",
+      "tooltip": "An imported law's least time and fine, as a percentage of its most. 0: the officer picks anything up to the most. 100: always the most, as a charge calculator usually recommends.",
+      "tab": "ledger",
+      "group": "Penal code import",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Ledger.Statutes.BondTimesFine": {
+      "label": "Bond: times the most fine",
+      "tooltip": "An imported law's bond is its most fine times this. 0: no bond. Capital crimes get no bail.",
+      "tab": "ledger",
+      "group": "Penal code import",
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Ledger.Fines": {
+      "label": "Fines",
+      "tooltip": "Fines are debts in the Ledger until paid.",
+      "tab": "ledger",
+      "group": "Fines"
+    },
+    "Config.Ledger.Fines.TakeFromCash": {
+      "label": "Take from cash on the spot",
+      "tooltip": "Take the fine from the person's cash when they are close by and have it. Off: every fine is owed and paid at an office desk with /payfine.",
+      "tab": "ledger",
+      "group": "Fines"
+    },
+    "Config.Ledger.Fines.DueDays": {
+      "label": "Days to pay",
+      "tooltip": "Real days before an unpaid fine is overdue.",
+      "tab": "ledger",
+      "group": "Fines",
+      "min": 0,
+      "max": 365,
+      "unit": "days"
+    },
+    "Config.Ledger.Fines.OverdueWarrant": {
+      "label": "Warrant for overdue fines",
+      "tooltip": "An overdue fine becomes a warrant request (statute T-506). Paying it later recalls the warrant.",
+      "tab": "ledger",
+      "group": "Fines"
+    },
+    "Config.Ledger.Fines.CreditJobAccount": {
+      "label": "Pay fines into the bank",
+      "tooltip": "Fines paid go into the department's job account in Poggy Banking. Fines paid while the bank is not running are paid in later.",
+      "tab": "ledger",
+      "group": "Fines"
+    },
+    "Config.Ledger.Fines.Account": {
+      "label": "Always into this account",
+      "tooltip": "A job name whose account every fine goes into. Empty: the fining officer's office.",
+      "tab": "ledger",
+      "group": "Fines",
+      "picker": "job"
+    },
+    "Config.Ledger.Fines.PayCommand": {
+      "label": "Pay command",
+      "tooltip": "/payfine [number], at an office desk, by the person fined. Empty switches it off.",
+      "tab": "ledger",
+      "group": "Fines"
+    },
+    "Config.Ledger.Warrants": {
+      "label": "Warrants",
+      "tooltip": "Requested, then signed by someone of higher rank or a judge.",
+      "tab": "ledger",
+      "group": "Warrants and circulars"
+    },
+    "Config.Ledger.Warrants.ExpiryDays": {
+      "label": "Warrant lasts",
+      "tooltip": "A signed warrant lapses after this many real days.",
+      "tab": "ledger",
+      "group": "Warrants and circulars",
+      "min": 1,
+      "max": 365,
+      "unit": "days"
+    },
+    "Config.Ledger.Warrants.AutoSignMinutes": {
+      "label": "Sign itself after",
+      "tooltip": "A request signs itself (as the circuit court) after this many minutes when nobody on the server may sign warrants. 0: never.",
+      "tab": "ledger",
+      "group": "Warrants and circulars",
+      "min": 0,
+      "max": 10080,
+      "unit": "minutes"
+    },
+    "Config.Ledger.Warrants.DeadOrAlive": {
+      "label": "Dead or alive box",
+      "tooltip": "Offer the \"dead or alive\" box on a warrant.",
+      "tab": "ledger",
+      "group": "Warrants and circulars"
+    },
+    "Config.Ledger.Circulars": {
+      "label": "Circulars",
+      "tooltip": "Notices to every lawman (BOLO).",
+      "tab": "ledger",
+      "group": "Warrants and circulars"
+    },
+    "Config.Ledger.Circulars.ExpiryDays": {
+      "label": "Circular lasts",
+      "tooltip": "Real days a circular stays up. 0: until cancelled.",
+      "tab": "ledger",
+      "group": "Warrants and circulars",
+      "min": 0,
+      "max": 365,
+      "unit": "days"
+    },
+    "Config.Ledger.Search": {
+      "label": "Person search",
+      "tooltip": "Looking people up in the Register of Persons.",
+      "tab": "ledger",
+      "group": "Records"
+    },
+    "Config.Ledger.Search.MinChars": {
+      "label": "Letters before searching",
+      "tooltip": "Letters typed before a search runs.",
+      "tab": "ledger",
+      "group": "Records",
+      "min": 1,
+      "max": 10
+    },
+    "Config.Ledger.Search.PageSize": {
+      "label": "Results per page",
+      "tab": "ledger",
+      "group": "Records",
+      "min": 5,
+      "max": 100
+    },
+    "Config.Ledger.Search.Framework": {
+      "label": "Also search the framework",
+      "tooltip": "When the Register has few matches, also look in the framework's characters and add them to the Register.",
+      "tab": "ledger",
+      "group": "Records"
+    },
+    "Config.Ledger.PermanentDelete": {
+      "label": "Allow purging for good",
+      "tooltip": "Deleting a record always archives it: hidden, restorable, logged. On: the power Purge records for good may also remove one for ever, after typing its number. Off by default.",
+      "tab": "ledger",
+      "group": "Records"
+    },
+    "Config.Ledger.EditReason": {
+      "label": "Ask a reason for edits",
+      "tooltip": "Changing a record that already exists asks for a reason (at least 3 letters), kept in the audit trail.",
+      "tab": "ledger",
+      "group": "Records"
+    },
+    "Config.Ledger.Fallback": {
+      "label": "Without the departments part",
+      "tooltip": "Used only while the departments part is not running.",
+      "tab": "ledger",
+      "group": "Records",
+      "advanced": true
+    },
+    "Config.Ledger.Fallback.Powers": {
+      "label": "Powers every law job gets",
+      "tooltip": "Power names every law job may use (jail and fine only on duty). Medical jobs keep the Medical Register.",
+      "tab": "ledger",
+      "group": "Records",
+      "advanced": true
+    },
+    "Config.Ledger.Fallback.SignGrade": {
+      "label": "Lowest grade to sign warrants",
+      "tooltip": "Signing needs at least this grade and a grade above the requester's.",
+      "tab": "ledger",
+      "group": "Records",
+      "min": 0,
+      "max": 20,
+      "advanced": true
+    },
+    "Config.Web.Enabled": {
+      "label": "Send the Ledger to poggy.app",
+      "tooltip": "OFF until you switch it on. Off: nothing leaves your server. On: your server sends a copy of its recent records to poggy.app/mdt and runs what your people do there through the same checks as in game. Needs the Ledger and Police on, the key line in server.cfg, and policeweb register <setup code> once. Steps: the help page The MDT on poggy.app.",
+      "tab": "web",
+      "group": "Switch"
+    },
+    "Config.Web.Api": {
+      "label": "Website address",
+      "tooltip": "Where the MDT lives. Do not change it.",
+      "tab": "web",
+      "group": "Switch",
+      "readonly": true,
+      "advanced": true
+    },
+    "Config.Web.Site": {
+      "label": "Website name",
+      "tooltip": "Shown to your people. Do not change it.",
+      "tab": "web",
+      "group": "Switch",
+      "readonly": true,
+      "advanced": true
+    },
+    "Config.Web.Actions": {
+      "label": "Allowed on the website",
+      "tooltip": "What people may do from the website; each is checked again on your server, with the same powers as in game. Take one out to keep it in game only. The names: report.save, report.file, statement.save, warrant.request, warrant.sign, warrant.deny, warrant.recall, case.save, case.note, case.link, circular.save, circular.cancel, person.note. Booking, jail and fines are never done from the website.",
+      "tab": "web",
+      "group": "What people may do"
+    },
+    "Config.Web.LinkCodeMinutes": {
+      "label": "Link code lasts",
+      "tooltip": "How long a /mdtlink code works.",
+      "tab": "web",
+      "group": "What people may do",
+      "min": 1,
+      "max": 60,
+      "unit": "minutes"
+    },
+    "Config.Web.LinkWrongMax": {
+      "label": "Wrong codes allowed",
+      "tooltip": "How many wrong link codes one website account may try in ten minutes.",
+      "tab": "web",
+      "group": "What people may do",
+      "min": 1,
+      "max": 20
+    },
+    "Config.Web.Theme": {
+      "label": "Website colours",
+      "tooltip": "auto: the theme you picked for poggy_core (/poggy, Poggy Core, Theme). Or a preset name, e.g. ledger.",
+      "tab": "web",
+      "group": "What people may do"
+    },
+    "Config.Web.PollSeconds": {
+      "label": "Collect every",
+      "tooltip": "How often your server collects what people did on the website.",
+      "tab": "web",
+      "group": "Sending",
+      "min": 5,
+      "max": 300,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Web.FastPollSeconds": {
+      "label": "Collect every (in use)",
+      "tooltip": "The faster pace poggy.app asks for while someone has the MDT open.",
+      "tab": "web",
+      "group": "Sending",
+      "min": 1,
+      "max": 60,
+      "unit": "seconds",
+      "advanced": true
+    },
+    "Config.Web.BatchSize": {
+      "label": "Records per call",
+      "tooltip": "Changed records sent in one call.",
+      "tab": "web",
+      "group": "Sending",
+      "min": 1,
+      "max": 200,
+      "advanced": true
+    },
+    "Config.Web.MaxWaiting": {
+      "label": "Most waiting",
+      "tooltip": "Past this many records waiting, the waiting list is dropped and everything recent is sent again.",
+      "tab": "web",
+      "group": "Sending",
+      "min": 100,
+      "max": 100000,
+      "advanced": true
+    },
+    "Config.Web.WorkingSetDays": {
+      "label": "Days the website keeps",
+      "tooltip": "Days of reports, closed warrants and cases the website keeps a copy of. Older records are fetched from your server when opened.",
+      "tab": "web",
+      "group": "Sending",
+      "min": 1,
+      "max": 365,
+      "unit": "days"
+    },
+    "Config.Web.Commands": {
+      "label": "Website commands",
+      "tooltip": "The command names.",
+      "tab": "web",
+      "group": "Commands"
+    },
+    "Config.Web.Commands.Admin": {
+      "label": "Console command",
+      "tooltip": "policeweb status | register <code> | resync | unlink <charId>. Console, or ACE poggy_police.admin / a framework admin.",
+      "tab": "web",
+      "group": "Commands"
+    },
+    "Config.Web.Commands.Link": {
+      "label": "Link command",
+      "tooltip": "/mdtlink: a code to link this character on the website.",
+      "tab": "web",
+      "group": "Commands"
+    },
+    "Config.Web.Commands.Unlink": {
+      "label": "Unlink command",
+      "tooltip": "/mdtunlink: take this character off the website.",
+      "tab": "web",
+      "group": "Commands"
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tooltip": "The language for every message. Add a language by copying the en block in translations.lua.",
+      "tab": "text",
+      "group": "Language",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "Translations.*": {
+      "tab": "text",
+      "tooltip": "Text players and lawmen see. %s is replaced by a number or a name: keep the same count of %s."
+    },
+    "Translations.en": {
+      "label": "English"
+    }
+  },
+  "lists": {
+    "Config.Witnesses.Towns": {
+      "label": "Towns",
+      "itemLabel": "town",
+      "tab": "places",
+      "kind": "list",
+      "titleField": "name",
+      "subtitleField": "detectionRadius",
+      "tooltip": "An event can be limited to some towns, alerts say 'in' or 'near' one, crimes the game detects count only inside them (Only in towns), and the posse picks its lawmen by town.",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Town"
+        },
+        {
+          "field": "detectionRadius",
+          "label": "Radius"
+        },
+        {
+          "field": "enabled",
+          "label": "On"
+        }
+      ],
+      "search": [
+        "name"
+      ],
+      "fields": {
+        "name": {
+          "label": "Name",
+          "tooltip": "Shown in alerts ('in Valentine') and used to pick the posse's lawmen."
+        },
+        "coords": {
+          "label": "Centre",
+          "tooltip": "The middle of the area.",
+          "picker": "coords"
+        },
+        "detectionRadius": {
+          "label": "Radius",
+          "tooltip": "How far the area reaches from its centre.",
+          "min": 10,
+          "max": 1500,
+          "step": 5,
+          "unit": "m"
+        },
+        "enabled": {
+          "label": "Enabled",
+          "tooltip": "Switch this area off without deleting it."
+        }
+      },
+      "template": {
+        "name": "New town",
+        "coords": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "detectionRadius": 150.0,
+        "enabled": true
+      }
+    },
+    "Config.Witnesses.BlacklistedTowns": {
+      "label": "Blacklisted areas",
+      "itemLabel": "area",
+      "tab": "places",
+      "kind": "list",
+      "titleField": "name",
+      "subtitleField": "detectionRadius",
+      "tooltip": "Crimes the game detects never count here (Use blacklisted areas).",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Area"
+        },
+        {
+          "field": "detectionRadius",
+          "label": "Radius"
+        },
+        {
+          "field": "enabled",
+          "label": "On"
+        }
+      ],
+      "search": [
+        "name"
+      ],
+      "fields": {
+        "name": {
+          "label": "Name",
+          "tooltip": "A name for your own reference."
+        },
+        "coords": {
+          "label": "Centre",
+          "tooltip": "The middle of the area.",
+          "picker": "coords"
+        },
+        "detectionRadius": {
+          "label": "Radius",
+          "tooltip": "How far the area reaches from its centre.",
+          "min": 10,
+          "max": 1500,
+          "step": 5,
+          "unit": "m"
+        },
+        "enabled": {
+          "label": "Enabled",
+          "tooltip": "Switch this area off without deleting it."
+        }
+      },
+      "template": {
+        "name": "New area",
+        "coords": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "detectionRadius": 100.0,
+        "enabled": true
+      }
+    },
+    "Config.Witnesses.TelegraphOffices": {
+      "label": "Telegraph offices",
+      "itemLabel": "office",
+      "tab": "places",
+      "kind": "list",
+      "titleField": "name",
+      "tooltip": "Where 'telegraph' witnesses walk to report, and where telegram alerts wait for a lawman. Check each spot in game.",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Office"
+        },
+        {
+          "field": "enabled",
+          "label": "On"
+        }
+      ],
+      "search": [
+        "name"
+      ],
+      "fields": {
+        "name": {
+          "label": "Name",
+          "tooltip": "Shown on the telegram: 'Telegram from Valentine'."
+        },
+        "coords": {
+          "label": "Where",
+          "tooltip": "Stand at the counter and pick here.",
+          "picker": "coords"
+        },
+        "enabled": {
+          "label": "Enabled",
+          "tooltip": "Switch this office off without deleting it."
+        }
+      },
+      "template": {
+        "name": "New office",
+        "coords": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "enabled": true
+      }
+    },
+    "Config.Witnesses.TownLawModels": {
+      "label": "Posse models by town",
+      "itemLabel": "town",
+      "tab": "npclaw",
+      "kind": "map",
+      "tooltip": "The ped models the NPC posse uses in each town. The key must match a name in Towns exactly; outside the towns 'Posse models outside towns' is used.",
+      "template": [
+        "s_m_m_valdeputy_01"
+      ]
+    },
+    "Config.Police.Duty.Statuses": {
+      "label": "Statuses",
+      "itemLabel": "status",
+      "tab": "police",
+      "kind": "list",
+      "titleField": "id",
+      "tooltip": "What an officer can be doing. The id never changes; the label is what people read (the shipped ones come from translations.lua).",
+      "columns": [
+        {
+          "field": "id",
+          "label": "Id"
+        },
+        {
+          "field": "help",
+          "label": "Help"
+        },
+        {
+          "field": "attached",
+          "label": "On a call"
+        },
+        {
+          "field": "off",
+          "label": "Ends shift"
+        }
+      ],
+      "search": [
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "label": "Id",
+          "tooltip": "Typed in /dutystatus. Never change it once in use."
+        },
+        "label": {
+          "label": "Label",
+          "tooltip": "What people read."
+        },
+        "help": {
+          "label": "Needs help",
+          "tooltip": "Everyone on duty in the office is told.",
+          "default": false
+        },
+        "attached": {
+          "label": "Set on a call",
+          "tooltip": "The status set when the officer takes a call.",
+          "default": false
+        },
+        "off": {
+          "label": "Ends the shift",
+          "tooltip": "Going to this status ends the shift.",
+          "default": false
+        }
+      },
+      "template": {
+        "id": "new",
+        "label": "New status"
+      }
+    },
+    "Config.Police.Offices.Points": {
+      "label": "Office points",
+      "itemLabel": "office",
+      "tab": "restraint",
+      "kind": "list",
+      "titleField": "label",
+      "tooltip": "Where the evidence locker and armoury open and seized things are given back. Stand at your desk and use my position.",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Office"
+        }
+      ],
+      "search": [
+        "label"
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "For your own reference."
+        }
+      },
+      "template": {
+        "label": "New office",
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    "Config.Police.Jails.List": {
+      "label": "Prisons",
+      "itemLabel": "prison",
+      "tab": "restraint",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "note",
+      "tooltip": "Each prison: its grounds, where a prisoner is put and where they are let out. Never change the id: sentences are kept under it.",
+      "columns": [
+        { "field": "label", "label": "Prison" },
+        { "field": "id", "label": "Id" }
+      ],
+      "search": ["label", "id"],
+      "fields": {
+        "id": { "label": "Id", "tooltip": "A short name, small letters. Never change it." },
+        "label": { "label": "Name", "tooltip": "Shown to the lawman and the prisoner." },
+        "note": { "label": "Note", "tooltip": "One short line under the name in the Jail list." },
+        "center": { "label": "Middle of the grounds", "tooltip": "Stand there and use my position." },
+        "radius": { "label": "Reach", "tooltip": "How far the grounds reach from the middle, in metres.", "min": 5, "max": 1000 },
+        "spawn": { "label": "Prisoner put at", "tooltip": "Stand there and use my position." },
+        "spawnHeading": { "label": "Facing there", "tooltip": "Which way they face when put in." },
+        "release": { "label": "Let out at", "tooltip": "Stand there and use my position." },
+        "releaseHeading": { "label": "Facing there", "tooltip": "Which way they face when let out." }
+      },
+      "template": {
+        "id": "new", "label": "New prison", "note": "",
+        "center": { "x": 0, "y": 0, "z": 0 }, "radius": 50,
+        "spawn": { "x": 0, "y": 0, "z": 0 }, "spawnHeading": 0,
+        "release": { "x": 0, "y": 0, "z": 0 }, "releaseHeading": 0
+      }
+    },
+    "Config.Police.Detain.Cells": {
+      "label": "Holding cells",
+      "itemLabel": "cell",
+      "tab": "restraint",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "town",
+      "tooltip": "Each cell: stand in its middle and use my position. Or give its door's point and tick Held where they stand. Radius is how far the prisoner may walk.",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Cell"
+        },
+        {
+          "field": "capacity",
+          "label": "Holds"
+        }
+      ],
+      "search": [
+        "label"
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown to the lawman and the prisoner."
+        },
+        "town": {
+          "label": "Town",
+          "tooltip": "The Jail list shows the cells under their town."
+        },
+        "standing": {
+          "label": "Held where they stand",
+          "tooltip": "The point is the cell's door: the prisoner, within 6 metres of it, is held on the spot."
+        },
+        "exits": {
+          "label": "Way out (door ids)",
+          "tooltip": "Doors opened only when someone is let out, such as the office's front door."
+        },
+        "heading": {
+          "label": "Facing",
+          "tooltip": "Which way the prisoner faces when put in."
+        },
+        "radius": {
+          "label": "Radius",
+          "tooltip": "How far from the centre the prisoner may walk, in metres.",
+          "min": 0.5,
+          "max": 20,
+          "step": 0.5
+        },
+        "capacity": {
+          "label": "Holds",
+          "tooltip": "How many prisoners it holds.",
+          "min": 1,
+          "max": 20
+        },
+        "doors": {
+          "label": "Door ids",
+          "tooltip": "Door ids sent to the Door event. Empty: no doors."
+        }
+      },
+      "template": {
+        "label": "New cell",
+        "town": "",
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "heading": 0,
+        "radius": 2.5,
+        "capacity": 1,
+        "doors": []
+      }
+    },
+    "Config.Ledger.Desks": {
+      "label": "Office desks",
+      "itemLabel": "desk",
+      "tab": "ledger",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "office",
+      "tooltip": "Stand at a desk and a prompt opens the Ledger; fines are paid at a desk. Office is the code record numbers written there start with.",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Desk"
+        },
+        {
+          "field": "office",
+          "label": "Code"
+        }
+      ],
+      "search": [
+        "label",
+        "office"
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown in the Ledger's heading."
+        },
+        "office": {
+          "label": "Office code",
+          "tooltip": "Record numbers written here start with it (VAL)."
+        },
+        "coords": {
+          "label": "Where",
+          "tooltip": "Stand at the desk and use my position."
+        }
+      },
+      "template": {
+        "label": "New desk",
+        "office": "NEW",
+        "coords": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    }
+  }
+}
