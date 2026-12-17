@@ -1,0 +1,212 @@
+/* Built by tools/ui-vue from redm/poggy_screens/ui-src. Edit the source there, not this file. */
+
+/* a symbol among the letters: it can be clicked and selected like one */
+.ps-symw { display: inline-block; cursor: pointer; border-radius: 2px; line-height: 1;
+}
+.ps-symw.is-picked { background: rgba(var(--pg-accent-rgb), .55); box-shadow: 0 0 0 1px var(--pg-accent);
+}
+
+/* Tokens only: this window names no colour of its own. */
+.ps-pack-preview { align-self: center; max-width: 60%; max-height: 30vh; aspect-ratio: 16 / 9; object-fit: fill; border: 1px solid var(--pg-border); border-radius: var(--pg-radius-sm);
+}
+.ps-pack-note { font-size: .85rem; overflow-wrap: anywhere;
+}
+.ps-pack-note.is-bad { border-color: var(--pg-danger);
+}
+
+/* Tokens only. The window is made of solid pieces round see-through holes: the game draws
+   each thumbnail behind its hole, so nothing here may sit behind one. */
+.ps-dock > .ps-gal-veil {
+    position: fixed; left: 0; top: 0; right: 0; bottom: 0; pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+}
+.ps-gal {
+    pointer-events: auto; width: min(960px, calc(100vw - 44px)); max-height: calc(100vh - 44px);
+    display: flex; flex-direction: column; border: 1px solid var(--pg-border); color: var(--pg-text);
+    font-family: var(--pg-font-body);
+}
+.ps-gal-solid { background: var(--pg-panel-solid);
+}
+.ps-gal > .pg-panel-head { padding: .85rem 1.1rem .7rem; margin: 0;
+}
+.ps-gal-tools { display: flex; flex-wrap: wrap; gap: .6rem .9rem; align-items: flex-end; padding: .7rem 1.1rem .6rem;
+}
+.ps-gal-tools .pg-field { min-width: 0; flex: 1 1 0; display: flex; flex-direction: column; gap: .3rem;
+}
+.ps-gal-tools .pg-switch { min-width: 0;
+}
+.ps-gal-tools .ps-gal-search { flex: 1 1 100%;
+}
+.ps-gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+}
+.ps-gal-cell {
+    display: flex; flex-direction: column; min-width: 0; padding: 0; margin: 0; text-align: left; cursor: pointer;
+    background: transparent; color: inherit; font: inherit;
+    border: 7px solid var(--pg-panel-solid); border-bottom-width: 0;
+}
+.ps-gal-cell.is-filler { cursor: default;
+}
+.ps-gal-hole { display: block; width: 100%; aspect-ratio: 16 / 9; box-shadow: inset 0 0 0 1px var(--pg-border-strong);
+}
+.ps-gal-hole.is-filled { background: var(--pg-panel-solid); box-shadow: inset 0 0 0 1px var(--pg-border-soft);
+}
+.ps-gal-cell:hover .ps-gal-hole { box-shadow: inset 0 0 0 2px var(--pg-accent);
+}
+.ps-gal-cell.is-filler:hover .ps-gal-hole { box-shadow: inset 0 0 0 1px var(--pg-border-soft);
+}
+.ps-gal-cell.is-selected .ps-gal-hole { box-shadow: inset 0 0 0 3px var(--pg-accent);
+}
+.ps-gal-name, .ps-gal-sub {
+    display: block; background: var(--pg-panel-solid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.ps-gal-name { padding-top: .3rem; font-size: .9rem;
+}
+.ps-gal-sub { padding-bottom: .15rem; font-size: .74rem; color: rgba(var(--pg-text-rgb), .6);
+}
+.ps-gal-cell.is-selected .ps-gal-name { color: var(--pg-accent-hi);
+}
+.ps-gal-foot { display: flex; flex-direction: column; gap: .6rem; padding: .7rem 1.1rem .9rem;
+}
+.ps-gal-detail { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: .4rem;
+}
+
+.ps-home .pg-row .pg-btn { padding: .2rem .55rem; font-size: .8rem; text-transform: none; letter-spacing: 0;
+}
+.ps-home .pg-row-actions { flex-shrink: 0;
+}
+
+/* Tokens only: this page names no colour of its own. Swatches take theirs from the server's list. */
+.ps-dock { position: fixed; right: 22px; bottom: 22px; pointer-events: none;
+}
+.ps-dock > * { pointer-events: auto;
+}
+.ps-dock .pg-window { max-height: calc(100vh - 44px);
+}
+.ps-dock .pg-window-body { overflow-y: auto;
+}
+.ps-dock .pg-stack > * { flex-shrink: 0;
+}
+.ps-dock, .ps-dock * { user-select: none;
+}
+.ps-dock input, .ps-dock textarea, .ps-rich, .ps-rich * { user-select: text;
+}
+.ps-wrap { flex-wrap: wrap;
+}
+.ps-dock .pg-actions > .pg-btn { min-width: 5.5rem;
+}
+.ps-list { max-height: 30vh; display: flex; flex-direction: column; gap: 2px;
+}
+.ps-media { max-height: 44vh; display: flex; flex-direction: column; gap: 2px;
+}
+.ps-mini { width: 1.7rem; height: 1.7rem; border: 1px solid var(--pg-border-soft);
+}
+/* The words box wears the slide's own two colours (set inline from the slide), so what is typed looks like the screen. */
+.ps-rich {
+    min-height: 5.2rem; max-height: 11rem; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+    font-family: var(--pg-font-body); line-height: 1.25; text-align: center; cursor: text; outline: none;
+}
+.ps-rich.is-left { text-align: left;
+}
+/* a symbol among the letters: its picture cut out of the words' own colour, about as tall as a capital */
+.ps-sym { display: inline-block; height: .78em; vertical-align: -.06em; margin: 0 .08em; background: currentColor;
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.ps-sym.is-flourish { height: .28em; vertical-align: .2em;
+}
+.ps-sec .pg-group-head { font-size: .82rem; padding: .35rem .6rem;
+}
+.ps-symbols { display: flex; flex-wrap: wrap; gap: 4px;
+}
+.ps-sym-btn {
+    height: 34px; min-width: 34px; padding: 5px 7px; display: inline-flex; align-items: center; justify-content: center;
+    background: var(--pg-input-bg); border: 1px solid var(--pg-border-soft); border-radius: var(--pg-radius-sm);
+    color: var(--pg-text); cursor: pointer;
+}
+.ps-sym-btn:hover { border-color: var(--pg-accent); color: var(--pg-accent-hi);
+}
+.ps-sym-btn > span { display: block; height: 22px; background: currentColor;
+    -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+}
+.ps-sym-btn.is-wide > span { height: 9px;
+}
+.ps-rich > div { font-size: 15px;
+}
+.ps-rich > div[data-size="1"] { font-size: 11px;
+}
+.ps-rich > div[data-size="2"] { font-size: 14px;
+}
+.ps-rich > div[data-size="3"] { font-size: 18px;
+}
+.ps-rich > div[data-size="4"] { font-size: 23px;
+}
+.ps-rich > div[data-size="5"] { font-size: 29px;
+}
+.ps-rich > div[data-size="6"] { font-size: 36px;
+}
+.ps-rich > div[data-size="7"] { font-size: 44px;
+}
+.ps-rich > div[data-size="8"] { font-size: 54px;
+}
+.ps-rich > div[data-bold] { font-weight: 700;
+}
+.ps-rich > div[data-track="1"] { letter-spacing: .06em;
+}
+.ps-rich > div[data-track="2"] { letter-spacing: .12em;
+}
+.ps-rich > div[data-track="3"] { letter-spacing: .18em;
+}
+.ps-rich > div[data-track="4"] { letter-spacing: .24em;
+}
+.ps-rich > div[data-track="5"] { letter-spacing: .3em;
+}
+.ps-rich > div[data-track="6"] { letter-spacing: .36em;
+}
+.ps-rich > div[data-track="7"] { letter-spacing: .42em;
+}
+.ps-rich > div[data-track="8"] { letter-spacing: .48em;
+}
+.ps-pair { align-items: flex-end;
+}
+.ps-pair .pg-switch { min-width: 0;
+}
+.ps-hint { font-size: .8rem;
+}
+.ps-aimbar { position: fixed; left: 50%; bottom: 8vh; transform: translateX(-50%); padding: .7rem 1.2rem;
+    font-family: var(--pg-font-body); font-size: .95rem; color: var(--pg-text); text-align: center; pointer-events: none;
+}
+.ps-slider { display: flex; align-items: center; gap: .5rem;
+}
+.ps-slider-label { width: 7.2rem; flex: none; white-space: nowrap; font-family: var(--pg-font-body); font-size: .8rem; color: var(--pg-text-soft);
+}
+.ps-range { flex: 1; min-width: 0; height: 4px; -webkit-appearance: none; appearance: none; background: var(--pg-border); outline: none; cursor: pointer;
+}
+.ps-range::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--pg-accent); border: 2px solid var(--pg-panel-solid); cursor: grab;
+}
+.ps-slider-num { width: 4.2rem; flex: none; padding: .25rem .4rem; text-align: right;
+}
+.ps-slider-num::-webkit-outer-spin-button, .ps-slider-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0;
+}
+.ps-stepper { display: flex; flex-direction: column; gap: .3rem; min-width: 0;
+}
+.ps-stepper .pg-switch { min-width: 0;
+}
+.ps-swatches { display: flex; flex-wrap: wrap; gap: 4px;
+}
+.ps-swatch {
+    width: 22px; height: 22px; flex: none; cursor: pointer;
+    border: 2px solid var(--pg-border); border-radius: var(--pg-radius-sm);
+    transition: transform .12s, border-color .12s;
+}
+.ps-swatch.is-more { display: flex; align-items: center; justify-content: center; color: var(--pg-text);
+    font-family: var(--pg-font-body); font-size: 14px; line-height: 1;
+}
+.ps-swatch.is-own {
+    background: linear-gradient(to top right, transparent calc(50% - 1px), var(--pg-text-muted) calc(50% - 1px),
+                var(--pg-text-muted) calc(50% + 1px), transparent calc(50% + 1px));
+}
+.ps-swatch:hover { transform: scale(1.12);
+}
+.ps-swatch.is-active { border-color: var(--pg-accent); box-shadow: 0 0 0 1px var(--pg-accent-glow);
+}
