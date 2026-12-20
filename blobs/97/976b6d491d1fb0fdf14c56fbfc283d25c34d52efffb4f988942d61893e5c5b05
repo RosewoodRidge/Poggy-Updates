@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<!-- Built by tools/ui-vue from poggy_crafting/ui-src. Edit the source there, not this file.
+     The still's screen (design/STILL.md): a Poggy UI kit page, shown in a frame over the crafting
+     page by ui/still-host.js. Vue and the kit come from poggy_core; still.js is App.vue. -->
+<html lang="en" data-pg-native>
+<head>
+    <meta charset="UTF-8">
+    <title>Still</title>
+    <link rel="stylesheet" href="https://cfx-nui-poggy_core/ui/hub/poggy-ui.css">
+    <link rel="stylesheet" href="still.css">
+    <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body>
+    <div id="app"></div>
+    <script src="https://cfx-nui-poggy_core/ui/hub/vue.runtime.global.prod.js"></script>
+    <script src="https://cfx-nui-poggy_core/ui/hub/poggy-ui.js"></script>
+    <script src="still.js"></script>
+</body>
+</html>

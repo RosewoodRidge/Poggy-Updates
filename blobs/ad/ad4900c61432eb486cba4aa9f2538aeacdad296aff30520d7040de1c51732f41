@@ -1,0 +1,1751 @@
+{
+  "label": "Poggy Crafting",
+  "tagline": "A recipe browser with chains, a shopping list and skillchecks that bite",
+  "category": "Jobs",
+  "description": "Benches, campfires and world props open a recipe browser that shows every recipe's full chain and where each ingredient comes from. Players keep a shopping list and an on-screen gathering tracker. Recipes can be job-locked, place-locked, cost money or ask for skillchecks that can explode in your hands.",
+  "readme": "README.md",
+  "itemCheck": true,
+  "diagnostics": "HubDiagnostics",
+  "itemIcons": {
+    "resourcePath": "Config.IconResource",
+    "pathPath": "Config.IconPath"
+  },
+  "help": [
+    {
+      "title": "Writing a recipe",
+      "file": "docs/help/writing-a-recipe.md"
+    },
+    {
+      "title": "Adding a bench",
+      "file": "docs/help/adding-a-bench.md"
+    },
+    {
+      "title": "Skillcheck recipes",
+      "file": "docs/help/skillchecks.md"
+    },
+    {
+      "title": "Hidden recipes",
+      "file": "docs/help/hidden-recipes.md"
+    },
+    {
+      "title": "Locking crafting to a job or a place",
+      "file": "docs/help/locking-crafting.md"
+    },
+    {
+      "title": "The still",
+      "file": "docs/help/the-still.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/craft",
+      "configPath": "Config.Commands.craft",
+      "who": "Everyone",
+      "description": "Opens the recipe browser anywhere. Recipes that need a bench or prop are still out of reach.",
+      "usage": "/craft",
+      "examples": [
+        "/craft"
+      ]
+    },
+    {
+      "command": "/campfire",
+      "configPath": "Config.Commands.campfire",
+      "who": "Staff (admins)",
+      "description": "Places a campfire without using the item. Off by default (false). Staff only: the server checks the player is an admin.",
+      "usage": "/campfire",
+      "examples": [
+        "/campfire"
+      ]
+    },
+    {
+      "command": "/extinguish",
+      "configPath": "Config.Commands.extinguish",
+      "who": "Everyone",
+      "description": "Puts out the campfire you placed.",
+      "usage": "/extinguish",
+      "examples": [
+        "/extinguish"
+      ]
+    },
+    {
+      "command": "/gt",
+      "configPath": "Config.Commands.tracker",
+      "who": "Everyone",
+      "description": "Gives the mouse to the gathering tracker so you can drag it somewhere else.",
+      "usage": "/gt",
+      "examples": [
+        "/gt"
+      ]
+    },
+    {
+      "command": "/gthide",
+      "configPath": "Config.Commands.trackerHide",
+      "who": "Everyone",
+      "description": "Hides or shows the gathering tracker.",
+      "usage": "/gthide",
+      "examples": [
+        "/gthide"
+      ]
+    },
+    {
+      "command": "poggycrafting_icons",
+      "who": "Server console",
+      "description": "Runs the hidden-recipe check again and prints how many recipes are hidden and why. Only matters with Hide recipes with no item icon on.",
+      "usage": "poggycrafting_icons",
+      "examples": [
+        "poggycrafting_icons"
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "general",
+      "label": "General",
+      "icon": "sliders"
+    },
+    {
+      "id": "locations",
+      "label": "Locations",
+      "icon": "map"
+    },
+    {
+      "id": "recipes",
+      "label": "Recipes",
+      "icon": "book"
+    },
+    {
+      "id": "skill",
+      "label": "Skillchecks",
+      "icon": "target"
+    },
+    {
+      "id": "still",
+      "label": "Still",
+      "icon": "anvil"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "icon": "wrench"
+    }
+  ],
+  "settings": {
+    "Config.Debug": {
+      "label": "Debug output",
+      "tooltip": "Prints extra lines to the server console. Leave off on a live server.",
+      "tab": "advanced",
+      "group": "Diagnostics"
+    },
+    "Config.Webhook": {
+      "label": "Crafting log webhook",
+      "tooltip": "Discord webhook for the crafting log. Blank = no log. Only https://discord.com/api/webhooks/ URLs are used.",
+      "tab": "general",
+      "group": "Discord log",
+      "picker": "webhook",
+      "placeholder": "https://discord.com/api/webhooks/..."
+    },
+    "Config.WebhookAvatar": {
+      "label": "Webhook avatar",
+      "tooltip": "Image URL used as the webhook's avatar. Blank uses Discord's default.",
+      "tab": "general",
+      "group": "Discord log",
+      "advanced": true
+    },
+    "Config.WebhookLogCrafts": {
+      "label": "Log every craft",
+      "tooltip": "On = every finished craft is posted to the webhook; this is the only thing it logs. Busy servers may want this off.",
+      "tab": "general",
+      "group": "Discord log"
+    },
+    "Config.Commands": {
+      "label": "Commands",
+      "tooltip": "The chat command names, without the slash. Set one to false to remove that command.",
+      "tab": "general"
+    },
+    "Config.Commands.craft": {
+      "label": "Recipe browser command",
+      "tooltip": "Opens the recipe browser anywhere. Recipes and categories that need a bench stay out of reach. false removes it.",
+      "tab": "general",
+      "group": "Commands"
+    },
+    "Config.Commands.campfire": {
+      "label": "Free campfire command",
+      "tooltip": "Places a campfire without using the item. For testing: anyone can use it, so leave it false on a live server.",
+      "tab": "general",
+      "group": "Commands"
+    },
+    "Config.Commands.extinguish": {
+      "label": "Extinguish command",
+      "tooltip": "Puts out the campfire the player placed. false removes it.",
+      "tab": "general",
+      "group": "Commands"
+    },
+    "Config.Commands.tracker": {
+      "label": "Move tracker command",
+      "tooltip": "Gives the mouse to the gathering tracker so it can be dragged. false removes it.",
+      "tab": "general",
+      "group": "Commands"
+    },
+    "Config.Commands.trackerHide": {
+      "label": "Hide tracker command",
+      "tooltip": "Hides or shows the gathering tracker. false removes it.",
+      "tab": "general",
+      "group": "Commands"
+    },
+    "Config.PromptControl": {
+      "label": "Open key",
+      "tooltip": "The control that opens a bench or campfire, as a RedM control hash. 0x760A9C6F is G. Look hashes up; a wrong one binds a different control.",
+      "tab": "advanced",
+      "group": "Controls"
+    },
+    "Config.Styles": {
+      "label": "Browser style (not used)",
+      "tooltip": "Reserved settings. The current browser does not read them, so changing them has no effect.",
+      "tab": "advanced"
+    },
+    "Config.Styles.fontSize": {
+      "label": "Font size (not used)",
+      "tooltip": "Reserved. The current browser does not read this setting.",
+      "tab": "advanced",
+      "group": "Browser style (not used)",
+      "advanced": true,
+      "options": [
+        {
+          "value": "s",
+          "label": "Small"
+        },
+        {
+          "value": "m",
+          "label": "Medium"
+        },
+        {
+          "value": "l",
+          "label": "Large"
+        }
+      ]
+    },
+    "Config.Styles.descriptionsidebar": {
+      "label": "Description panel (not used)",
+      "tooltip": "Reserved. The current browser does not read this setting.",
+      "tab": "advanced",
+      "group": "Browser style (not used)",
+      "advanced": true
+    },
+    "Config.ShoppingList": {
+      "label": "Shopping list",
+      "tooltip": "The per-character shopping list and the on-screen gathering tracker it feeds.",
+      "tab": "general"
+    },
+    "Config.ShoppingList.enabled": {
+      "label": "Shopping list on",
+      "tooltip": "Off hides the list and the tracker, and the script never touches its database table.",
+      "tab": "general",
+      "group": "Shopping list"
+    },
+    "Config.ShoppingList.maxItems": {
+      "label": "Items per character",
+      "tooltip": "How many lines one character's list may hold, across all recipes.",
+      "tab": "general",
+      "group": "Shopping list",
+      "min": 1,
+      "max": 500,
+      "step": 1,
+      "unit": "items"
+    },
+    "Config.ItemLabelOverrides": {
+      "label": "Item label overrides",
+      "tooltip": "Item name = label shown in the browser, for items with no label or an unreadable one (raw fish model names). Cosmetic only.",
+      "tab": "recipes",
+      "group": "Item names in the browser"
+    },
+    "Config.HideRecipesWithoutIcons": {
+      "label": "Hide recipes with no item icon",
+      "tooltip": "On = at start the server checks every item each recipe uses and hides (and blocks) the recipes whose items have no icon, so the browser never shows placeholders. The Recipes list here marks each hidden recipe with the reason and the exact icon file to add. Add the icon and restart the server to bring it back.",
+      "tab": "recipes",
+      "group": "Hidden recipes"
+    },
+    "Config.HideBrokenChains": {
+      "label": "Also hide recipes that can no longer be made",
+      "tooltip": "With the setting above on: hides a recipe when every recipe that made one of its ingredients is hidden. Raw materials (anything no recipe makes) never cause this.",
+      "tab": "recipes",
+      "group": "Hidden recipes"
+    },
+    "Config.Distances": {
+      "label": "Reach",
+      "tooltip": "How close a player must be to open the browser.",
+      "tab": "locations"
+    },
+    "Config.Distances.campfire": {
+      "label": "Prop and campfire reach",
+      "tooltip": "Distance to a campfire, oven or other crafting prop.",
+      "tab": "locations",
+      "group": "Reach",
+      "min": 0.25,
+      "max": 5,
+      "step": 0.25,
+      "unit": "metres"
+    },
+    "Config.Distances.locations": {
+      "label": "Bench reach",
+      "tooltip": "Distance to a bench from the Benches list.",
+      "tab": "locations",
+      "group": "Reach",
+      "min": 0.25,
+      "max": 5,
+      "step": 0.25,
+      "unit": "metres"
+    },
+    "Config.CraftingPropsEnabled": {
+      "label": "Craft at world props",
+      "tooltip": "On = walking up to a campfire, oven or any prop in the Crafting props list opens the browser. The prop scan is the costliest thing the script does; turn it off if you only use benches.",
+      "tab": "locations",
+      "group": "Campfires and props"
+    },
+    "Config.CampfireJobLock": {
+      "label": "Prop job lock",
+      "tooltip": "Jobs allowed to craft at props and campfires. Anyone, or only the jobs listed.",
+      "tab": "locations",
+      "group": "Campfires and props",
+      "any": { "value": 0, "label": "Anyone", "listLabel": "Only these jobs" },
+      "picker": "job"
+    },
+    "Config.CampfireItem": {
+      "label": "Campfire item",
+      "tooltip": "The usable item that places a campfire; one is used up. false = no placeable campfire.",
+      "tab": "locations",
+      "group": "Campfires and props",
+      "picker": "item"
+    },
+    "Config.PlaceableCampfire": {
+      "label": "Campfire prop",
+      "tooltip": "The prop model the campfire item places. Keep it in the Crafting props list so players can craft at it.",
+      "tab": "locations",
+      "group": "Campfires and props",
+      "advanced": true
+    },
+    "Config.KneelingAnimation": {
+      "label": "Kneel while browsing",
+      "tooltip": "The player kneels while the browser is open, the way the game's own crafting does.",
+      "tab": "locations",
+      "group": "Campfires and props"
+    },
+    "Config.CraftTime": {
+      "label": "Craft time",
+      "tooltip": "How long an ordinary craft takes. A recipe's own Craft time overrides it.",
+      "tab": "recipes",
+      "group": "Every recipe",
+      "min": 500,
+      "max": 120000,
+      "step": 500,
+      "unit": "ms"
+    },
+    "Config.ProgressBar": {
+      "label": "Progress bar",
+      "tooltip": "The bar shown while an ordinary craft runs, drawn by this script.",
+      "tab": "recipes"
+    },
+    "Config.ProgressBar.enabled": {
+      "label": "Show progress bar",
+      "tooltip": "Off = the craft still takes its time, with no bar.",
+      "tab": "recipes",
+      "group": "Progress bar"
+    },
+    "Config.ProgressBar.position": {
+      "label": "Bar position",
+      "tooltip": "Where on screen the bar appears.",
+      "tab": "recipes",
+      "group": "Progress bar",
+      "options": [
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "top",
+          "label": "Top"
+        }
+      ]
+    },
+    "Config.Skillcheck": {
+      "label": "Skillchecks",
+      "tooltip": "Timed rounds that recipes can ask for instead of the progress bar. Needs poggy_skillcheck. Materials are taken before the rounds, so a miss costs them.",
+      "tab": "skill"
+    },
+    "Config.Skillcheck.enabled": {
+      "label": "Skillchecks on",
+      "tooltip": "Off = every skillcheck recipe uses the progress bar instead, and job-locked recipes with a job skillcheck are refused to players without the job.",
+      "tab": "skill",
+      "group": "Skillchecks"
+    },
+    "Config.Skillcheck.RepsPerExtra": {
+      "label": "Extra round every",
+      "tooltip": "One extra round for every this many items crafted at once. 0 = batches are no harder.",
+      "tab": "skill",
+      "group": "Skillchecks",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "items"
+    },
+    "Config.Skillcheck.GreatBonusPct": {
+      "label": "Great-hit bonus",
+      "tooltip": "Reward bonus for each hit in the bright band, as a fraction. 0.25 = +25% per great hit.",
+      "tab": "skill",
+      "group": "Skillchecks",
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "Config.Skillcheck.StartDelay": {
+      "label": "Start delay",
+      "tooltip": "Pause between the browser closing and the first round.",
+      "tab": "skill",
+      "group": "Skillchecks",
+      "min": 0,
+      "max": 5000,
+      "step": 100,
+      "unit": "ms",
+      "advanced": true
+    },
+    "Config.Skillcheck.Normal": {
+      "label": "Normal difficulty",
+      "tooltip": "Used by recipes with a plain skillcheck.",
+      "tab": "skill"
+    },
+    "Config.Skillcheck.Normal.speed": {
+      "label": "Needle speed",
+      "tooltip": "How fast the needle moves, 1 (slow) to 5 (fast).",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Normal.difficulty": {
+      "label": "Band size",
+      "tooltip": "How small the success band is, 1 (wide) to 5 (tiny).",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Normal.great": {
+      "label": "Great band",
+      "tooltip": "Size of the bright bonus band, as a percentage of the success band.",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Skillcheck.Normal.randomizer": {
+      "label": "Band movement",
+      "tooltip": "How far the band moves between rounds. 0 = it stays put.",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 0,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Normal.shake": {
+      "label": "Shake",
+      "tooltip": "On = the dial shakes, making it harder to read.",
+      "tab": "skill",
+      "group": "Normal difficulty"
+    },
+    "Config.Skillcheck.Normal.shakeSpeed": {
+      "label": "Shake speed",
+      "tooltip": "How fast the dial shakes, when shake is on.",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Normal.shakeDist": {
+      "label": "Shake distance",
+      "tooltip": "How far the dial shakes, when shake is on.",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Normal.timeBetween": {
+      "label": "Pause between rounds",
+      "tooltip": "Gap between one round and the next.",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "min": 0,
+      "max": 3000,
+      "step": 50,
+      "unit": "ms"
+    },
+    "Config.Skillcheck.Normal.direction": {
+      "label": "Needle direction",
+      "tooltip": "Which way the needle turns.",
+      "tab": "skill",
+      "group": "Normal difficulty",
+      "options": [
+        {
+          "value": "rand",
+          "label": "Random"
+        },
+        {
+          "value": "cw",
+          "label": "Clockwise"
+        },
+        {
+          "value": "ccw",
+          "label": "Anticlockwise"
+        }
+      ]
+    },
+    "Config.Skillcheck.JobBypass": {
+      "label": "Untrained difficulty",
+      "tooltip": "Used when a player without the recipe's job crafts it through a job skillcheck.",
+      "tab": "skill"
+    },
+    "Config.Skillcheck.JobBypass.speed": {
+      "label": "Needle speed",
+      "tooltip": "How fast the needle moves, 1 (slow) to 5 (fast).",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.JobBypass.difficulty": {
+      "label": "Band size",
+      "tooltip": "How small the success band is, 1 (wide) to 5 (tiny).",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.JobBypass.great": {
+      "label": "Great band",
+      "tooltip": "Size of the bright bonus band, as a percentage of the success band.",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Skillcheck.JobBypass.randomizer": {
+      "label": "Band movement",
+      "tooltip": "How far the band moves between rounds. 0 = it stays put.",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 0,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.JobBypass.shake": {
+      "label": "Shake",
+      "tooltip": "On = the dial shakes, making it harder to read.",
+      "tab": "skill",
+      "group": "Untrained difficulty"
+    },
+    "Config.Skillcheck.JobBypass.shakeSpeed": {
+      "label": "Shake speed",
+      "tooltip": "How fast the dial shakes, when shake is on.",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.JobBypass.shakeDist": {
+      "label": "Shake distance",
+      "tooltip": "How far the dial shakes, when shake is on.",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.JobBypass.timeBetween": {
+      "label": "Pause between rounds",
+      "tooltip": "Gap between one round and the next.",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "min": 0,
+      "max": 3000,
+      "step": 50,
+      "unit": "ms"
+    },
+    "Config.Skillcheck.JobBypass.direction": {
+      "label": "Needle direction",
+      "tooltip": "Which way the needle turns.",
+      "tab": "skill",
+      "group": "Untrained difficulty",
+      "options": [
+        {
+          "value": "rand",
+          "label": "Random"
+        },
+        {
+          "value": "cw",
+          "label": "Clockwise"
+        },
+        {
+          "value": "ccw",
+          "label": "Anticlockwise"
+        }
+      ]
+    },
+    "Config.Skillcheck.Hard": {
+      "label": "Hard difficulty",
+      "tooltip": "Used by recipes marked as hard: explosives, volatile chemistry.",
+      "tab": "skill"
+    },
+    "Config.Skillcheck.Hard.speed": {
+      "label": "Needle speed",
+      "tooltip": "How fast the needle moves, 1 (slow) to 5 (fast).",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Hard.difficulty": {
+      "label": "Band size",
+      "tooltip": "How small the success band is, 1 (wide) to 5 (tiny).",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Hard.great": {
+      "label": "Great band",
+      "tooltip": "Size of the bright bonus band, as a percentage of the success band.",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Skillcheck.Hard.randomizer": {
+      "label": "Band movement",
+      "tooltip": "How far the band moves between rounds. 0 = it stays put.",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 0,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Hard.shake": {
+      "label": "Shake",
+      "tooltip": "On = the dial shakes, making it harder to read.",
+      "tab": "skill",
+      "group": "Hard difficulty"
+    },
+    "Config.Skillcheck.Hard.shakeSpeed": {
+      "label": "Shake speed",
+      "tooltip": "How fast the dial shakes, when shake is on.",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Hard.shakeDist": {
+      "label": "Shake distance",
+      "tooltip": "How far the dial shakes, when shake is on.",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 1,
+      "max": 5,
+      "step": 1
+    },
+    "Config.Skillcheck.Hard.timeBetween": {
+      "label": "Pause between rounds",
+      "tooltip": "Gap between one round and the next.",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "min": 0,
+      "max": 3000,
+      "step": 50,
+      "unit": "ms"
+    },
+    "Config.Skillcheck.Hard.direction": {
+      "label": "Needle direction",
+      "tooltip": "Which way the needle turns.",
+      "tab": "skill",
+      "group": "Hard difficulty",
+      "options": [
+        {
+          "value": "rand",
+          "label": "Random"
+        },
+        {
+          "value": "cw",
+          "label": "Clockwise"
+        },
+        {
+          "value": "ccw",
+          "label": "Anticlockwise"
+        }
+      ]
+    },
+    "Config.CraftingExplosion": {
+      "label": "Explosion on failure",
+      "tooltip": "What happens when a recipe with Explode on failure misses a round.",
+      "tab": "skill"
+    },
+    "Config.CraftingExplosion.ExplosionType": {
+      "label": "Explosion type",
+      "tooltip": "RedM explosion type id. 25 = dynamite.",
+      "tab": "skill",
+      "group": "Explosion on failure",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "advanced": true
+    },
+    "Config.CraftingExplosion.ExplosionDamage": {
+      "label": "Damage",
+      "tooltip": "Damage scale of the explosion. 1000 is usually fatal.",
+      "tab": "skill",
+      "group": "Explosion on failure",
+      "min": 0,
+      "max": 10000,
+      "step": 50
+    },
+    "Config.CraftingExplosion.ExplosionShake": {
+      "label": "Camera shake",
+      "tooltip": "How hard the camera shakes. 0 = none.",
+      "tab": "skill",
+      "group": "Explosion on failure",
+      "min": 0,
+      "max": 10,
+      "step": 0.1
+    },
+    "Config.CraftingFire": {
+      "label": "Fire on failure",
+      "tooltip": "What happens when a recipe with Catch fire on failure misses a round.",
+      "tab": "skill"
+    },
+    "Config.CraftingFire.FireDuration": {
+      "label": "Burn time",
+      "tooltip": "How long the crafter keeps burning. The game puts a ped out after about 2 seconds, so the script re-lights them until this runs out.",
+      "tab": "skill",
+      "group": "Fire on failure",
+      "min": 1000,
+      "max": 60000,
+      "step": 500,
+      "unit": "ms"
+    },
+    "Config.Still": {
+      "label": "The still",
+      "tooltip": "A station of its own for spirits. Walk up to a copper still, press the prompt, and a screen opens with the player's own cellar at that still, the still's recipes and their runs.",
+      "tab": "still"
+    },
+    "Config.Still.Enabled": {
+      "label": "Stills on",
+      "tooltip": "Off = there are no stills at all, no prompts, and every recipe is made at a crafting bench as before. Cellars and orders already saved are left alone and come back if you turn it on again.",
+      "tab": "still",
+      "group": "The still"
+    },
+    "Config.Still.Categories": {
+      "label": "Recipes made at a still",
+      "tooltip": "Category idents whose recipes are made at a still and nowhere else. The recipe browser shows them greyed out as \"Made at a still\". Take a category out and its recipes go back to the benches. Leave money and weapon recipes at the bench.",
+      "tab": "still",
+      "group": "The still",
+      "suggest": [
+        { "from": "Config.Categories", "field": "ident", "label": "text", "group": "Category", "icon": "link" }
+      ],
+      "suggestNote": "Not the ident of a category. Check the spelling, or add it under Recipes → Categories."
+    },
+    "Config.Still.AnyWorldStill": {
+      "label": "Any still in the world",
+      "tooltip": "On = every model in Still models counts wherever it stands, including stills a custom map places. Off = only the Fixed stills below work.",
+      "tab": "still",
+      "group": "The still"
+    },
+    "Config.Still.Models": {
+      "label": "Still models",
+      "tooltip": "The prop models that count as a still. A map that adds a still with a model of its own needs that model here. The damaged (_dmg) models are left out on purpose.",
+      "tab": "still",
+      "group": "The still"
+    },
+    "Config.Still.Radius": {
+      "label": "Reach",
+      "tooltip": "How close a player must stand to get the prompt, measured flat. The height may differ by up to 3 metres. The server checks it again on every action.",
+      "tab": "still",
+      "group": "The still",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.1,
+      "unit": "metres"
+    },
+    "Config.Still.Scan": {
+      "label": "Look for stills every",
+      "tooltip": "How often the game's objects near a player are looked through for still models. Longer is lighter on a busy server; shorter makes the prompt appear sooner.",
+      "tab": "still",
+      "group": "The still",
+      "min": 1000,
+      "max": 15000,
+      "step": 500,
+      "unit": "ms"
+    },
+    "Config.Still.Slots": {
+      "label": "Room in a cellar",
+      "tooltip": "How much one cellar holds. On VORP this is the number of items in all; on RSG and QBCore RedM it is slots, and the weight below applies too.",
+      "tab": "still",
+      "group": "The cellar and the orders",
+      "min": 1,
+      "max": 100000,
+      "step": 1,
+      "unit": "items"
+    },
+    "Config.Still.MaxWeight": {
+      "label": "Weight a cellar holds",
+      "tooltip": "The weight limit of one cellar, in grams. RSG and QBCore RedM only; VORP counts items instead.",
+      "tab": "still",
+      "group": "The cellar and the orders",
+      "min": 1000,
+      "max": 100000000,
+      "step": 1000,
+      "unit": "grams"
+    },
+    "Config.Still.MaxOrders": {
+      "label": "Orders at once",
+      "tooltip": "How many runs one character may have at one still. They run one after another, while the player is away and across a restart.",
+      "tab": "still",
+      "group": "The cellar and the orders",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "unit": "orders"
+    },
+    "Config.Still.MaxBatches": {
+      "label": "Batches per order",
+      "tooltip": "The most batches one order may ask for. The ingredients for all of them leave the cellar when the order is placed.",
+      "tab": "still",
+      "group": "The cellar and the orders",
+      "min": 1,
+      "max": 500,
+      "step": 1,
+      "unit": "batches"
+    },
+    "Config.Still.Seconds": {
+      "label": "Time per batch",
+      "tooltip": "How long one batch runs when the recipe sets no craft time of its own. A recipe's own craft time is in milliseconds, as at the bench.",
+      "tab": "still",
+      "group": "The cellar and the orders",
+      "min": 1,
+      "max": 86400,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Still.Work": {
+      "label": "Working the run",
+      "tooltip": "What a player can do by hand while the still's screen is open: hold the fire in the green band, and swing the spout between the slop pail and the keeping jug.",
+      "tab": "still"
+    },
+    "Config.Still.Work.Enabled": {
+      "label": "Hand working on",
+      "tooltip": "Off = every run goes at normal speed, with no fire to hold, no spout to swing and no bonus to earn.",
+      "tab": "still",
+      "group": "Working the run"
+    },
+    "Config.Still.Work.MaxSpeed": {
+      "label": "Top speed",
+      "tooltip": "How many times as fast a run goes with the fire in the green band. 1.75 is three quarters faster. 1 takes the reward for holding it away.",
+      "tab": "still",
+      "group": "Working the run",
+      "min": 1,
+      "max": 5,
+      "step": 0.05
+    },
+    "Config.Still.Work.Grace": {
+      "label": "Before the first stoke",
+      "tooltip": "Seconds the fire waits on the lower mark when a run begins, so nobody loses time walking up. The first stoke starts it at once.",
+      "tab": "still",
+      "group": "Working the run",
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "unit": "seconds"
+    },
+    "Config.Still.Work.PressMs": {
+      "label": "Shortest time between stokes",
+      "tooltip": "The least time between two stokes that count, on average. A quick burst is never cut short; it only stops a held key being worth more than a hand.",
+      "tab": "still",
+      "group": "Working the run",
+      "min": 20,
+      "max": 1000,
+      "step": 10,
+      "unit": "ms",
+      "advanced": true
+    },
+    "Config.Still.Work.Heads": {
+      "label": "First runnings end",
+      "tooltip": "The two shares of the run between which the first runnings may end: 0.10 and 0.18 are a tenth and about a fifth of the way through. Each order picks its own point at random in between, so the timing cannot be learned. Widen the two numbers to make the cut harder to guess.",
+      "tab": "still",
+      "group": "Working the run"
+    },
+    "Config.Still.Work.Tails": {
+      "label": "Last runnings begin",
+      "tooltip": "The two shares of the run between which the last runnings may begin, the same way: 0.80 and 0.90 are four fifths and nine tenths of the way through.",
+      "tab": "still",
+      "group": "Working the run"
+    },
+    "Config.Still.Work.Stranger": {
+      "label": "Not your trade",
+      "tooltip": "How much narrower the green band is, at each end, for a player who does not hold the recipe's job. Only recipes with Untrained rounds let such a player run them at all.",
+      "tab": "still",
+      "group": "Working the run",
+      "min": 0,
+      "max": 0.3,
+      "step": 0.01
+    },
+    "Config.Still.Work.Fire": {
+      "label": "The fire",
+      "tooltip": "The heat gauge: how fast it rises and falls, where the green band sits, and the gusts of wind that knock it.",
+      "tab": "still"
+    },
+    "Config.Still.Work.Fire.Step": {
+      "label": "Stoke step",
+      "tooltip": "How much one stoke raises the fire, from 0 (cold) to 1 (hottest). Higher is easier.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0.01,
+      "max": 0.5,
+      "step": 0.01
+    },
+    "Config.Still.Work.Fire.Cool": {
+      "label": "Cools by",
+      "tooltip": "How much the fire falls each second at the start of a run. Higher means more stoking.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0.005,
+      "max": 0.3,
+      "step": 0.005
+    },
+    "Config.Still.Work.Fire.CoolEnd": {
+      "label": "Cools by at the end",
+      "tooltip": "The same, when the run is nearly done. Larger than Cools by makes a run get harder as it goes on.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0.005,
+      "max": 0.3,
+      "step": 0.005
+    },
+    "Config.Still.Work.Fire.Low": {
+      "label": "Lower mark",
+      "tooltip": "The bottom of the green band, 0 to 1. Below it the run goes at normal speed and earns nothing.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "Config.Still.Work.Fire.High": {
+      "label": "Upper mark",
+      "tooltip": "The top of the green band at the start of a run. Above it the pot scorches: normal speed, smoke, and it costs purity.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "Config.Still.Work.Fire.HighEnd": {
+      "label": "Upper mark at the end",
+      "tooltip": "The top of the band when the run is nearly done. Lower than Upper mark narrows the band as the run goes on.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "Config.Still.Work.Fire.Knock": {
+      "label": "Gust of wind",
+      "tooltip": "How far a gust throws the fire, at the most, 0 to 1. 0 means no gusts at all.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "Config.Still.Work.Fire.KnockEvery": {
+      "label": "Seconds between gusts",
+      "tooltip": "How often a gust comes at the start of a run. They come more often as the run goes on.",
+      "tab": "still",
+      "group": "The fire",
+      "min": 1,
+      "max": 60,
+      "step": 0.5,
+      "unit": "seconds"
+    },
+    "Config.Still.Purity": {
+      "label": "The purity bonus",
+      "tooltip": "A clean run gives more. Purity is the share of the whole order worked well: the fire in the band and the spout in the right place. Time away counts against it, so walking off never earns a bonus.",
+      "tab": "still"
+    },
+    "Config.Still.Purity.Enabled": {
+      "label": "Bonus on",
+      "tooltip": "Off = working the run still makes it faster, but gives nothing extra.",
+      "tab": "still",
+      "group": "The purity bonus"
+    },
+    "Config.Still.Purity.From": {
+      "label": "Bonus starts at",
+      "tooltip": "Purity below this gives nothing extra. 0.50 is half the run worked well.",
+      "tab": "still",
+      "group": "The purity bonus",
+      "min": 0,
+      "max": 0.99,
+      "step": 0.01
+    },
+    "Config.Still.Purity.Full": {
+      "label": "Full bonus at",
+      "tooltip": "Purity at or above this gives the whole bonus. Must be higher than Bonus starts at.",
+      "tab": "still",
+      "group": "The purity bonus",
+      "min": 0.01,
+      "max": 1,
+      "step": 0.01
+    },
+    "Config.Still.Purity.MostExtra": {
+      "label": "Most extra",
+      "tooltip": "The biggest bonus, as a share of what the order makes. 0.5 is half as much again. Whole items only, and the order card says how many.",
+      "tab": "still",
+      "group": "The purity bonus",
+      "min": 0,
+      "max": 3,
+      "step": 0.05
+    },
+    "Config.Still.Purity.Scorch": {
+      "label": "Scorching costs",
+      "tooltip": "Seconds of good work lost for each second the fire is above the band. 0 makes scorching free.",
+      "tab": "still",
+      "group": "The purity bonus",
+      "min": 0,
+      "max": 5,
+      "step": 0.05,
+      "unit": "seconds"
+    },
+    "Config.Still.Purity.BadCut": {
+      "label": "Bad cut costs",
+      "tooltip": "Seconds of good work lost for each second of first or last runnings that goes into the keeping jug. Heart of the run left in the pail is simply wasted, not punished.",
+      "tab": "still",
+      "group": "The purity bonus",
+      "min": 0,
+      "max": 5,
+      "step": 0.05,
+      "unit": "seconds"
+    },
+    "Config.Still.Sound": {
+      "label": "Sounds",
+      "tooltip": "The still's own sounds: the fire following the heat, a tick for each drop, the spout swinging, a hiss when the pot scorches, items moving, and an order finishing.",
+      "tab": "still"
+    },
+    "Config.Still.Sound.Enabled": {
+      "label": "Sounds on",
+      "tooltip": "Off = the still's screen is silent.",
+      "tab": "still",
+      "group": "Sounds"
+    },
+    "Config.Still.Sound.Volume": {
+      "label": "Volume",
+      "tooltip": "How loud the still's sounds are. 0 is silent, 1 is full.",
+      "tab": "still",
+      "group": "Sounds",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Still.Set": {
+      "label": "The room (trial)",
+      "tooltip": "Instead of the drawn still, the screen films a real room in the game with a copy of the player working at its fire. The fire glows with the heat. Every still uses the same room.",
+      "tab": "still"
+    },
+    "Config.Still.Set.Enabled": {
+      "label": "Show the room",
+      "tooltip": "On = the still's screen shows the room below instead of the drawing. If the room has not loaded in time, the drawing is shown as before.",
+      "tab": "still",
+      "group": "The room (trial)"
+    },
+    "Config.Still.Set.Camera": {
+      "label": "Camera",
+      "tooltip": "Where the camera stands, its rotation (pitch, roll, heading) and field of view.",
+      "tab": "still",
+      "group": "The room (trial)",
+      "advanced": true
+    },
+    "Config.Still.Set.Worker": {
+      "label": "Worker",
+      "tooltip": "Where the copy of the player stands, which way it faces, and the scenario it plays.",
+      "tab": "still",
+      "group": "The room (trial)",
+      "advanced": true
+    },
+    "Config.Still.Set.Fire": {
+      "label": "Firelight",
+      "tooltip": "Where the glow that follows the heat burns.",
+      "tab": "still",
+      "group": "The room (trial)",
+      "advanced": true
+    },
+    "Config.Still.Set.LoadMs": {
+      "label": "Wait for the room",
+      "tooltip": "Milliseconds to wait for the room to load before showing the drawing instead.",
+      "tab": "still",
+      "group": "The room (trial)",
+      "advanced": true
+    },
+    "Config.Still.Blip": {
+      "label": "Map blip",
+      "tooltip": "A marker on the map for each fixed still. Stills standing in the world never get one.",
+      "tab": "still"
+    },
+    "Config.Still.Blip.Enabled": {
+      "label": "Show fixed stills on the map",
+      "tooltip": "On = every still in the Fixed stills list gets a map marker with its name.",
+      "tab": "still",
+      "group": "Map blip"
+    },
+    "Config.Still.Blip.Sprite": {
+      "label": "Blip sprite",
+      "tooltip": "RedM blip sprite name, for example blip_mp_moonshine. A name the game does not have draws nothing.",
+      "tab": "still",
+      "group": "Map blip",
+      "advanced": true
+    },
+    "Config.Still.Blip.Jobs": {
+      "label": "Only for these jobs",
+      "tooltip": "Only characters with one of these jobs see the still markers, for example distiller. Empty = everyone. A job change shows or hides them within a few seconds.",
+      "tab": "still",
+      "group": "Map blip"
+    },
+    "PoggyCrafting.Locale.*": {
+      "tab": "text",
+      "group": "Messages and browser text",
+      "tooltip": "Text players see. Keep every %s marker: each is filled in with a value (an amount, an item) in order."
+    },
+    "PoggyCrafting.Locale": {
+      "label": "Messages and browser text",
+      "tooltip": "Every string a player can see, including the recipe browser.",
+      "tab": "text"
+    },
+    "PoggyCrafting.Locale.ui_list_empty_hint": {
+      "tooltip": "Shown in an empty shopping list. <br/> is a line break; keep it or the text runs on.",
+      "tab": "text",
+      "group": "Messages and browser text"
+    }
+  },
+  "lists": {
+    "Config.Locations": {
+      "label": "Benches",
+      "itemLabel": "bench",
+      "tab": "locations",
+      "kind": "list",
+      "titleField": "name",
+      "subtitleField": "id",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Name"
+        },
+        {
+          "field": "id",
+          "label": "ID"
+        },
+        {
+          "field": "Categories",
+          "label": "Categories"
+        },
+        {
+          "field": "Job",
+          "label": "Jobs"
+        }
+      ],
+      "search": [
+        "name",
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "label": "ID",
+          "tooltip": "Unique id that recipes and categories use in their Location list. Never reuse one; renaming it breaks those links."
+        },
+        "name": {
+          "label": "Name",
+          "tooltip": "Shown on the prompt and the map blip."
+        },
+        "x": {
+          "label": "X",
+          "tooltip": "Bench position, east-west.",
+          "step": 0.01
+        },
+        "y": {
+          "label": "Y",
+          "tooltip": "Bench position, north-south.",
+          "step": 0.01
+        },
+        "z": {
+          "label": "Z",
+          "tooltip": "Bench position, height.",
+          "step": 0.01
+        },
+        "Categories": {
+          "label": "Categories",
+          "tooltip": "Every category, or only the ones listed (from Recipes → Categories). A recipe whose category this bench does not offer is greyed out here.",
+          "any": { "value": 0, "label": "Every category", "listLabel": "Only these", "emptyNote": "Empty list: this bench offers no recipes at all until you add a category." },
+          "suggest": [
+            { "from": "Config.Categories", "field": "ident", "label": "text", "group": "Category", "icon": "link" }
+          ],
+          "suggestNote": "Not the ident of a category. Check the spelling, or add it under Recipes → Categories."
+        },
+        "Job": {
+          "label": "Jobs",
+          "tooltip": "Who sees this bench's prompt. Anyone, or only the jobs listed.",
+          "any": { "value": 0, "label": "Anyone", "listLabel": "Only these jobs" }
+        },
+        "Job[]": {
+          "picker": "job"
+        },
+        "Blip": {
+          "label": "Map blip",
+          "tooltip": "Leave out for no blip."
+        },
+        "Blip.enable": {
+          "label": "Show blip",
+          "tooltip": "Show this bench on the map."
+        },
+        "Blip.Hash": {
+          "label": "Blip sprite",
+          "tooltip": "RedM blip sprite name, e.g. blip_shop_blacksmith."
+        },
+        "Blip.scale": {
+          "label": "Blip size",
+          "tooltip": "Blip scale. Default 0.2.",
+          "min": 0.05,
+          "max": 2,
+          "step": 0.05
+        },
+        "Categories[]": {
+          "ref": "Config.Categories",
+          "refField": "ident"
+        }
+      },
+      "template": {
+        "id": "new_bench",
+        "name": "Workbench",
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "Categories": 0,
+        "Job": 0
+      }
+    },
+    "Config.Still.Places": {
+      "label": "Fixed stills",
+      "itemLabel": "still",
+      "tab": "still",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "id",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "id",
+          "label": "ID"
+        }
+      ],
+      "search": [
+        "label",
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "label": "ID",
+          "tooltip": "A short unique id. Every player's cellar and their orders at this still are kept under it: never change it, and never use one twice."
+        },
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown on the prompt, at the top of the screen and on the map blip."
+        },
+        "coords": {
+          "label": "Position",
+          "tooltip": "Where the still stands. Stand at it and use 'use my position'. A still the game places within a few metres of this spot counts as this one.",
+          "picker": "coords"
+        }
+      },
+      "template": {
+        "id": "new_still",
+        "label": "Still",
+        "coords": { "__type": "vec3", "x": 0.0, "y": 0.0, "z": 0.0 }
+      }
+    },
+    "Config.CraftingProps": {
+      "label": "Crafting props",
+      "itemLabel": "prop group",
+      "tab": "locations",
+      "kind": "list",
+      "titleField": "title",
+      "columns": [
+        {
+          "field": "title",
+          "label": "Title"
+        },
+        {
+          "field": "prop",
+          "label": "Models"
+        }
+      ],
+      "search": [
+        "title"
+      ],
+      "fields": {
+        "title": {
+          "label": "Title",
+          "tooltip": "Prompt text. Lower-cased, it is also the location id recipes match on: Location = { 'campfire' }."
+        },
+        "prop": {
+          "label": "Prop models",
+          "tooltip": "World prop models that count as this place. Standing next to any of them opens the browser."
+        }
+      },
+      "template": {
+        "title": "New Prop",
+        "prop": []
+      }
+    },
+    "Config.Crafting": {
+      "label": "Recipes",
+      "itemLabel": "recipe",
+      "tab": "recipes",
+      "kind": "list",
+      "titleField": "Text",
+      "subtitleField": "Category",
+      "columns": [
+        {
+          "field": "Text",
+          "label": "Recipe"
+        },
+        {
+          "field": "Category",
+          "label": "Category"
+        },
+        {
+          "field": "Job",
+          "label": "Jobs"
+        },
+        {
+          "field": "Location",
+          "label": "Where"
+        }
+      ],
+      "search": [
+        "Text",
+        "SubText",
+        "Category",
+        "Items[].name",
+        "Reward[].name"
+      ],
+      "fields": {
+        "Text": {
+          "label": "Name",
+          "tooltip": "The recipe's identity: it must be unique. Renaming it orphans shopping-list entries, so treat it as an id."
+        },
+        "SubText": {
+          "label": "Subtitle",
+          "tooltip": "A short line under the name in the browser."
+        },
+        "Desc": {
+          "label": "Description",
+          "tooltip": "The long description in the browser.",
+          "picker": "multiline"
+        },
+        "Items": {
+          "label": "Ingredients",
+          "tooltip": "What one craft uses up."
+        },
+        "Items[]": {
+          "template": { "name": "", "count": 1 }
+        },
+        "Items[].name": {
+          "label": "Item",
+          "tooltip": "Inventory item name.",
+          "picker": "item"
+        },
+        "Items[].count": {
+          "label": "Amount",
+          "tooltip": "How many per craft.",
+          "min": 1,
+          "step": 1
+        },
+        "Items[].take": {
+          "label": "Used up",
+          "tooltip": "Off = the item is needed but kept, like a tool: one is enough however many are crafted at a time. Default on.",
+          "default": true
+        },
+        "Items[].canUseDecay": {
+          "label": "Minimum condition",
+          "tooltip": "Only accept the item at or above this condition, 0-100. VORP only; elsewhere the check passes.",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%"
+        },
+        "Items[].AltNames": {
+          "label": "Alternatives",
+          "tooltip": "Other items that can fill this slot, e.g. any fish."
+        },
+        "Items[].AltNames[]": {
+          "picker": "item"
+        },
+        "Reward": {
+          "label": "Rewards",
+          "tooltip": "What one craft gives. In currency mode, an entry with no item is money: negative = the player pays."
+        },
+        "Reward[]": {
+          "template": { "name": "", "count": 1 }
+        },
+        "Reward[].name": {
+          "label": "Item",
+          "tooltip": "Item or weapon name. Leave empty in currency mode for money.",
+          "picker": "item"
+        },
+        "Reward[].count": {
+          "label": "Amount",
+          "tooltip": "How many per craft. For money, dollars (negative = a cost).",
+          "step": 1
+        },
+        "AltRewards": {
+          "label": "Rewards by alternative",
+          "tooltip": "Alternative item name = a full reward list that replaces the default when that alternative was used.",
+          "advanced": true
+        },
+        "Type": {
+          "label": "Reward kind",
+          "tooltip": "Weapon rewards are created as real weapons with a serial.",
+          "options": [
+            {
+              "value": "item",
+              "label": "Item"
+            },
+            {
+              "value": "weapon",
+              "label": "Weapon"
+            }
+          ]
+        },
+        "Category": {
+          "label": "Category",
+          "tooltip": "Which category it is listed under: one of the Categories on this tab.",
+          "ref": "Config.Categories",
+          "refField": "ident"
+        },
+        "Job": {
+          "label": "Jobs",
+          "tooltip": "Who can craft it. Anyone, or only the jobs listed. A player without the job can still try it if the recipe has a job skillcheck.",
+          "any": { "value": 0, "label": "Anyone", "listLabel": "Only these jobs" }
+        },
+        "Job[]": {
+          "picker": "job"
+        },
+        "Location": {
+          "label": "Where",
+          "tooltip": "Anywhere, or only at the places listed: bench IDs from Locations → Benches, and prop titles in lower case, e.g. campfire, oven, forge.",
+          "any": { "value": 0, "label": "Anywhere", "listLabel": "Only at these places", "emptyNote": "Empty list: this can be crafted nowhere until you add a place." },
+          "suggest": [
+            { "from": "Config.Locations", "field": "id", "label": "name", "group": "Bench", "icon": "map" },
+            { "from": "Config.CraftingProps", "field": "title", "lower": true, "group": "Prop", "icon": "link" }
+          ],
+          "suggestNote": "Not a bench ID or a prop title. Check the spelling, or add the bench under Locations."
+        },
+        "Animation": {
+          "label": "Animation",
+          "tooltip": "One of the Animations (Advanced tab). Left empty, 'craft' is used.",
+          "ref": "Config.Animations"
+        },
+        "CraftTime": {
+          "label": "Craft time",
+          "tooltip": "Overrides the general craft time for this recipe.",
+          "min": 500,
+          "max": 120000,
+          "step": 500,
+          "unit": "ms"
+        },
+        "UseCurrencyMode": {
+          "label": "Currency mode",
+          "tooltip": "On = reward entries with no item are money paid (positive) or charged (negative)."
+        },
+        "CurrencyType": {
+          "label": "Currency",
+          "tooltip": "Which money currency mode uses.",
+          "options": [
+            {
+              "value": 0,
+              "label": "Cash"
+            },
+            {
+              "value": 1,
+              "label": "Gold"
+            },
+            {
+              "value": 2,
+              "label": "Role tokens"
+            }
+          ]
+        },
+        "skillcheck": {
+          "label": "Skillcheck rounds",
+          "tooltip": "Rounds instead of the progress bar. Partial passes give a share of the reward. 0 or empty = none.",
+          "min": 0,
+          "max": 20,
+          "step": 1
+        },
+        "jobSkillcheck": {
+          "label": "Untrained rounds",
+          "tooltip": "A player without the job may still craft it on this many untrained-difficulty rounds. Players with the job craft normally.",
+          "min": 0,
+          "max": 20,
+          "step": 1
+        },
+        "useHardSkillcheck": {
+          "label": "Hard skillcheck",
+          "tooltip": "Use the Hard difficulty for this recipe's skillcheck rounds."
+        },
+        "explodeOnFail": {
+          "label": "Explode on failure",
+          "tooltip": "A missed round sets off an explosion on the crafter, and the craft gives nothing."
+        },
+        "catchFireOnFail": {
+          "label": "Catch fire on failure",
+          "tooltip": "A missed round sets the crafter alight, and the craft gives nothing."
+        },
+        "AltRewards[][].name": {
+          "picker": "item",
+          "label": "Reward item",
+          "tooltip": "The item given instead when this alternative ingredient was used."
+        }
+      },
+      "template": {
+        "Text": "New Recipe",
+        "SubText": "",
+        "Desc": "",
+        "Items": [
+          {
+            "name": "item_name",
+            "count": 1
+          }
+        ],
+        "Reward": [
+          {
+            "name": "item_name",
+            "count": 1
+          }
+        ],
+        "Type": "item",
+        "Category": "supplies",
+        "Job": 0,
+        "Location": 0
+      }
+    },
+    "Config.Categories": {
+      "label": "Categories",
+      "itemLabel": "category",
+      "tab": "recipes",
+      "kind": "list",
+      "titleField": "text",
+      "subtitleField": "ident",
+      "columns": [
+        {
+          "field": "text",
+          "label": "Name"
+        },
+        {
+          "field": "ident",
+          "label": "Ident"
+        },
+        {
+          "field": "Location",
+          "label": "Where"
+        },
+        {
+          "field": "Job",
+          "label": "Jobs"
+        }
+      ],
+      "search": [
+        "text",
+        "ident"
+      ],
+      "fields": {
+        "ident": {
+          "label": "Ident",
+          "tooltip": "The id recipes use in their Category. Must match exactly."
+        },
+        "text": {
+          "label": "Name",
+          "tooltip": "What the player reads in the browser."
+        },
+        "Location": {
+          "label": "Where",
+          "tooltip": "Anywhere, or only at the places listed: bench IDs from Locations → Benches, and prop titles in lower case, e.g. campfire. Every recipe in the category follows this.",
+          "any": { "value": 0, "label": "Anywhere", "listLabel": "Only at these places", "emptyNote": "Empty list: nothing in this category can be crafted until you add a place." },
+          "suggest": [
+            { "from": "Config.Locations", "field": "id", "label": "name", "group": "Bench", "icon": "map" },
+            { "from": "Config.CraftingProps", "field": "title", "lower": true, "group": "Prop", "icon": "link" }
+          ],
+          "suggestNote": "Not a bench ID or a prop title. Check the spelling, or add the bench under Locations."
+        },
+        "Job": {
+          "label": "Jobs",
+          "tooltip": "Who can craft in this category. Anyone, or only the jobs listed. A locked category still shows, greyed out.",
+          "any": { "value": 0, "label": "Anyone", "listLabel": "Only these jobs" }
+        },
+        "Job[]": {
+          "picker": "job"
+        }
+      },
+      "template": {
+        "ident": "new_category",
+        "text": "New Category",
+        "Location": 0,
+        "Job": 0
+      }
+    },
+    "Config.ItemSources": {
+      "label": "Where items come from",
+      "itemLabel": "item source",
+      "tab": "recipes",
+      "kind": "map",
+      "titleField": "source",
+      "subtitleField": "description",
+      "columns": [
+        {
+          "field": "source",
+          "label": "Badge"
+        },
+        {
+          "field": "description",
+          "label": "Description"
+        }
+      ],
+      "search": [
+        "source",
+        "description"
+      ],
+      "fields": {
+        "source": {
+          "label": "Badge",
+          "tooltip": "Short badge such as Hunting or Store. Reuse the same wording: the colour comes from the text."
+        },
+        "description": {
+          "label": "Description",
+          "tooltip": "One line saying where to go and what to do."
+        }
+      },
+      "template": {
+        "source": "Store",
+        "description": "Sold at general stores"
+      }
+    },
+    "Config.Animations": {
+      "label": "Animations",
+      "itemLabel": "animation",
+      "tab": "advanced",
+      "kind": "map",
+      "titleField": "name",
+      "subtitleField": "dict",
+      "columns": [
+        {
+          "field": "dict",
+          "label": "Dictionary"
+        },
+        {
+          "field": "name",
+          "label": "Clip"
+        },
+        {
+          "field": "flag",
+          "label": "Flag"
+        }
+      ],
+      "search": [
+        "dict",
+        "name"
+      ],
+      "fields": {
+        "dict": {
+          "label": "Dictionary",
+          "tooltip": "Animation dictionary. One the game does not have plays nothing."
+        },
+        "name": {
+          "label": "Clip",
+          "tooltip": "Animation clip in that dictionary."
+        },
+        "flag": {
+          "label": "Flag",
+          "tooltip": "27 plays once, 17 loops. Looping suits long crafts.",
+          "step": 1
+        },
+        "type": {
+          "label": "Kind",
+          "tooltip": "Standard animation, or a scenario (then set the scenario hash).",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Animation"
+            },
+            {
+              "value": "scenario",
+              "label": "Scenario"
+            }
+          ]
+        },
+        "hash": {
+          "label": "Scenario",
+          "tooltip": "Scenario name, when kind is scenario."
+        },
+        "prop": {
+          "label": "Hand prop",
+          "tooltip": "Optional object held while crafting."
+        },
+        "prop.model": {
+          "label": "Prop model",
+          "tooltip": "Object model in the hand."
+        },
+        "prop.bone": {
+          "label": "Bone",
+          "tooltip": "Bone it attaches to, e.g. SKEL_R_Finger13."
+        },
+        "prop.coords": {
+          "label": "Prop offset",
+          "tooltip": "Position (x, y, z) and rotation (xr, yr, zr) relative to the bone."
+        },
+        "prop.subprop": {
+          "label": "Second prop",
+          "tooltip": "Optional second object on the same bone, e.g. meat on a knife."
+        }
+      },
+      "template": {
+        "dict": "mech_inventory@crafting@fallbacks",
+        "name": "full_craft_and_stow",
+        "flag": 27,
+        "type": "standard"
+      }
+    }
+  }
+}
