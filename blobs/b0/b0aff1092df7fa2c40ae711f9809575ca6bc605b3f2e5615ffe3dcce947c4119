@@ -1,0 +1,32 @@
+/* ── Clock & weather, on the area-of-play plaque's details line ──────────
+   [sun or moon] 8:56 PM [weather]. The icons are drawn by clock.js; their
+   stroke and size come from .aop-ico-wrap in music.css. */
+
+#clock-widget {
+    display: none; /* shown by clock.js on its first update */
+}
+
+/* ── 2D spin for sun ↔ moon transition ───────────────────────────────── */
+#clock-celestial {
+    display: inline-flex;
+}
+
+@keyframes celestial-spin {
+    0%   { transform: rotate(0deg);   }
+    100% { transform: rotate(360deg); }
+}
+
+#clock-celestial.spinning {
+    animation: celestial-spin 0.8s ease;
+}
+
+#clock-weather-icon {
+    margin-left: 2px;
+    transition: opacity 0.8s ease;
+}
+
+/* ── Colour shifts for time-of-day: the sun or moon only ─────────────── */
+#clock-widget.daytime   #clock-celestial { color: #f5eacc; }
+#clock-widget.sunrise   #clock-celestial { color: #ffc87c; }
+#clock-widget.sunset    #clock-celestial { color: #e8a060; }
+#clock-widget.nighttime #clock-celestial { color: #a0a8c0; }

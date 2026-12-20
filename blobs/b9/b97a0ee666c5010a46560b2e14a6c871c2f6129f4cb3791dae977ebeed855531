@@ -1,0 +1,192 @@
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+#youtube-container {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#player {
+    width: 1px;
+    height: 1px;
+}
+
+/* ── Area of play: a small plaque (aop.lua, duty_count.lua, clock.js) ────────
+   Caption, zone name, one line of details (players, next restart, time and
+   weather), and the duty band along the bottom. Words in the serif, numbers
+   in the plain font. poggy_core's skin (theme-poggy_util.css) maps it to the
+   owner's theme. */
+#aop-display {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: auto;
+    display: none;
+    flex-direction: column;
+    min-width: 170px;
+    max-width: 320px;
+    padding: 8px 14px 8px;
+    background: rgba(20, 20, 20, 0.72);
+    border-top: 1px solid rgba(214, 173, 104, 0.55);
+    border-bottom: 1px solid rgba(214, 173, 104, 0.55);
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.88;
+    text-align: left;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f6efe3;
+}
+
+#aop-display.visible {
+    display: flex;
+}
+
+/* With the duty band, the band is the bottom edge. */
+#aop-display.has-duty {
+    padding-bottom: 0;
+}
+
+/* Out of the way of the map, the pause menu and black screens (aop.lua). */
+#aop-display.visible.aop-away {
+    display: none;
+}
+
+/* /aop r mirrors the plaque to the right edge (the `aopSetSide` message). */
+#aop-display.aop-right {
+    left: auto;
+    right: 20px;
+    text-align: right;
+}
+
+#aop-caption {
+    font-family: 'IM Fell English', 'Source Serif 4', Georgia, serif;
+    font-variant: small-caps;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    line-height: 1;
+    color: #d6ad68;
+}
+
+#aop-text {
+    font-family: 'IM Fell English', 'Source Serif 4', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    color: #f6efe3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* One line: players, next restart, time and weather. */
+#aop-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 12px;
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+    color: rgba(246, 239, 227, 0.75);
+}
+
+#aop-display.aop-right #aop-details {
+    justify-content: flex-end;
+}
+
+.aop-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.aop-ico,
+.aop-ico-wrap svg {
+    width: 13px;
+    height: 13px;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.aop-ico-wrap {
+    display: inline-flex;
+}
+
+/* ── Next restart (aop.lua, Config.AOP.Restart) ─────────────────────────── */
+#aop-restart {
+    display: none; /* shown by JS while a restart time is known */
+}
+
+#aop-restart.visible {
+    display: inline-flex;
+}
+
+/* The last minutes before a restart. */
+#aop-restart.soon {
+    color: #e0b35a;
+}
+
+/* "/aop hides this": shown for the first moments only, then gone. */
+#aop-help {
+    font-size: 11px;
+    line-height: 14px;
+    max-height: 14px;
+    margin-top: 4px;
+    color: rgba(246, 239, 227, 0.55);
+    transition: opacity 1.2s ease, max-height 1.2s ease, margin 1.2s ease;
+}
+
+#aop-help.done {
+    opacity: 0;
+    max-height: 0;
+    margin-top: 0;
+}
+
+/* ── Duty band (duty_count.lua) ─────────────────────────────────────────── */
+#duty-row {
+    display: none; /* shown by JS once the server sends a count */
+    margin: 8px -14px 0;
+    font-size: 12px;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+#aop-display.has-duty #duty-row {
+    display: flex;
+}
+
+#duty-law,
+#duty-doc {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 3px 10px;
+    white-space: nowrap;
+}
+
+#duty-law { color: #d48a8a; background: rgba(212, 138, 138, 0.14); }
+#duty-doc { color: #8fb3d9; background: rgba(143, 179, 217, 0.14); }
+
+/* Nobody of that kind on duty: dimmed, so "no law" reads apart at a glance. */
+#duty-law.none,
+#duty-doc.none {
+    color: rgba(246, 239, 227, 0.4);
+    background: rgba(246, 239, 227, 0.05);
+}
