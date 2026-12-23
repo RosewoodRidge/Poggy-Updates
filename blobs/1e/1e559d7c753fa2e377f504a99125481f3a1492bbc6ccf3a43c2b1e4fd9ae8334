@@ -1,0 +1,1199 @@
+{
+  "label": "Mining",
+  "tagline": "Dig ore with five tiers of pickaxe, smelt bars and forge better tools",
+  "category": "Jobs",
+  "description": "Players buy a plain pickaxe and dig coal, iron, zinc and nickel from rocks in the mines. At a forge they smelt the ore into bars and forge stronger pickaxes, which dig faster and reach copper, silver, gold and platinum. Pickaxes wear out and can be repaired at a forge; smelting carries on while the player is away.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "How mining works",
+      "file": "docs/help/how-mining-works.md"
+    },
+    {
+      "title": "Adding mines and rocks",
+      "file": "docs/help/mines-and-rocks.md"
+    },
+    {
+      "title": "Forges, recipes and repairs",
+      "file": "docs/help/forges.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [
+    {
+      "id": "general",
+      "label": "General",
+      "icon": "sliders"
+    },
+    {
+      "id": "face",
+      "label": "Rock face",
+      "icon": "map"
+    },
+    {
+      "id": "pickaxes",
+      "label": "Pickaxes",
+      "icon": "wrench"
+    },
+    {
+      "id": "mines",
+      "label": "Mines",
+      "icon": "map"
+    },
+    {
+      "id": "forge",
+      "label": "Forges & recipes",
+      "icon": "box"
+    },
+    {
+      "id": "shop",
+      "label": "Supply counter",
+      "icon": "shield"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    }
+  ],
+  "settings": {
+    "Config.Debug": {
+      "label": "Debug output",
+      "tooltip": "Prints extra lines in the server and F8 consoles. Leave off on a live server.",
+      "tab": "general",
+      "group": "Diagnostics",
+      "advanced": true
+    },
+    "Config.Mining.SwingTime": {
+      "label": "Shortest swing",
+      "tooltip": "The least time between two strikes. Working a rock, the swing animation sets the pace; the server refuses anything quicker than this.",
+      "tab": "general",
+      "group": "Mining",
+      "min": 0.5,
+      "max": 10,
+      "step": 0.1,
+      "unit": "seconds"
+    },
+    "Config.Mining.BaseAmount": {
+      "label": "Ore per strike",
+      "tooltip": "Ore per strike before the pickaxe's yield is applied. 2 doubles everything.",
+      "tab": "general",
+      "group": "Mining",
+      "min": 0.25,
+      "max": 10,
+      "step": 0.25
+    },
+    "Config.Mining.WearChance": {
+      "label": "Pickaxe wear",
+      "tooltip": "Percent of strikes that wear the pickaxe by one. 100 wears it on every strike; 20 on one strike in five, so a pickaxe lasts five times as long.",
+      "tab": "general",
+      "group": "Mining",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Mining.EmptySwingChance": {
+      "label": "Empty strikes",
+      "tooltip": "Percent of strikes on cracks and weak points that find nothing. They still wear the pickaxe. Veins always give. 0 means every strike finds ore.",
+      "tab": "general",
+      "group": "Mining",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Finds.Enabled": {
+      "label": "Finds",
+      "tooltip": "A strike that digs ore may also turn up something else: loose rock, salt, sulfur, and now and then an uncut gem. The list is under Finds below.",
+      "tab": "general",
+      "group": "Finds"
+    },
+    "Config.Finds.GemSound": {
+      "label": "Gem chime",
+      "tooltip": "Play Poggy Skillcheck's great chime when a gem comes out. Needs Poggy Skillcheck on the server.",
+      "tab": "general",
+      "group": "Finds"
+    },
+    "Config.SkillCheck.Enabled": {
+      "label": "Skill checks",
+      "tooltip": "While a player works a rock, now and then a skill check comes up (needs Poggy Skillcheck). Hitting it gives more ore from the next strike. Off: no checks, everyone gets the normal amount.",
+      "tab": "general",
+      "group": "Skill checks"
+    },
+    "Config.SkillCheck.Chance": {
+      "label": "How often",
+      "tooltip": "Percent of strikes that bring a skill check.",
+      "tab": "general",
+      "group": "Skill checks",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.SkillCheck.MinStrikesBetween": {
+      "label": "Strikes between checks",
+      "tooltip": "The fewest strikes between two skill checks.",
+      "tab": "general",
+      "group": "Skill checks",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.SkillCheck.Rewards.great": {
+      "label": "Great hit",
+      "tooltip": "Ore from the next strike after a great hit (the gold part of the zone). 1.75 is three quarters more.",
+      "tab": "general",
+      "group": "Skill checks",
+      "min": 1,
+      "max": 5,
+      "step": 0.05
+    },
+    "Config.SkillCheck.Rewards.good": {
+      "label": "Good hit",
+      "tooltip": "Ore from the next strike after a hit in the zone. 1.35 is a third more.",
+      "tab": "general",
+      "group": "Skill checks",
+      "min": 1,
+      "max": 5,
+      "step": 0.05
+    },
+    "Config.SkillCheck.Rewards.miss": {
+      "label": "Miss",
+      "tooltip": "Ore from the next strike after a miss. 1 is the normal amount.",
+      "tab": "general",
+      "group": "Skill checks",
+      "min": 0,
+      "max": 5,
+      "step": 0.05,
+      "advanced": true
+    },
+    "Config.Sound.Enabled": {
+      "label": "Sounds",
+      "tooltip": "The mining panel's sounds: the pick striking, stone cracking, rubble falling, ore coming out.",
+      "tab": "general",
+      "group": "Sound"
+    },
+    "Config.Sound.Volume": {
+      "label": "Volume",
+      "tooltip": "0 is silent, 1 is full.",
+      "tab": "general",
+      "group": "Sound",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Mining.Reach": {
+      "label": "Reach",
+      "tooltip": "How close a player must stand to a rock to swing at it, in metres. Half the rock's own width is added.",
+      "tab": "general",
+      "group": "Mining",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Mining.SwingsPerRock": {
+      "label": "Rock life",
+      "tooltip": "How much a rock gives before it is worked out and rests. Each strike takes its mark's cost: a crack 1, a vein 2, a weak point 3.",
+      "tab": "general",
+      "group": "Rocks",
+      "min": 1,
+      "max": 100,
+      "step": 1
+    },
+    "Config.Mining.RestMinutes": {
+      "label": "Rock rest time",
+      "tooltip": "How long a worked-out rock rests before it gives again, in minutes.",
+      "tab": "general",
+      "group": "Rocks",
+      "min": 0,
+      "max": 240,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Mining.Jobs": {
+      "label": "Who may mine",
+      "tooltip": "Empty: everyone. Add job names to keep mining for those jobs only.",
+      "tab": "general",
+      "group": "Access",
+      "picker": "job"
+    },
+    "Config.Mining.LicenceItem": {
+      "label": "License item",
+      "tooltip": "A player who carries this item sometimes digs extra ore. The item must exist on your server. Empty: no bonus.",
+      "tab": "general",
+      "group": "License bonus",
+      "picker": "item"
+    },
+    "Config.Mining.LicenceChance": {
+      "label": "Chance of extra ore",
+      "tooltip": "Percent of strikes that dig ore which give a license holder more of it, on top of any job bonus.",
+      "tab": "general",
+      "group": "License bonus",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Mining.LicenceAmount": {
+      "label": "How much extra",
+      "tooltip": "How many more of the ore the license gives each time.",
+      "tab": "general",
+      "group": "License bonus",
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Mining.SwingKey": {
+      "label": "Strike key",
+      "tooltip": "Click to strike once, hold to keep striking.",
+      "tab": "general",
+      "group": "Keys",
+      "picker": "key"
+    },
+    "Config.Mining.PutAwayKey": {
+      "label": "Put away key",
+      "tooltip": "The key that puts the pickaxe away.",
+      "tab": "general",
+      "group": "Keys",
+      "picker": "key"
+    },
+    "Config.Animation.Mode": {
+      "label": "Animation",
+      "tooltip": "Swing clip: the pickaxe is carried on the shoulder, and the swing loops while the rock is worked, a strike landing on every swing. Game scenario: the game's own mining loop runs and a strike lands every few seconds until stopped.",
+      "tab": "general",
+      "group": "Animation",
+      "options": [
+        {
+          "value": "anim",
+          "label": "One swing per click"
+        },
+        {
+          "value": "scenario",
+          "label": "Game scenario loop"
+        }
+      ]
+    },
+    "Config.Animation.Scenario": {
+      "label": "Scenario",
+      "tooltip": "The scenario played in Scenario mode.",
+      "tab": "general",
+      "group": "Animation",
+      "advanced": true
+    },
+    "Config.Animation.Bone": {
+      "label": "Hand bone",
+      "tooltip": "The bone the pickaxe is held by in Clip mode.",
+      "tab": "general",
+      "group": "Animation",
+      "advanced": true
+    },
+    "Config.Animation.Offset": {
+      "label": "Pickaxe position",
+      "tooltip": "Where the pickaxe sits in the right hand. The game's clips expect 0, 0, 0; change it only for a pickaxe model of your own.",
+      "tab": "general",
+      "group": "Animation",
+      "advanced": true
+    },
+    "Config.Animation.Rotation": {
+      "label": "Pickaxe rotation",
+      "tooltip": "How the pickaxe turns in the hand. The game's clips expect 0, 0, 0.",
+      "tab": "general",
+      "group": "Animation",
+      "advanced": true
+    },
+    "Config.Forge.Radius": {
+      "label": "Forge reach",
+      "tooltip": "How close a player must be to a forge or the supply counter to use it, in metres.",
+      "tab": "forge",
+      "group": "Forges",
+      "min": 1,
+      "max": 6,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Forge.PrivateStorage": {
+      "label": "Private forge storage",
+      "tooltip": "On: every player has their own storage at each forge, so nobody can take another's ore. Off: everyone at a forge shares one.",
+      "tab": "forge",
+      "group": "Forges"
+    },
+    "Config.Forge.HoldsItems": {
+      "label": "Store holds",
+      "tooltip": "How many things one store at a forge holds, everything in it counted together. 200 ore and 50 coal is 250.",
+      "tab": "forge",
+      "group": "Forges",
+      "min": 50,
+      "max": 100000,
+      "step": 50,
+      "unit": "items"
+    },
+    "Config.Forge.MaxWeight": {
+      "label": "Storage weight",
+      "tooltip": "A forge storage's weight limit on RSG and QBR, in grams. VORP goes by Store holds alone.",
+      "tab": "forge",
+      "group": "Forges",
+      "min": 1000,
+      "max": 100000000,
+      "step": 1000
+    },
+    "Config.Forge.AnyWorldForge": {
+      "label": "Use the map's forges",
+      "tooltip": "On: every forge model in the world (at the blacksmiths) works as a forge too, not only the forges listed. Players can then smelt at any blacksmith.",
+      "tab": "forge",
+      "group": "Forges"
+    },
+    "Config.Forge.WorldForgeModels": {
+      "label": "Forge models",
+      "tooltip": "The models that count as a forge when 'Use the map's forges' is on.",
+      "tab": "forge",
+      "group": "Forges",
+      "advanced": true
+    },
+    "Config.Forge.MaxOrders": {
+      "label": "Orders in the fire",
+      "tooltip": "The most orders one player may have smelting at one forge at once. An order is any number of batches of one recipe.",
+      "tab": "forge",
+      "group": "Smelting",
+      "min": 1,
+      "max": 20,
+      "step": 1
+    },
+    "Config.Forge.Fuel": {
+      "label": "Fuel shelf",
+      "tooltip": "Items shown on the Fuel shelf of a player's store at the forge. Everything else sits under ore, bars or tools by what it is.",
+      "tab": "forge",
+      "group": "Smelting",
+      "picker": "item",
+      "advanced": true
+    },
+    "Config.Forge.Bellows.Enabled": {
+      "label": "Bellows",
+      "tooltip": "Players pump the bellows on the forge screen to heat the fire; a hot fire smelts the running order faster. Off: the bellows is decoration and orders always run at normal speed.",
+      "tab": "forge",
+      "group": "Bellows"
+    },
+    "Config.Forge.Bellows.PerPump": {
+      "label": "Heat per pump",
+      "tooltip": "How much one pump heats the fire, from 0 (cold) to 1 (white heat).",
+      "tab": "forge", "group": "Bellows", "min": 0.01, "max": 1, "step": 0.01, "advanced": true
+    },
+    "Config.Forge.Bellows.CoolPerSecond": {
+      "label": "Cooling per second",
+      "tooltip": "How much heat the fire loses every second. Higher means more pumping to keep it hot.",
+      "tab": "forge", "group": "Bellows", "min": 0, "max": 1, "step": 0.01, "advanced": true
+    },
+    "Config.Forge.Bellows.HoldSeconds": {
+      "label": "Heat holds for",
+      "tooltip": "Seconds after each pump before the fire starts to cool again. Higher makes the heat easier to keep up.",
+      "tab": "forge", "group": "Bellows", "min": 0, "max": 5, "step": 0.5, "unit": "seconds", "advanced": true
+    },
+    "Config.Forge.Bellows.HotAbove": {
+      "label": "Hot mark",
+      "tooltip": "Below this heat the fire smelts at normal speed; above it, faster and faster up to the top speed at white heat.",
+      "tab": "forge", "group": "Bellows", "min": 0, "max": 0.95, "step": 0.05
+    },
+    "Config.Forge.Bellows.MaxSpeed": {
+      "label": "Top speed",
+      "tooltip": "How many times faster the running order smelts at white heat. 2 means twice as fast.",
+      "tab": "forge", "group": "Bellows", "min": 1, "max": 5, "step": 0.1
+    },
+    "Config.Forge.Bellows.MinPumpMs": {
+      "label": "Fastest pump",
+      "tooltip": "The shortest time between two pumps on average, in milliseconds. One pump may come a little early; a run of faster clicks is ignored.",
+      "tab": "forge", "group": "Bellows", "min": 100, "max": 2000, "step": 50, "advanced": true
+    },
+    "Config.Forge.LicenceJobs": {
+      "label": "Licence: jobs",
+      "tooltip": "Jobs that may forge tools and repair pickaxes. Leave this and the licence item empty to let everyone.",
+      "tab": "forge",
+      "group": "Who may forge tools",
+      "picker": "job"
+    },
+    "Config.Forge.LicenceItem": {
+      "label": "Licence: item",
+      "tooltip": "An item that lets its holder forge tools and repair pickaxes, e.g. a blacksmith's licence. Empty: no item.",
+      "tab": "forge",
+      "group": "Who may forge tools",
+      "picker": "item"
+    },
+    "Config.Shop.Enabled": {
+      "label": "Supply counter",
+      "tooltip": "Sells starting pickaxes. Turn it off if another store already sells them on your server.",
+      "tab": "shop",
+      "group": "Counter"
+    },
+    "Config.Shop.Currency": {
+      "label": "Currency",
+      "tooltip": "What the counter charges in.",
+      "tab": "shop",
+      "group": "Counter",
+      "options": [
+        {
+          "value": "cash",
+          "label": "Cash"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        },
+        {
+          "value": "bank",
+          "label": "Bank (Poggy Banking)"
+        }
+      ]
+    },
+    "Config.Blips.Mine": {
+      "label": "Mine blip",
+      "tooltip": "The blip sprite for mines.",
+      "tab": "mines",
+      "group": "Blips",
+      "advanced": true
+    },
+    "Config.Blips.Forge": {
+      "label": "Forge blip",
+      "tooltip": "The blip sprite for forges.",
+      "tab": "forge",
+      "group": "Blips",
+      "advanced": true
+    },
+    "Config.Blips.Shop": {
+      "label": "Counter blip",
+      "tooltip": "The blip sprite for the supply counter.",
+      "tab": "shop",
+      "group": "Blips",
+      "advanced": true
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tab": "text",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        }
+      ]
+    },
+    "Translations.*": {
+      "tab": "text"
+    },
+    "Config.Mining.ChooseKeys": {
+      "label": "Choose keys",
+      "tooltip": "The keys that move between marks on the rock face: the first of each is shown on the prompt.",
+      "tab": "general",
+      "group": "Keys",
+      "advanced": true
+    },
+    "Config.Animation.ImpactAt": {
+      "label": "Moment of impact",
+      "tooltip": "When in the Strike clip the pickaxe hits, as a fraction of it. The face cracks at that moment.",
+      "tab": "general",
+      "group": "Animation",
+      "min": 0.05,
+      "max": 0.95,
+      "step": 0.05,
+      "advanced": true
+    },
+    "Config.Face.Enabled": {
+      "label": "Rock face",
+      "tooltip": "On: at a rock the panel shows its face with marks to choose and strike. Off: plain mode, a click just strikes the rock.",
+      "tab": "face",
+      "group": "The face"
+    },
+    "Config.Face.Side": {
+      "label": "Panel side",
+      "tooltip": "Which side of the screen the panel and its messages sit on.",
+      "tab": "face",
+      "group": "The face",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ]
+    },
+    "Config.Face.MarksPerLayer": {
+      "label": "Marks per layer",
+      "tooltip": "How many marks a face shows, from the first number to the second. When they are all broken, the next layer shows new ones.",
+      "tab": "face",
+      "group": "Marks"
+    },
+    "Config.Face.VeinChance": {
+      "label": "Veins",
+      "tooltip": "Percent of marks that are veins.",
+      "tab": "face",
+      "group": "Marks",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Face.WeakChance": {
+      "label": "Weak points",
+      "tooltip": "Percent of marks that are weak points.",
+      "tab": "face",
+      "group": "Marks",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Animation.Carry": {
+      "label": "Carry clip",
+      "tooltip": "How the pickaxe is held while it is out (upper body only, so the player walks as normal).",
+      "tab": "general",
+      "group": "Animation",
+      "advanced": true
+    },
+    "Config.Animation.Swing": {
+      "label": "Swing clips",
+      "tooltip": "One swing is two clips that follow each other: Raise lifts the pickaxe, Strike brings it down. They repeat while the rock is worked.",
+      "tab": "general",
+      "group": "Animation",
+      "advanced": true
+    },
+    "Config.Workshop.Enabled": {
+      "label": "Workshop beside each forge",
+      "tooltip": "Places an anvil, bellows and a coal pile beside every forge in the list. Repairs happen at the anvil. A forge with workshop off gets none.",
+      "tab": "forge",
+      "group": "Workshop"
+    },
+    "Config.Workshop.Anvil": {
+      "label": "Anvil",
+      "tooltip": "The anvil model, where it stands from the forge (x right, y in front, z up, in metres) and its turn.",
+      "tab": "forge",
+      "group": "Workshop",
+      "advanced": true
+    },
+    "Config.Workshop.AnvilStand": {
+      "label": "Where the smith stands",
+      "tooltip": "Where the player stands to hammer, from the anvil. Tune it in game if the hammering does not line up with the anvil.",
+      "tab": "forge",
+      "group": "Workshop",
+      "advanced": true
+    },
+    "Config.Workshop.CoalStand": {
+      "label": "Where the coal is shovelled",
+      "tooltip": "Where the player stands to shovel coal into the forge when reheating, from the forge.",
+      "tab": "forge",
+      "group": "Workshop",
+      "advanced": true
+    },
+    "Config.Repair.Minigame": {
+      "label": "Repair at the anvil",
+      "tooltip": "On: after paying, the player hammers the dents out at the anvil. Off: paying repairs the pickaxe at once.",
+      "tab": "forge",
+      "group": "Repairing"
+    },
+    "Config.Repair.Dents": {
+      "label": "Dents",
+      "tooltip": "Dents on the pickaxe head: the first number for one barely worn, the second for one nearly broken. More dents is a longer repair.",
+      "tab": "forge",
+      "group": "Repairing"
+    },
+    "Config.Repair.BlowTime": {
+      "label": "Time per blow",
+      "tooltip": "Seconds one hammer blow takes.",
+      "tab": "forge",
+      "group": "Repairing",
+      "min": 0.5,
+      "max": 5,
+      "step": 0.1,
+      "unit": "seconds"
+    },
+    "Config.Repair.CoolTime": {
+      "label": "Cooling time",
+      "tooltip": "Seconds from fresh out of the fire to too cold to work.",
+      "tab": "forge",
+      "group": "Repairing",
+      "min": 3,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Repair.ReheatTime": {
+      "label": "Reheating time",
+      "tooltip": "Seconds shovelling coal to heat the metal again.",
+      "tab": "forge",
+      "group": "Repairing",
+      "min": 1,
+      "max": 20,
+      "step": 0.5,
+      "unit": "seconds"
+    },
+    "Config.Repair.HotAbove": {
+      "label": "Hot enough",
+      "tooltip": "Above this much heat every blow knocks out a dent. 0.6 is the top 40% of the heat bar.",
+      "tab": "forge",
+      "group": "Repairing",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Repair.WarmChance": {
+      "label": "Warm metal",
+      "tooltip": "Percent of blows on merely warm metal (below Hot enough) that still knock out a dent.",
+      "tab": "forge",
+      "group": "Repairing",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Repair.AutoReheat": {
+      "label": "Reheat by itself",
+      "tooltip": "On: when the metal goes cold the player walks to the coals by themselves, reheats it and carries on. The reheat key still does it sooner, for surer blows. Off: they must reheat by hand.",
+      "tab": "forge",
+      "group": "Repairing"
+    },
+    "Config.Repair.ReheatKey": {
+      "label": "Reheat key",
+      "tooltip": "The key held to go and reheat at the coals early (or at all, when Reheat by itself is off).",
+      "tab": "forge",
+      "group": "Repairing",
+      "advanced": true
+    },
+    "Config.Repair.Animation.Hammer": {
+      "label": "Hammering animation",
+      "tooltip": "The game scenario played at the anvil.",
+      "tab": "forge",
+      "group": "Repairing",
+      "advanced": true
+    },
+    "Config.Repair.Animation.Reheat": {
+      "label": "Reheating animation",
+      "tooltip": "The game scenario played at the coals.",
+      "tab": "forge",
+      "group": "Repairing",
+      "advanced": true
+    },
+    "Config.Repair.Temper.Enabled": {
+      "label": "Tempering",
+      "tooltip": "Enough great hits in one repair temper the pickaxe: it lasts longer for good. Once per pickaxe.",
+      "tab": "forge",
+      "group": "Tempering"
+    },
+    "Config.Repair.Temper.Greats": {
+      "label": "Great hits needed",
+      "tooltip": "Great hits in one repair to temper the pickaxe.",
+      "tab": "forge",
+      "group": "Tempering",
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Repair.Temper.Bonus": {
+      "label": "Extra durability",
+      "tooltip": "Percent more durability a tempered pickaxe has.",
+      "tab": "forge",
+      "group": "Tempering",
+      "min": 1,
+      "max": 100,
+      "step": 1,
+      "unit": "%"
+    }
+  },
+  "lists": {
+    "Config.Pickaxes": {
+      "label": "Pickaxes",
+      "itemLabel": "pickaxe",
+      "tab": "pickaxes",
+      "kind": "list",
+      "titleField": "item",
+      "subtitleField": "tier",
+      "columns": [
+        {
+          "field": "item",
+          "label": "Item"
+        },
+        {
+          "field": "tier",
+          "label": "Tier"
+        }
+      ],
+      "fields": {
+        "item": {
+          "label": "Item",
+          "tooltip": "The pickaxe's inventory item. Players take it out by using it.",
+          "picker": "item"
+        },
+        "tier": {
+          "label": "Tier",
+          "tooltip": "1 is the weakest. Shown on the pickaxe panel.",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        },
+        "durability": {
+          "label": "Durability",
+          "tooltip": "Swings a new pickaxe lasts: a random number between the two."
+        },
+        "prop": {
+          "label": "Model in the hand",
+          "tooltip": "The pickaxe model held in the hand while it is out."
+        },
+        "yield": {
+          "label": "What it digs",
+          "tooltip": "Each ore this pickaxe can dig, and how much per swing. 1.5 is one every swing and a second one half the time. An ore not listed cannot be dug with it, unless no pickaxe lists it and its mine gives it a weakest pickaxe."
+        },
+        "vein": {
+          "label": "Vein bonus",
+          "tooltip": "Extra ore from veins with this pickaxe. 1.5 pulls half as much again out of a vein.",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.05
+        },
+        "check": {
+          "label": "Skill check difficulty",
+          "tooltip": "How hard its skill checks are. speed 1-5: how fast the needle turns. difficulty 1-5: how small the zone is. great 0-100: how much of the zone is gold. Lower speed and difficulty are easier."
+        }
+      }
+    },
+    "Config.Mines": {
+      "label": "Mines",
+      "itemLabel": "mine",
+      "tab": "mines",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "blip",
+          "label": "Blip"
+        }
+      ],
+      "search": [
+        "label"
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown on the blip."
+        },
+        "coords": {
+          "label": "Blip position",
+          "tooltip": "Where the mine's blip goes.",
+          "picker": "coords"
+        },
+        "blip": {
+          "label": "Show on the map"
+        },
+        "ores[].item": {
+          "label": "Ore",
+          "picker": "item"
+        },
+        "ores[].weight": {
+          "label": "Weight",
+          "tooltip": "How often this ore comes up compared to the others: 30 is three times as often as 10.",
+          "min": 1,
+          "max": 1000,
+          "step": 1
+        },
+        "rocks[].coords": {
+          "label": "Position",
+          "tooltip": "Where the rock is. Stand at it and use 'my position'.",
+          "picker": "coords"
+        },
+        "rocks[].rot": {
+          "label": "Rotation",
+          "tooltip": "The rock's rotation in degrees."
+        },
+        "rocks[].model": {
+          "label": "Model",
+          "tooltip": "The rock model placed there. 0 places nothing, for a rock already in the world."
+        }
+      }
+    },
+    "Config.MineralMines": {
+      "label": "Sulfur and nitrite sites",
+      "itemLabel": "site",
+      "tab": "mines",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "blip",
+          "label": "Blip"
+        }
+      ],
+      "search": [
+        "label"
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown on the blip."
+        },
+        "coords": {
+          "label": "Blip position",
+          "tooltip": "Where the mine's blip goes.",
+          "picker": "coords"
+        },
+        "blip": {
+          "label": "Show on the map"
+        },
+        "ores[].item": {
+          "label": "Ore",
+          "picker": "item"
+        },
+        "ores[].weight": {
+          "label": "Weight",
+          "tooltip": "How often this ore comes up compared to the others: 30 is three times as often as 10.",
+          "min": 1,
+          "max": 1000,
+          "step": 1
+        },
+        "ores[].minTier": {
+          "label": "Weakest pickaxe",
+          "tooltip": "The weakest pickaxe tier that digs this ore. Only used while no pickaxe lists the ore under What it digs. 1 is any pickaxe.",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        },
+        "rocks[].coords": {
+          "label": "Position",
+          "tooltip": "Where the rock is. Stand at it and use 'my position'.",
+          "picker": "coords"
+        },
+        "rocks[].rot": {
+          "label": "Rotation",
+          "tooltip": "The rock's rotation in degrees."
+        },
+        "rocks[].model": {
+          "label": "Model",
+          "tooltip": "The rock model placed there. 0 places nothing, for a rock already in the world."
+        }
+      }
+    },
+    "Config.Recipes": {
+      "label": "Recipes",
+      "itemLabel": "recipe",
+      "tab": "forge",
+      "kind": "list",
+      "titleField": "id",
+      "subtitleField": "category",
+      "columns": [
+        {
+          "field": "id",
+          "label": "Recipe"
+        },
+        {
+          "field": "category",
+          "label": "Page"
+        },
+        {
+          "field": "seconds",
+          "label": "Seconds"
+        }
+      ],
+      "search": [
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "label": "Recipe id",
+          "tooltip": "A short name for the recipe. Never reuse one for another recipe while a batch of it may be in a fire."
+        },
+        "category": {
+          "label": "Page",
+          "options": [
+            {
+              "value": "bars",
+              "label": "Smelt bars"
+            },
+            {
+              "value": "tools",
+              "label": "Forge tools"
+            }
+          ]
+        },
+        "seconds": {
+          "label": "Time per batch",
+          "tooltip": "Seconds one batch takes. Batches carry on while the player is away.",
+          "min": 1,
+          "max": 86400,
+          "step": 1,
+          "unit": "seconds"
+        },
+        "licence": {
+          "label": "Needs a licence",
+          "tooltip": "Only players allowed under 'Who may forge tools' can make it."
+        },
+        "output.item": {
+          "label": "Makes",
+          "picker": "item"
+        },
+        "output.qty": {
+          "label": "How many per batch",
+          "min": 1,
+          "max": 100,
+          "step": 1
+        },
+        "ingredients[].item": {
+          "label": "Ingredient",
+          "picker": "item"
+        },
+        "ingredients[].qty": {
+          "label": "Amount",
+          "min": 1,
+          "max": 1000,
+          "step": 1
+        }
+      }
+    },
+    "Config.Repairs": {
+      "label": "Repairs",
+      "itemLabel": "repair",
+      "tab": "forge",
+      "kind": "map",
+      "fields": {
+        "[].item": {
+          "label": "Item",
+          "picker": "item"
+        },
+        "[].qty": {
+          "label": "Amount",
+          "min": 1,
+          "max": 100,
+          "step": 1
+        }
+      }
+    },
+    "Config.Forges": {
+      "label": "Forges",
+      "itemLabel": "forge",
+      "tab": "forge",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "coords",
+          "label": "Position"
+        }
+      ],
+      "fields": {
+        "label": {
+          "label": "Name",
+          "tooltip": "Shown on the prompt and the blip."
+        },
+        "coords": {
+          "label": "Position",
+          "tooltip": "Where the forge is. Moving it gives it a new, empty storage; the old one keeps its contents.",
+          "picker": "coords"
+        },
+        "heading": {
+          "label": "Facing",
+          "picker": "heading"
+        },
+        "prop": {
+          "label": "Model",
+          "tooltip": "The forge model placed there, or empty to use a forge already in the world."
+        },
+        "blip": {
+          "label": "Show on the map"
+        },
+        "workshop": {
+          "label": "Workshop",
+          "tooltip": "Off: no anvil and the rest beside this forge; repairs happen at the forge itself."
+        },
+        "anvil": {
+          "label": "Anvil position",
+          "tooltip": "This forge's own place for its anvil, from the forge: x right, y in front, z up, in metres. Empty: the usual place. A forge already in the world gets an anvil only when this is set."
+        }
+      },
+      "template": {
+        "label": "New forge",
+        "coords": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "heading": 0.0,
+        "prop": "p_forge01x",
+        "blip": true
+      }
+    },
+    "Config.Shops": {
+      "label": "Supply counters",
+      "itemLabel": "counter",
+      "tab": "shop",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "coords",
+          "label": "Position"
+        }
+      ],
+      "fields": {
+        "label": {
+          "label": "Name"
+        },
+        "coords": {
+          "label": "Position",
+          "picker": "coords"
+        },
+        "blip": {
+          "label": "Show on the map"
+        }
+      },
+      "template": {
+        "label": "Mining Supplies",
+        "coords": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "blip": true
+      }
+    },
+    "Config.Mining.JobBonus": {
+      "label": "Job bonus",
+      "itemLabel": "job",
+      "tab": "general",
+      "kind": "map",
+      "fields": {
+        "[]": {
+          "label": "Ore multiplier",
+          "tooltip": "1.25 gives players with this job a quarter more ore per swing.",
+          "min": 1,
+          "max": 5,
+          "step": 0.05
+        }
+      }
+    },
+    "Config.Finds.Items": {
+      "label": "Finds",
+      "itemLabel": "find",
+      "tab": "general",
+      "kind": "list",
+      "titleField": "item",
+      "subtitleField": "chance",
+      "columns": [
+        { "field": "item", "label": "Item" },
+        { "field": "chance", "label": "Chance %" }
+      ],
+      "fields": {
+        "item": { "label": "Item", "tooltip": "The item given.", "picker": "item" },
+        "chance": { "label": "Chance", "tooltip": "Percent chance on every strike that digs ore. 0.5 is one strike in 200.", "min": 0, "max": 100, "step": 0.1, "unit": "%" },
+        "min": { "label": "Least", "tooltip": "The fewest given at once.", "min": 1, "max": 50, "step": 1 },
+        "max": { "label": "Most", "tooltip": "The most given at once.", "min": 1, "max": 50, "step": 1 },
+        "minTier": { "label": "Pickaxe tier", "tooltip": "The weakest pickaxe tier that can find it. 1 is any pickaxe.", "min": 1, "max": 10, "step": 1 },
+        "gem": { "label": "Gem", "tooltip": "A gem's find flashes on the rock and plays the gem chime." }
+      }
+    },
+    "Config.Shop.Items": {
+      "label": "For sale",
+      "itemLabel": "item",
+      "tab": "shop",
+      "kind": "list",
+      "titleField": "item",
+      "subtitleField": "price",
+      "columns": [
+        {
+          "field": "item",
+          "label": "Item"
+        },
+        {
+          "field": "price",
+          "label": "Price"
+        }
+      ],
+      "fields": {
+        "item": {
+          "label": "Item",
+          "picker": "item"
+        },
+        "price": {
+          "label": "Price",
+          "min": 0,
+          "max": 100000,
+          "step": 0.25
+        }
+      }
+    },
+    "Config.Face.Marks": {
+      "label": "Kinds of mark",
+      "itemLabel": "kind",
+      "tab": "face",
+      "kind": "map",
+      "fields": {
+        "[].cost": {
+          "label": "Rock life per strike",
+          "min": 1,
+          "max": 20,
+          "step": 1
+        },
+        "[].bonus": {
+          "label": "Ore multiplier",
+          "tooltip": "Keep these close: a mark that is always best turns choosing into a chore.",
+          "min": 0.5,
+          "max": 5,
+          "step": 0.05
+        },
+        "[].hits": {
+          "label": "Strikes before it breaks",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        },
+        "[].minTier": {
+          "label": "Weakest pickaxe that sees it",
+          "tooltip": "1: every pickaxe. 2: iron and up.",
+          "min": 1,
+          "max": 10,
+          "step": 1
+        }
+      }
+    },
+    "Config.Workshop.Extras": {
+      "label": "Workshop extras",
+      "itemLabel": "model",
+      "tab": "forge",
+      "kind": "list",
+      "titleField": "prop",
+      "columns": [
+        {
+          "field": "prop",
+          "label": "Model"
+        }
+      ],
+      "fields": {
+        "prop": {
+          "label": "Model",
+          "tooltip": "A model placed beside each forge, e.g. p_bellows01x or p_coalpile01x."
+        },
+        "offset": {
+          "label": "Position",
+          "tooltip": "From the forge: x right, y in front, z up, in metres."
+        },
+        "heading": {
+          "label": "Turn",
+          "tooltip": "Degrees added to the forge's own heading."
+        }
+      }
+    }
+  }
+}
