@@ -1,0 +1,67 @@
+/* Built by tools/ui-vue from redm/poggy_stagecoach/ui-src. Edit the source there, not this file. */
+
+.sc { display: grid; grid-template: minmax(0, 1fr) auto auto / 300px minmax(0, 1fr); gap: 14px 16px; height: 100%; min-height: 0;
+}
+.sc-to { display: flex; flex-direction: column; min-height: 0; gap: 6px;
+}
+.sc-list { flex: 1; min-height: 0;
+}
+.sc-map { padding: 0; overflow: hidden; min-height: 0; position: relative;
+}
+.sc-map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.sc-road { fill: none; stroke: var(--pg-text-dim); opacity: .5; stroke-linejoin: round; stroke-linecap: round;
+}
+.sc-road.small { opacity: .25;
+}
+.sc-way { fill: none; stroke: var(--pg-accent); stroke-linejoin: round; stroke-linecap: round;
+}
+.sc-mark { cursor: pointer;
+}
+.sc-mark circle { fill: var(--pg-text);
+}
+.sc-mark .hit { fill: transparent;
+}
+.sc-mark text { fill: var(--pg-text); font-family: var(--pg-font-body); paint-order: stroke; stroke: var(--pg-bg); stroke-linejoin: round;
+}
+.sc-mark.on circle:not(.hit) { fill: var(--pg-accent); stroke: var(--pg-text);
+}
+.sc-mark.on text { font-weight: 700;
+}
+.sc-mark.no { opacity: .45; cursor: default;
+}
+.sc-mark.home { cursor: default;
+}
+.sc-coaches { grid-column: 1 / -1; min-width: 0;
+}
+.sc-strip { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 10px;
+}
+.sc-coach { flex: 0 0 158px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px 9px; cursor: pointer; text-align: center;
+    font: inherit; color: var(--pg-text); background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: var(--pg-radius);
+}
+.sc-coach:hover { border-color: var(--pg-accent);
+}
+.sc-coach.on { border-color: var(--pg-accent); box-shadow: inset 0 0 0 1px var(--pg-accent);
+}
+.sc-coach img { width: 128px; height: 104px; object-fit: cover; background: radial-gradient(closest-side, rgba(var(--pg-text-rgb), .26), transparent);
+}
+.sc-name { font-weight: 700;
+}
+.sc-small { color: var(--pg-text-soft); font-size: .88em;
+}
+.sc-fare { margin-top: auto; min-height: 1.3em; font-weight: 700; color: var(--pg-text);
+}
+.sc-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px;
+}
+.sc-sum { font-weight: 700; font-size: 1.1em;
+}
+.sc-total { display: flex; align-items: baseline; gap: 8px;
+}
+.sc-total b { font-size: 1.5em;
+}
+.sc-note + .sc-note { margin-top: 6px;
+}
+.sc-note.error, .sc-note.warning { font-weight: 700;
+}
+.sc-trip { display: flex; gap: 14px; align-items: baseline;
+}
