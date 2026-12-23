@@ -1,0 +1,451 @@
+{
+  "label": "Stagecoach",
+  "tagline": "Hire a coach and driver to another post or to your map marker",
+  "category": "Travel",
+  "description": "Players hire a coach at a stagecoach post, pick where to go and which coach, and are driven there on the game's roads. Friends can climb in.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Riding the stagecoach",
+      "file": "docs/help/riding.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [
+    {
+      "id": "trip",
+      "label": "Trips & fares",
+      "icon": "dollar"
+    },
+    {
+      "id": "posts",
+      "label": "Posts",
+      "icon": "map"
+    },
+    {
+      "id": "coaches",
+      "label": "Coaches",
+      "icon": "wrench"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "icon": "wrench"
+    }
+  ],
+  "settings": {
+    "Config.Fare.Charge": {
+      "label": "Charge a fare",
+      "tooltip": "Off: every ride is free.",
+      "tab": "trip",
+      "group": "Fares"
+    },
+    "Config.Fare.Currency": {
+      "label": "Paid in",
+      "tooltip": "What the fare is paid with.",
+      "tab": "trip",
+      "group": "Fares",
+      "options": [
+        "cash",
+        "gold"
+      ]
+    },
+    "Config.Fare.Start": {
+      "label": "To start",
+      "tooltip": "The part of the fare every trip pays, before distance.",
+      "tab": "trip",
+      "group": "Fares",
+      "min": 0,
+      "max": 1000,
+      "step": 0.05,
+      "unit": "$"
+    },
+    "Config.Fare.PerKilometre": {
+      "label": "For each kilometre",
+      "tooltip": "Added for each kilometre of road. Each coach multiplies the whole fare by its own number.",
+      "tab": "trip",
+      "group": "Fares",
+      "min": 0,
+      "max": 1000,
+      "step": 0.05,
+      "unit": "$"
+    },
+    "Config.Hurry.Allowed": {
+      "label": "Step on it",
+      "tooltip": "Passengers may pay the driver to go faster for the rest of the way.",
+      "tab": "trip",
+      "group": "Paid extras"
+    },
+    "Config.Hurry.Fare": {
+      "label": "Step on it costs",
+      "tooltip": "Times the fare of the trip. 0.5 is half as much again. Free when rides are free.",
+      "tab": "trip",
+      "group": "Paid extras",
+      "min": 0,
+      "max": 20,
+      "step": 0.1
+    },
+    "Config.Hurry.Speed": {
+      "label": "How much faster",
+      "tooltip": "Times the coach's own full speed. High numbers may tip a coach over in a bend.",
+      "tab": "trip",
+      "group": "Paid extras",
+      "min": 1,
+      "max": 2,
+      "step": 0.1
+    },
+    "Config.Skip.Allowed": {
+      "label": "Skip the ride",
+      "tooltip": "Passengers may pay to be there sooner. The way is drawn on an old map meanwhile.",
+      "tab": "trip",
+      "group": "Paid extras"
+    },
+    "Config.Skip.Fare": {
+      "label": "Skipping costs",
+      "tooltip": "Times the fare of the trip. 2 is twice the fare, on top of it. Free when rides are free.",
+      "tab": "trip",
+      "group": "Paid extras",
+      "min": 0,
+      "max": 20,
+      "step": 0.1
+    },
+    "Config.Skip.Instant": {
+      "label": "Skip at once",
+      "tooltip": "On: a black screen, and they are there at once, like fast travel. Off: the journey on the old map, in part of the time.",
+      "tab": "trip",
+      "group": "Paid extras"
+    },
+    "Config.Skip.Views": {
+      "label": "Show the coach on the road",
+      "tooltip": "The map changes to the coach further along the road now and then. Off: only the map.",
+      "tab": "trip",
+      "group": "Paid extras"
+    },
+    "Config.Skip.Paper": {
+      "label": "Old paper map",
+      "tooltip": "The travelling map as old paper and dark ink, whatever the server's theme is. Off: the server's Poggy theme.",
+      "tab": "trip",
+      "group": "Paid extras"
+    },
+    "Config.Skip.Time": {
+      "label": "Skipping takes",
+      "tooltip": "Times what the rest of the way takes at the coach's full speed. 0.5 is half as long.",
+      "tab": "trip",
+      "group": "Paid extras",
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Skip.Volume": {
+      "label": "Music on the map",
+      "tooltip": "How loud the music on the travelling map is. 0 is none.",
+      "tab": "trip",
+      "group": "Paid extras",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.ShortestTrip": {
+      "label": "Shortest trip",
+      "tooltip": "Nearer than this, the driver says to walk.",
+      "tab": "trip",
+      "group": "The trip",
+      "min": 100,
+      "max": 5000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.Pace": {
+      "label": "Ordinary pace",
+      "tooltip": "Metres a second on an ordinary ride, for a coach whose speed is 9. Quicker coaches are a little quicker. Horses left alone walk at about 2.",
+      "tab": "trip",
+      "group": "The trip",
+      "min": 2,
+      "max": 9,
+      "step": 0.1
+    },
+    "Config.WaitSeconds": {
+      "label": "Waits for its passenger",
+      "tooltip": "How long the coach waits at the post. If nobody climbs aboard, the fare is given back.",
+      "tab": "trip",
+      "group": "The trip",
+      "min": 15,
+      "max": 600,
+      "step": 5,
+      "unit": "s"
+    },
+    "Config.FriendSeconds": {
+      "label": "Waits for friends",
+      "tooltip": "How long it still waits after the passenger sits.",
+      "tab": "trip",
+      "group": "The trip",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "s"
+    },
+    "Config.WaitWhenOff": {
+      "label": "Waits on the road",
+      "tooltip": "How long it waits when the passenger steps down on the way.",
+      "tab": "trip",
+      "group": "The trip",
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "unit": "s"
+    },
+    "Config.Marker.Allowed": {
+      "label": "Ride to a map marker",
+      "tooltip": "Players may ride to the marker on their own map.",
+      "tab": "trip",
+      "group": "Map marker"
+    },
+    "Config.Marker.FurthestFromRoad": {
+      "label": "Furthest from a road",
+      "tooltip": "A marker further than this from any coach road is refused.",
+      "tab": "trip",
+      "group": "Map marker",
+      "min": 20,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.Blip.Show": {
+      "label": "Show posts on the map",
+      "tooltip": "Off: no marks for the posts.",
+      "tab": "posts",
+      "group": "Map marks"
+    },
+    "Config.Blip.Sprite": {
+      "label": "Mark",
+      "tooltip": "The game's name for the picture of the mark.",
+      "tab": "posts",
+      "group": "Map marks"
+    },
+    "Config.Blip.Scale": {
+      "label": "Mark size",
+      "tooltip": "How big the mark is.",
+      "tab": "posts",
+      "group": "Map marks",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Man": {
+      "label": "Man at the post",
+      "tooltip": "The model of the man at every post that does not name its own.",
+      "tab": "posts",
+      "group": "People"
+    },
+    "Config.TalkDistance": {
+      "label": "Talking distance",
+      "tooltip": "How close a player must be to the man.",
+      "tab": "posts",
+      "group": "People",
+      "min": 1,
+      "max": 10,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Driver": {
+      "label": "Driver",
+      "tooltip": "The model of the driver on the coach.",
+      "tab": "coaches",
+      "group": "People and horses"
+    },
+    "Config.Horse": {
+      "label": "Spare horse",
+      "tooltip": "The horse used only when the game brings a coach without its team.",
+      "tab": "coaches",
+      "group": "People and horses"
+    },
+    "Config.Pictures": {
+      "label": "Pictures of the coaches",
+      "tooltip": "Shown straight from RedLookup's picture site. Nothing is downloaded or stored on your server. Off: names only.",
+      "tab": "coaches",
+      "group": "Pictures"
+    },
+    "Config.PictureUrl": {
+      "label": "Picture address",
+      "tooltip": "Where the pictures are. {model} is the coach's model.",
+      "tab": "coaches",
+      "group": "Pictures"
+    },
+    "Config.Key": {
+      "label": "Key",
+      "tooltip": "The game control for talking, climbing aboard and stopping. INPUT_CONTEXT_X is R.",
+      "tab": "advanced",
+      "group": "Keys"
+    },
+    "Config.Hurry.Key": {
+      "label": "Step on it key",
+      "tooltip": "The game control to hold. INPUT_CONTEXT_A is Space.",
+      "tab": "advanced",
+      "group": "Keys"
+    },
+    "Config.Skip.Key": {
+      "label": "Skip the ride key",
+      "tooltip": "The game control to hold. INPUT_CONTEXT_B is F.",
+      "tab": "advanced",
+      "group": "Keys"
+    },
+    "Config.Debug": {
+      "label": "Print every step",
+      "tooltip": "Prints every step of a trip in the player's F8 console. A coach that does not come always prints its reason.",
+      "tab": "advanced",
+      "group": "Finding problems"
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tooltip": "The language players see.",
+      "tab": "text",
+      "options": [
+        "en"
+      ]
+    }
+  },
+  "lists": {
+    "Config.Posts": {
+      "label": "Posts",
+      "itemLabel": "post",
+      "tab": "posts",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "coords",
+          "label": "Where the man stands"
+        }
+      ],
+      "search": [
+        "label",
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "label": "Short name",
+          "tooltip": "Small letters, no spaces. Each post needs its own."
+        },
+        "label": {
+          "label": "Name",
+          "tooltip": "What players see."
+        },
+        "coords": {
+          "label": "Where the man stands",
+          "tooltip": "About 6 metres from the middle of a road: the coach appears on the road nearest him.",
+          "picker": "coords"
+        },
+        "man": {
+          "label": "His model",
+          "tooltip": "Empty: the usual man."
+        },
+        "stop": {
+          "label": "Where the coach appears",
+          "tooltip": "Not set: on the road nearest the man.",
+          "picker": "coords"
+        },
+        "blip": {
+          "label": "On the map",
+          "tooltip": "Off: this post has no mark.",
+          "default": true
+        }
+      },
+      "template": {
+        "id": "new_post",
+        "label": "New post",
+        "coords": {
+          "__type": "vec4",
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 0
+        }
+      }
+    },
+    "Config.Coaches": {
+      "label": "Coaches",
+      "itemLabel": "coach",
+      "tab": "coaches",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "model",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "model",
+          "label": "Model"
+        },
+        {
+          "field": "fare",
+          "label": "Fare times"
+        }
+      ],
+      "search": [
+        "label",
+        "model"
+      ],
+      "fields": {
+        "id": {
+          "label": "Short name",
+          "tooltip": "Small letters, no spaces. Each coach needs its own."
+        },
+        "model": {
+          "label": "Model",
+          "tooltip": "A wagon the game draws with horses."
+        },
+        "label": {
+          "label": "Name",
+          "tooltip": "What players see."
+        },
+        "about": {
+          "label": "About it",
+          "tooltip": "One short line under the name."
+        },
+        "seats": {
+          "label": "Passenger seats",
+          "tooltip": "0 is beside the driver, 1 to 4 are behind him. Best seat first."
+        },
+        "fare": {
+          "label": "Fare times",
+          "tooltip": "The ordinary fare is multiplied by this.",
+          "min": 0,
+          "max": 100,
+          "step": 0.1
+        },
+        "speed": {
+          "label": "Full speed",
+          "tooltip": "Metres a second at full speed, for Step on it. An ordinary ride goes at the ordinary pace.",
+          "min": 3,
+          "max": 14,
+          "step": 0.5
+        }
+      },
+      "template": {
+        "id": "new_coach",
+        "model": "stagecoach001x",
+        "label": "New coach",
+        "about": "",
+        "seats": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "fare": 1.0,
+        "speed": 9.0
+      }
+    }
+  }
+}

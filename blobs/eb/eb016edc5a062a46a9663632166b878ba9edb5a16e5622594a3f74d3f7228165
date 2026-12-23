@@ -1,0 +1,307 @@
+/* Built by tools/ui-vue from redm/poggy_stagecoach/ui-src. Edit the source there, not this file. */
+
+.tr-land { height: clamp(110px, 21vh, 200px); overflow: hidden; border-top: 1px solid var(--pg-border);
+}
+.tr-land svg { width: 100%; height: 100%; display: block;
+}
+.tr-far path { fill: rgba(var(--pg-text-rgb), .10);
+}
+.tr-near path { fill: rgba(var(--pg-text-rgb), .17);
+}
+.tr-ground { fill: rgb(var(--pg-raise-rgb));
+}
+.tr-stones path { fill: rgba(var(--pg-text-rgb), .35);
+}
+.tr-land .dark { fill: var(--pg-text);
+}
+.tr-land .bright { fill: var(--pg-accent);
+}
+.tr-land .hole { fill: rgb(var(--pg-raise-rgb));
+}
+.tr-land .rim { fill: none; stroke: var(--pg-accent); stroke-width: 1.2; shape-rendering: auto;
+}
+.tr-land .spoke { fill: none; stroke: var(--pg-text); stroke-width: .8; shape-rendering: auto;
+}
+.tr-land .rein { fill: none; stroke: var(--pg-accent); stroke-width: .7;
+}
+.tr-far { animation: tr-by 26s linear infinite;
+}
+.tr-near { animation: tr-by-near 11s linear infinite;
+}
+.tr-stones { animation: tr-by 4.2s linear infinite;
+}
+.tr-turn { animation: tr-turn .7s linear infinite;
+}
+.tr-bob { animation: tr-bob .42s steps(2) infinite;
+}
+.tr-leg { visibility: hidden; animation: tr-leg .42s steps(1) infinite;
+}
+.tr-land.still * { animation-play-state: paused;
+}
+@keyframes tr-by {
+to { transform: translateX(-320px);
+}
+}
+@keyframes tr-by-near {
+from { transform: translate(0, 3px);
+}
+to { transform: translate(-320px, 3px);
+}
+}
+@keyframes tr-turn {
+to { transform: rotate(360deg);
+}
+}
+@keyframes tr-bob {
+50% { transform: translateY(.6px);
+}
+}
+@keyframes tr-leg {
+0% { visibility: visible;
+}
+33.4% { visibility: hidden;
+}
+}
+html[data-pg-motion="less"] .tr-leg:first-child { visibility: visible;
+}
+
+/* Paper: old paper and dark ink whatever the server's theme (Config.Skip.Paper), the same as poggy_police's Ledger.
+   The token block below is the only place this look names colours. */
+.tr-paper {
+    --tr-behind: 26, 18, 11;
+    --pg-bg-rgb:        241, 228, 202;
+    --pg-deep-rgb:      233, 217, 186;
+    --pg-raise-rgb:     246, 236, 214;
+    --pg-text-rgb:      30, 23, 17;
+    --pg-accent-rgb:    122, 28, 22;
+    --pg-accent-hi-rgb: 150, 40, 30;
+    --pg-on-accent-rgb: 246, 236, 214;
+    --pg-success-rgb:   46, 98, 42;
+    --pg-danger-rgb:    150, 32, 24;
+    --pg-warning-rgb:   128, 84, 10;
+    --pg-info-rgb:      34, 74, 112;
+    --pg-shade-rgb:     58, 40, 18;
+    --pg-panel-alpha:   1;
+    --pg-font-display:  'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --pg-font-body:     'Source Serif 4', Georgia, 'Times New Roman', serif;
+
+    --pg-bg:          rgb(var(--pg-bg-rgb));
+    --pg-panel:       rgba(var(--pg-bg-rgb), var(--pg-panel-alpha));
+    --pg-panel-solid: rgb(var(--pg-bg-rgb));
+    --pg-deep:        rgba(var(--pg-deep-rgb), 0.9);
+    --pg-raise:       rgba(var(--pg-raise-rgb), 0.99);
+    --pg-text:        rgb(var(--pg-text-rgb));
+    --pg-text-soft:   rgba(var(--pg-text-rgb), 0.88);
+    --pg-text-muted:  rgba(var(--pg-text-rgb), 0.68);
+    --pg-text-dim:    rgba(var(--pg-text-rgb), 0.42);
+    --pg-accent:       rgb(var(--pg-accent-rgb));
+    --pg-accent-hi:    rgb(var(--pg-accent-hi-rgb));
+    --pg-accent-soft:  rgba(var(--pg-accent-rgb), 0.35);
+    --pg-accent-glow:  rgba(var(--pg-accent-rgb), 0.45);
+    --pg-accent-faint: rgba(var(--pg-accent-rgb), 0.08);
+    --pg-on-accent:    rgb(var(--pg-on-accent-rgb));
+    --pg-success:      rgb(var(--pg-success-rgb));
+    --pg-success-soft: rgba(var(--pg-success-rgb), 0.12);
+    --pg-danger:       rgb(var(--pg-danger-rgb));
+    --pg-danger-soft:  rgba(var(--pg-danger-rgb), 0.10);
+    --pg-warning:      rgb(var(--pg-warning-rgb));
+    --pg-warning-soft: rgba(var(--pg-warning-rgb), 0.12);
+    --pg-info:         rgb(var(--pg-info-rgb));
+    --pg-info-soft:    rgba(var(--pg-info-rgb), 0.12);
+    --pg-surface:        rgba(var(--pg-text-rgb), 0.035);
+    --pg-surface-hover:  rgba(var(--pg-text-rgb), 0.07);
+    --pg-surface-strong: rgba(var(--pg-text-rgb), 0.11);
+    --pg-border:        rgba(var(--pg-text-rgb), 0.55);
+    --pg-border-soft:   rgba(var(--pg-text-rgb), 0.28);
+    --pg-border-strong: rgba(var(--pg-text-rgb), 0.85);
+    --pg-veil:          rgba(var(--pg-shade-rgb), 0.45);
+    --pg-shadow:        0 1.2rem 3rem rgba(0, 0, 0, 0.55);
+    --pg-shadow-strong: 0 1.2rem 3rem rgba(0, 0, 0, 0.70);
+    /* the paper: a warm middle, browned edges, a faint grain */
+    --pg-panel-bg:
+        radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(var(--pg-shade-rgb), 0.22) 100%),
+        repeating-linear-gradient(97deg, rgba(var(--pg-shade-rgb), 0.018) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(8deg, rgba(var(--pg-shade-rgb), 0.014) 0 1px, transparent 1px 5px),
+        radial-gradient(circle at 18% 22%, rgba(var(--pg-shade-rgb), 0.05), transparent 30%),
+        radial-gradient(circle at 82% 70%, rgba(var(--pg-shade-rgb), 0.05), transparent 34%),
+        var(--pg-panel);
+    --pg-popup-bg:  var(--pg-raise);
+    --pg-slot-bg:   var(--pg-deep);
+    --pg-btn-bg:         transparent;
+    --pg-btn-bg-hover:   rgba(var(--pg-text-rgb), 0.07);
+    --pg-btn-border:     rgba(var(--pg-text-rgb), 0.75);
+    --pg-btn-primary-bg: rgb(var(--pg-accent-rgb));
+    --pg-btn-danger-bg:  rgb(var(--pg-danger-rgb));
+    --pg-btn-success-bg: rgb(var(--pg-success-rgb));
+    --pg-input-bg:     rgba(var(--pg-raise-rgb), 0.55);
+    --pg-input-border: rgba(var(--pg-text-rgb), 0.75);
+    --pg-focus-ring:   0 0 0 1px var(--pg-accent);
+    color: var(--pg-text);
+    font-family: var(--pg-font-body);
+}
+.tr-all:not(.tr-paper) { --tr-behind: var(--pg-deep-rgb);
+}
+.tr-paper .tr-page, .tr-paper .tr-strip { background: var(--pg-panel-bg);
+}
+.tr-paper .tr-head h1 { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: max(24px, 3.3vh); color: var(--pg-text);
+}
+.tr-paper .tr-map { border-top: 3px double var(--pg-border-strong);
+}
+.tr-paper .tr-page .tr-land { border-top: 1px solid var(--pg-border-strong);
+}
+.tr-paper .pg-label { font-weight: 700; color: var(--pg-text-soft);
+}
+.tr-paper .tr-road { stroke: var(--pg-text-muted);
+}
+.tr-paper .tr-strip { border-top: 1px solid rgba(var(--pg-shade-rgb), .6);
+}
+.tr-paper .tr-ground { fill: rgba(var(--pg-shade-rgb), .16);
+}
+.tr-paper .hole { fill: rgb(var(--pg-deep-rgb));
+}
+.tr-paper .tr-mark circle, .tr-paper .tr-mark text { stroke: rgb(var(--pg-bg-rgb));
+}
+.tr { position: fixed; inset: 0; background: rgb(var(--tr-behind)); pointer-events: none; transition: opacity 800ms ease;
+}
+.tr.away { opacity: 0;
+}
+.tr-top, .tr-strip { position: fixed; left: 0; right: 0; opacity: 0; transition: opacity 800ms ease; pointer-events: none;
+}
+.tr-top.on, .tr-strip.on { opacity: 1;
+}
+.tr-top { top: 0; height: 9vh; background: rgb(var(--tr-behind));
+}
+.tr-strip { bottom: 0; background: var(--pg-panel-solid);
+}
+.tr-strip .tr-land { height: auto; aspect-ratio: 768 / 56; border-top: 0;
+}
+.tr-bar { height: 4px; background: rgba(var(--pg-text-rgb), .15);
+}
+.tr-bar i { display: block; height: 100%; background: var(--pg-accent);
+}
+.tr-under { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: baseline; padding: 1vh 28px 1.2vh; font-family: var(--pg-font-body); font-size: max(15px, 1.9vh); color: var(--pg-text);
+}
+.tr-under b { color: var(--pg-accent);
+}
+.tr-under b:last-child { text-align: right;
+}
+.tr-page { width: 100%; height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto; background: var(--pg-panel-solid);
+}
+.tr-page .tr-land { height: max(21vh, calc(100vw * 56 / 768));
+}
+.tr-head { padding: 1.7vh 20px 1.2vh; text-align: center;
+}
+.tr-head h1 { margin: 0; font-family: var(--pg-font-display); font-weight: 400; font-size: max(26px, 3.8vh); color: var(--pg-accent);
+}
+.tr-map { position: relative; min-height: 0; overflow: hidden; border-top: 1px solid var(--pg-border);
+}
+.tr-map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.tr-road { fill: none; stroke: var(--pg-text-dim); opacity: .5; stroke-linejoin: round; stroke-linecap: round;
+}
+.tr-road.small { opacity: .25;
+}
+.tr-ahead { fill: none; stroke: var(--pg-text-soft); stroke-linecap: round; stroke-linejoin: round;
+}
+.tr-behind { fill: none; stroke: var(--pg-accent); stroke-linejoin: round;
+}
+.tr-mark circle { fill: var(--pg-text-muted); stroke: var(--pg-bg);
+}
+.tr-mark text { fill: var(--pg-text-muted); font-family: var(--pg-font-body); paint-order: stroke; stroke: var(--pg-bg); stroke-linejoin: round;
+}
+.tr-mark.on circle { fill: var(--pg-text);
+}
+.tr-mark.on text { fill: var(--pg-text); font-weight: 700;
+}
+.tr-here { fill: var(--pg-accent); stroke: var(--pg-text);
+}
+.tr-ring { fill: none; stroke: var(--pg-accent); transform-box: fill-box; transform-origin: center; animation: tr-ring 1.4s ease-out infinite;
+}
+.tr-story { margin: 0; padding: 1.6vh 20px .5vh; min-height: 1.5em; text-align: center; font-family: var(--pg-font-body); font-size: max(17px, 2.3vh); color: var(--pg-text);
+}
+.tr-facts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; width: 100%; max-width: 150vh; box-sizing: border-box; margin: 0 auto; padding: 1vh 24px 2.2vh; text-align: center;
+}
+.tr-facts .pg-label { font-size: max(11px, 1.3vh);
+}
+.tr-facts > div { display: flex; flex-direction: column; gap: 2px; min-width: 0;
+}
+.tr-facts b { font-size: max(15px, 2vh); color: var(--pg-text);
+}
+.tr-fade-enter-active { transition: opacity 500ms ease;
+}
+.tr-fade-leave-active { transition: opacity 700ms ease;
+}
+.tr-fade-enter-from, .tr-fade-leave-to { opacity: 0;
+}
+@keyframes tr-ring {
+from { transform: scale(.5); opacity: 1;
+}
+to { transform: scale(1.5); opacity: 0;
+}
+}
+
+.sc { display: grid; grid-template: minmax(0, 1fr) auto auto / 300px minmax(0, 1fr); gap: 14px 16px; height: 100%; min-height: 0;
+}
+.sc-to { display: flex; flex-direction: column; min-height: 0; gap: 6px;
+}
+.sc-list { flex: 1; min-height: 0;
+}
+.sc-map { padding: 0; overflow: hidden; min-height: 0; position: relative;
+}
+.sc-map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+.sc-road { fill: none; stroke: var(--pg-text-dim); opacity: .5; stroke-linejoin: round; stroke-linecap: round;
+}
+.sc-road.small { opacity: .25;
+}
+.sc-way { fill: none; stroke: var(--pg-accent); stroke-linejoin: round; stroke-linecap: round;
+}
+.sc-mark { cursor: pointer;
+}
+.sc-mark circle { fill: var(--pg-text);
+}
+.sc-mark .hit { fill: transparent;
+}
+.sc-mark text { fill: var(--pg-text); font-family: var(--pg-font-body); paint-order: stroke; stroke: var(--pg-bg); stroke-linejoin: round;
+}
+.sc-mark.on circle:not(.hit) { fill: var(--pg-accent); stroke: var(--pg-text);
+}
+.sc-mark.on text { font-weight: 700;
+}
+.sc-mark.no { opacity: .45; cursor: default;
+}
+.sc-mark.home { cursor: default;
+}
+.sc-coaches { grid-column: 1 / -1; min-width: 0;
+}
+.sc-strip { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 10px;
+}
+.sc-coach { flex: 0 0 158px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 8px 9px; cursor: pointer; text-align: center;
+    font: inherit; color: var(--pg-text); background: var(--pg-surface); border: 1px solid var(--pg-border); border-radius: var(--pg-radius);
+}
+.sc-coach:hover { border-color: var(--pg-accent);
+}
+.sc-coach.on { border-color: var(--pg-accent); box-shadow: inset 0 0 0 1px var(--pg-accent);
+}
+.sc-coach img { width: 128px; height: 104px; object-fit: cover; background: radial-gradient(closest-side, rgba(var(--pg-text-rgb), .26), transparent);
+}
+.sc-name { font-weight: 700;
+}
+.sc-small { color: var(--pg-text-soft); font-size: .88em;
+}
+.sc-fare { margin-top: auto; min-height: 1.3em; font-weight: 700; color: var(--pg-text);
+}
+.sc-foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px;
+}
+.sc-sum { font-weight: 700; font-size: 1.1em;
+}
+.sc-total { display: flex; align-items: baseline; gap: 8px;
+}
+.sc-total b { font-size: 1.5em;
+}
+.sc-note + .sc-note { margin-top: 6px;
+}
+.sc-note.error, .sc-note.warning { font-weight: 700;
+}
+.sc-trip { display: flex; gap: 14px; align-items: baseline;
+}
