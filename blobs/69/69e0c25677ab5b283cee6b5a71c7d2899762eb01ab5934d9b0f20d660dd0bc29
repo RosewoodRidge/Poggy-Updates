@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" data-pg-native>
+<head>
+    <meta charset="UTF-8">
+    <title>Poggy Trains</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body class="is-away">
+    <div id="hud" class="hud hidden">
+        <div id="dash" class="dash">
+            <div class="d-sign" id="sign">
+                <div class="d-over" id="s-over"></div>
+                <div class="d-name" id="s-name"></div>
+                <div class="d-facts" id="s-facts"></div>
+            </div>
+            <svg id="watch" viewBox="-50 -50 100 100"></svg>
+            <div class="d-limit" id="limit"><span id="l-word"></span><b id="l-num"></b><span id="l-unit"></span></div>
+            <svg id="dial" viewBox="-50 -50 100 100"></svg>
+            <svg id="want" class="on-dial" viewBox="-50 -50 100 100"></svg>
+            <svg id="needle" class="on-dial" viewBox="-50 -50 100 100"></svg>
+            <div class="d-lever"><div class="slot-zero" id="zero"></div><div class="handle" id="handle"></div></div>
+            <div class="d-glass" id="glass"><i id="g-fill"></i><u></u><u></u><u></u></div>
+            <svg id="plate" viewBox="-50 -50 100 100"></svg>
+            <div class="d-cap" id="c-watch"></div>
+            <div class="d-cap" id="c-glass"></div>
+            <div class="d-cap" id="c-plate"></div>
+            <div class="d-cruise" id="cruise"><i></i><span id="c-cruise"></span></div>
+            <div class="d-strip" id="strip"></div>
+        </div>
+        <div id="keys" class="d-keys hidden"></div>
+        <div id="card" class="card pg-panel hidden"></div>
+        <div id="mover" class="mover pg-panel hidden"></div>
+    </div>
+    <div id="cheer" class="cheer pg-panel hidden"></div>
+    <div id="sum" class="sum pg-panel hidden"></div>
+    <div id="win" class="win pg-panel hidden"></div>
+    <div id="says" class="says"></div>
+    <script src="app.js"></script>
+</body>
+</html>

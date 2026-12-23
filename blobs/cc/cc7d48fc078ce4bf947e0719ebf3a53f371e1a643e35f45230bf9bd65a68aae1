@@ -1,0 +1,83 @@
+fx_version 'cerulean'
+game 'rdr3'
+rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aware my resources *will* become incompatible once RedM ships.'
+lua54 'yes'
+
+poggy_id 'poggy_trains'
+author 'Poggy'
+description 'Poggy Trains - a conductor job with ranks, trains players can ride, and the Saint Denis tram'
+version '1.13.0'
+poggy_core_min '0.28.0'
+
+dependencies {
+    'poggy_core',
+    'oxmysql',
+}
+
+shared_scripts {
+    '@poggy_core/template/poggy.lua',
+    'translations.lua',
+    'config/config.lua',
+    'config/config_career.lua',
+    'config/config_stations.lua',
+    'config/config_junctions.lua',
+    'config/config_speedzones.lua',
+    'config/config_autotrains.lua',
+    'shared/sh_stops.lua',
+    'shared/sh_autotrack.lua',
+    'shared/sh_tramtrack_data.lua',
+}
+
+client_scripts {
+    '@poggy_core/client/lib/prompts.lua',
+    'client/cl_ui.lua',
+    'client/cl_audio.lua',
+    'client/cl_switches.lua',
+    'client/cl_route.lua',
+    'client/cl_stations.lua',
+    'client/cl_conductor.lua',
+    'client/cl_tram.lua',
+    'client/cl_autotrains.lua',
+    'client/cl_autopassengers.lua',
+    'client/cl_wyefix.lua',
+}
+
+server_scripts {
+    '@oxmysql/lib/MySQL.lua',
+    'server/sv_autotrack_data.lua',
+    'server/sv_career.lua',
+    'server/sv_job.lua',
+    'server/sv_autotrains.lua',
+}
+
+ui_page 'ui/index.html'
+
+files {
+    'ui/index.html',
+    'ui/app.css',
+    'ui/app.js',
+    'ui/img/dash.webp',
+    'ui/img/handle.png',
+    'ui/img/banner.jpg',
+    'ui/sounds/countdown.mp3',
+    'ui/sounds/ding.mp3',
+    'ui/sounds/ghost_whistle.mp3',
+    'ui/sounds/rotation.mp3',
+    'ui/sounds/speed.mp3',
+    'ui/sounds/speeding_ticket.mp3',
+    'ui/sounds/switch.mp3',
+    'docs/icon.png',
+}
+
+escrow_ignore {
+    'config/config.lua',
+    'config/config_career.lua',
+    'config/config_stations.lua',
+    'config/config_junctions.lua',
+    'config/config_speedzones.lua',
+    'config/config_autotrains.lua',
+    'translations.lua',
+}
+
+dependency '/assetpacks'
+dependency '/assetpacks-redm'

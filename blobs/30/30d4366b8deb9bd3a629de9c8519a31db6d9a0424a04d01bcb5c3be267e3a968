@@ -1,0 +1,503 @@
+// Poggy's Trains: the conductor's instruments, the station conductor's window, messages.
+// Everything comes from the game as { action, data }; see client/cl_ui.lua and cl_conductor.lua.
+(function () {
+    'use strict';
+    var $ = function (id) { return document.getElementById(id); };
+    var RES = typeof GetParentResourceName === 'function' ? GetParentResourceName() : 'poggy_trains';
+    var T = {}, top = 34, run = null, runAt = 0, drive = {}, screen = null, tab = 'take', pick = null, sure = false, moveKey = 'K';
+
+    function post(name, body) {
+        return fetch('https://' + RES + '/' + name, { method: 'POST', body: JSON.stringify(body || {}) });
+    }
+    function esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+    function fill(t) {
+        var a = [].slice.call(arguments, 1);
+        return String(t || '').replace(/%[sd]/g, function () { return a.shift(); });
+    }
+    function clock(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+    function money(n) { return '$' + Number(n || 0).toFixed(2); }
+    function dist(m) {
+        if (m == null) return '';
+        return m >= 400 ? (m / 1609.34).toFixed(1) + ' mi' : Math.max(0, Math.round(m * 1.0936 / 10) * 10) + ' yd';
+    }
+    function mins(s) { return s < 60 ? T.under_min : fill(T.about, fill(T.min, Math.round(s / 60))); }
+    function since() { return (Date.now() - runAt) / 1000; }
+    // only touch the page when something changed: this runs several times a second
+    function set(el, prop, v) { if (el['_' + prop] !== v) { el['_' + prop] = v; el[prop] = v; } }
+
+    // ── where the run stands ─────────────────────────────────────────
+    function status() {
+        var r = run, s = since();
+        if (r.away != null) return { k: 'away', word: T.away, left: r.away - s, of: r.awayMax || Math.max(300, r.away), tone: 'is-hot' };
+        if (r.recall != null) return { k: 'recall', word: T.called_in, left: r.recall - s, of: 300, tone: 'is-hot' };
+        if (r.free) return { k: 'free', word: T.free, left: 0, of: 1, tone: 'is-good' };
+        if (r.paused) return { k: 'paused', word: T.paused, left: r.pauseLeft - s, of: r.pauseMax, tone: r.pauseLeft - s < 60 ? 'is-hot' : 'is-warn' };
+        if (r.phase === 'station' && r.dwell - s > 0) return { k: 'boarding', word: T.boarding, left: r.dwell - s, of: 60, tone: '' };
+        if (r.leg == null) return { k: 'ready', word: T.ready, left: 0, of: 1, tone: 'is-good' };
+        var left = r.leg - s;
+        return { k: 'leg', word: r.phase === 'station' ? T.ready : T.time_left, left: left, of: r.legTotal || left, tone: left < 120 ? 'is-hot' : r.phase === 'station' ? 'is-good' : '' };
+    }
+
+    // ── faces ────────────────────────────────────────────────────────
+    var SWEEP = 250, FULL = 40;
+    function ang(v) { return -SWEEP / 2 + SWEEP * Math.min(v, FULL) / FULL; }
+    function pt(a, r) { a = (a - 90) * Math.PI / 180; return (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2); }
+    function arc(a, b, r) { return 'M' + pt(a, r) + 'A' + r + ' ' + r + ' 0 ' + (b - a > 180 ? 1 : 0) + ' 1 ' + pt(b, r); }
+
+    function drawFaces() {
+        FULL = Math.max(20, Math.ceil((top + 3) / 10) * 10);
+        var s = '<path id="d-ok" class="f-ok" stroke-width="4"></path><path id="d-over" class="f-over" stroke-width="6"></path>';
+        for (var v = 0; v <= FULL; v += 5) {
+            var a = ang(v), big = v % 10 === 0;
+            s += '<path class="f-tick" stroke-width="' + (big ? 1.8 : 1) + '" d="M' + pt(a, 46) + 'L' + pt(a, big ? 38 : 41.5) + '"></path>';
+            if (big) { var p = pt(a, 30).split(' '); s += '<text class="f-num" font-size="9.5" x="' + p[0] + '" y="' + (+p[1] + 3.4) + '">' + v + '</text>'; }
+        }
+        s += '<text id="d-num" class="f-big" font-size="15" y="33"></text><text class="f-unit" font-size="6.5" y="41">' + esc(T.mph) + '</text>';
+        $('dial').innerHTML = s;
+        // these two turn as whole pictures: smooth, and nothing under them is drawn again
+        $('want').innerHTML = '<path class="f-want" d="M0 -39L-3.4 -47.5L3.4 -47.5Z"></path>';
+        $('needle').innerHTML = '<path class="f-needle" d="M-1.9 7L-.5 -37L.5 -37L1.9 7Z"></path><circle class="f-hub" r="4.6"></circle>';
+
+        s = '<path id="w-wedge" class="f-wedge"></path>';
+        for (var i = 0; i < 60; i += 5) s += '<path class="f-tick" stroke-width="' + (i % 15 ? 1.3 : 2.6) + '" d="M' + pt(i * 6, 46) + 'L' + pt(i * 6, i % 15 ? 41 : 38) + '"></path>';
+        $('watch').innerHTML = s + '<text id="w-num" class="f-big" font-size="22" y="8"></text>';
+
+        var L = 'M0 38L0 12C0 -8 -22 -8 -22 -26', R = 'M0 38L0 12C0 -8 22 -8 22 -26';
+        $('plate').innerHTML = '<path id="p-left" class="t-rail" d="' + L + '"></path><path id="p-right" class="t-rail" d="' + R + '"></path>'
+            + '<path id="p-lh" class="t-head" d="M-22 -40L-31 -25L-13 -25Z"></path><path id="p-rh" class="t-head" d="M22 -40L31 -25L13 -25Z"></path>';
+        $('zero').style.top = slotY(0) + '%';
+        ['d-ok', 'd-over', 'd-num', 'w-wedge', 'w-num', 'p-left', 'p-right', 'p-lh', 'p-rh'].forEach(function (id) { $(id)._k = {}; });
+    }
+    function attr(id, name, v) { var e = $(id); if (e._k[name] !== v) { e._k[name] = v; e.setAttribute(name, v); } }
+    // the lever: forward is up, and the lowest fifth of the slot is reverse
+    function slotY(v) { return v >= 0 ? 74 - 66 * Math.min(1, v / top) : 74 + 19 * Math.min(1, -v / 11); }
+
+    // ── the needle and the lever ─────────────────────────────────────
+    // The game sends where they should be 20 times a second; they glide there on every frame.
+    var LEVER = 8.32;                                   // the slot's height, em
+    var goal = { v: 0, w: 0 }, eye = { v: 0, w: 0 }, nowAt = 0, frameAt = 0, rolling = false, shown = 0;
+    function put(id, v) { var e = $(id); if (e._t !== v) { e._t = v; e.style.transform = v; } }
+    function paint() {
+        put('needle', 'rotate(' + ang(Math.abs(eye.v)).toFixed(2) + 'deg)');
+        put('want', 'rotate(' + ang(Math.abs(eye.w)).toFixed(2) + 'deg)');
+        put('handle', 'translateY(' + (slotY(eye.w) / 100 * LEVER).toFixed(3) + 'em) translateY(-50%)');
+        var v = Math.abs(eye.v);
+        if (Math.abs(v - shown) > .6 || v < .3) shown = Math.round(v);   // no flicker between two numbers
+        set($('d-num'), 'textContent', String(shown));
+    }
+    function glide(t) {
+        if (!run || !drive.inCab) { rolling = false; return; }
+        var dt = Math.min(.1, Math.max(0, (t - frameAt) / 1000));
+        frameAt = t;
+        eye.v += (goal.v - eye.v) * (1 - Math.exp(-dt / .14));
+        eye.w += (goal.w - eye.w) * (1 - Math.exp(-dt / .08));
+        paint();
+        requestAnimationFrame(glide);
+    }
+    function roll() {
+        if (rolling || !run || !drive.inCab) return;
+        rolling = true;
+        eye.v = goal.v; eye.w = goal.w; frameAt = performance.now();
+        paint();
+        requestAnimationFrame(glide);
+    }
+
+    // ── where the player keeps it ────────────────────────────────────
+    // Kept as the distance to the nearest two edges, in parts of the screen: it fits any screen, and
+    // the small card out of the cab hugs the same corner.
+    var spot = null, moving = false, movingAt = 0, grab = null;
+    function readSpot(t) {
+        try { var s = JSON.parse(t); return s && isFinite(s.x) && isFinite(s.y) && s.x !== null && s.y !== null ? { r: !!s.r, b: !!s.b, x: +s.x, y: +s.y } : null; } catch (e) { return null; }
+    }
+    function place() {
+        var h = $('hud'), st = h.style;
+        if (!spot) { st.left = st.right = st.top = st.bottom = ''; return; }
+        var x = Math.max(0, Math.min(spot.x, 1 - h.offsetWidth / window.innerWidth)), y = Math.max(0, Math.min(spot.y, 1 - h.offsetHeight / window.innerHeight));
+        st.left = spot.r ? 'auto' : x * 100 + '%'; st.right = spot.r ? x * 100 + '%' : 'auto';
+        st.top = spot.b ? 'auto' : y * 100 + '%'; st.bottom = spot.b ? y * 100 + '%' : 'auto';
+    }
+    function setMoving(on) {
+        moving = on; movingAt = Date.now(); grab = null;
+        document.body.classList.toggle('is-moving', on);
+        $('mover').classList.toggle('hidden', !on);
+        if (on) $('mover').innerHTML = '<h2>' + esc(T.move_title) + '</h2><p>' + esc(T.move_how) + '</p><div><button class="pg-btn" data-move="reset">' + esc(T.move_reset)
+            + '</button><button class="pg-btn pg-btn--primary" data-move="done">' + esc(T.move_done) + '</button></div>';
+    }
+    $('hud').addEventListener('pointerdown', function (e) {
+        if (!moving || e.target.closest('button')) return;
+        var r = $('hud').getBoundingClientRect();
+        grab = { x: e.clientX - r.left, y: e.clientY - r.top };
+        try { $('hud').setPointerCapture(e.pointerId); } catch (x) { /* the window listens anyway */ }
+        e.preventDefault();
+    });
+    window.addEventListener('pointermove', function (e) {
+        if (!grab) return;
+        var h = $('hud'), W = window.innerWidth, H = window.innerHeight, w = h.offsetWidth, t = h.offsetHeight;
+        var x = Math.max(0, Math.min(W - w, e.clientX - grab.x)), y = Math.max(0, Math.min(H - t, e.clientY - grab.y));
+        var r = x + w / 2 > W / 2, b = y + t / 2 > H / 2;
+        spot = { r: r, b: b, x: (r ? W - w - x : x) / W, y: (b ? H - t - y : y) / H };
+        place();
+    });
+    function drop() {
+        if (!grab) return;
+        grab = null;
+        if (spot) post('moved', { spot: JSON.stringify(spot) });
+    }
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+    window.addEventListener('resize', place);
+    $('mover').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        if (b.dataset.move === 'reset') { spot = null; place(); post('moved', {}); } else post('move_done');
+    });
+
+    // ── the display ──────────────────────────────────────────────────
+    function hud() {
+        var on = !!run && run.phase !== 'making';
+        $('hud').classList.toggle('hidden', !on);
+        if (!on) return;
+        var cab = !!drive.inCab, st = status(), stops = run.stops, next = stops[run.next - 1];
+        var here = run.phase === 'station' && run.at ? stops.filter(function (s) { return s.id === run.at; })[0] : null;
+
+        var facts1 = [], atStop = here && st.k !== 'leg';
+        var name = run.free ? run.towards || run.route : atStop ? here.name : next.name, over = run.free ? T.nearest : atStop ? T.at : T.next;
+        if (run.free) facts1.push(esc(T.free));
+        else if (atStop) facts1.push(esc(T.next) + ' <b>' + esc(next.name) + '</b>');
+        else facts1.push(esc(T.stop) + ' <b>' + run.next + '</b> / ' + stops.length);
+        if (run.dist != null) {
+            facts1.push('<b>' + dist(run.dist) + '</b>');
+            if (!here) facts1.push(mins(run.dist / (drive.speed > 8 ? drive.speed / 2.237 : 11)));
+        }
+        facts1 = facts1.join(' &nbsp;·&nbsp; ');
+        $('dash').classList.toggle('hidden', !cab);
+        $('keys').classList.toggle('hidden', !cab);
+        if ($('card').classList.contains('hidden') !== cab) { $('card').classList.toggle('hidden', cab); place(); }
+
+        if (!cab) {
+            set($('card'), 'innerHTML', '<span class="pg-label">' + esc(over) + '</span><h2>' + esc(name) + '</h2><p>' + facts1 + '</p>'
+                + '<div class="status ' + st.tone + '"><span>' + esc(st.word) + '</span><b>' + (timeless(st) ? '' : clock(st.left)) + '</b></div>');
+        } else {
+            set($('s-over'), 'textContent', over + (run.rec ? ' · ' + T.recording + ' ' + run.rec.done + ' / ' + run.rec.total : ''));
+            set($('keys'), 'innerHTML', keyRow(true));   // without the switches while they are set for the driver
+            if ($('s-name')._textContent && $('s-name')._textContent !== name) sound('rotation');   // the sign turns over
+            set($('s-name'), 'textContent', name);
+            // the second line: the next junction, or the water tower while water is short and no junction is near
+            var j = drive.junction, w = run.tower, thirst = w && !(j && j.dist < 400);
+            $('sign').classList.toggle('is-full', !!(j || w));
+            set($('s-facts'), 'innerHTML', facts1 + (thirst ? '<br><em>' + esc(T.tower) + ' <b>' + esc(w.name) + '</b> · <b>' + dist(w.dist) + '</b></em>' : j ? '<br>' + esc(T.junction) + ' <b>' + esc(j.name) + '</b>' + (drive.auto ? ' · ' + esc(T.set_for_you) : '') : ''));
+
+            // the watch: what is left of whatever is being waited for
+            var share = Math.max(0, Math.min(.9999, st.left / st.of));
+            attr('w-wedge', 'd', share > 0.002 ? 'M0 0L0 -46A46 46 0 ' + (share > .5 ? 1 : 0) + ' 1 ' + pt(share * 360, 46) + 'Z' : '');
+            attr('w-wedge', 'class', 'f-wedge ' + (st.tone === 'is-hot' ? 'is-hot' : ''));
+            set($('w-num'), 'textContent', timeless(st) ? '' : clock(st.left));
+            set($('c-watch'), 'textContent', st.k === 'leg' ? T.arrive_in : st.k === 'ready' ? T.go : st.word);
+            set($('c-watch'), 'className', 'd-cap ' + st.tone);
+
+            // the water glass: empty at the bottom, amber and then red when it runs low
+            var wet = run.water, lack = wet == null || run.filling ? '' : wet <= 12 ? ' is-hot' : wet <= 25 ? ' is-warn' : '';
+            $('glass').classList.toggle('hidden', wet == null);
+            set($('glass'), 'className', 'd-glass' + (wet == null ? ' hidden' : '') + lack + (run.filling ? ' is-filling' : ''));
+            if (wet != null && $('g-fill')._w !== wet) { $('g-fill')._w = wet; $('g-fill').style.height = wet + '%'; }
+            set($('c-glass'), 'textContent', wet == null ? '' : run.filling ? T.w_fill : wet <= 0 ? T.w_empty : wet + '%');
+            set($('c-glass'), 'className', 'd-cap' + lack + (run.filling ? ' is-good' : ''));
+
+            // the limit: here (red and flashing when over it), or the next one while it is close
+            var lim = drive.limit, coming = !lim && drive.ahead;
+            set($('limit'), 'className', 'd-limit ' + (drive.over ? 'is-over' : lim ? 'is-on' : coming ? 'is-ahead' : 'is-none'));
+            set($('l-word'), 'textContent', drive.over ? T.slow : coming ? T.ahead : T.limit);
+            set($('l-num'), 'textContent', String(lim || (coming ? coming.limit : T.no_limit)));
+            set($('l-unit'), 'textContent', lim ? T.mph : coming ? dist(coming.dist) : '');
+
+            set($('cruise'), 'className', 'd-cruise' + (drive.cruise ? ' is-on' : '') + (drive.easing ? ' is-easing' : ''));
+            set($('c-cruise'), 'textContent', drive.easing ? T.cruise_ease : drive.cruise ? fill(T.cruise_on, drive.cruise) : T.cruise_off);
+            attr('d-ok', 'd', lim && lim < FULL ? arc(ang(0), ang(lim), 44) : '');
+            attr('d-over', 'd', lim && lim < FULL ? arc(ang(lim), ang(FULL), 43) : '');
+            attr('d-num', 'class', 'f-big' + (drive.over ? ' is-hot' : ''));
+
+            var left = drive.side === 'left';
+            attr('p-left', 'class', 't-rail' + (left ? ' is-set' : '')); attr('p-lh', 'class', 't-head' + (left ? ' is-set' : ''));
+            attr('p-right', 'class', 't-rail' + (left ? '' : ' is-set')); attr('p-rh', 'class', 't-head' + (left ? '' : ' is-set'));
+            // the rails that are set lie on top
+            var on1 = $(left ? 'p-left' : 'p-right');
+            if (on1.nextSibling !== $('p-lh')) $('plate').insertBefore(on1, $('p-lh'));
+            set($('c-plate'), 'textContent', (left ? T.left : T.right) + (j ? ' · ' + dist(j.dist) : ''));
+
+            set($('strip'), 'innerHTML', (run.rank ? '<div><b>' + esc(run.rank) + '</b></div>' : '')
+                + (run.free ? '' : '<div><span>' + esc(T.passengers) + '</span><b>' + run.aboard + '</b></div>')
+                + '<div><span>' + esc(T.cars) + '</span><b>' + run.cars + '</b></div>'
+                + '<div class="is-paid"><span>' + esc(T.earned) + '</span><b>' + money(run.earned) + '</b></div>'
+                + (run.unpaid > 0 ? '<div><span>' + esc(T.next_fares) + '</span><b>' + money(run.unpaid) + '</b></div>' : '')
+                + (run.fined > 0 ? '<div class="is-fine"><span>' + esc(T.fines) + '</span><b>' + money(run.fined) + '</b></div>' : ''));
+        }
+
+    }
+    function keyDefs() {
+        return [['Shift', 'faster'], ['Ctrl', 'slower'], ['↑', 'hold'], ['↓', 'brake'], ['← →', 'tracks'],
+            ['R', 'pause'], ['Q', 'sheet'], ['G', 'whistle'], ['RMB', 'bell'], [moveKey, 'move']]
+            .filter(function (k) { return !(k[1] === 'tracks' && drive.locked) && !(k[1] === 'pause' && run && run.free); });
+    }
+    // short: the names on the dashboard's rail; else the longer ones on the run sheet
+    function keyRow(short) {
+        return keyDefs().map(function (k) { return '<div><kbd>' + esc(k[0]) + '</kbd>' + esc(T[(short ? 's_' : 'k_') + k[1]]) + '</div>'; }).join('');
+    }
+
+    function timeless(st) { return st.k === 'ready' || st.k === 'free'; }
+
+    // ── the window ───────────────────────────────────────────────────
+    function facts(list) {
+        return '<dl class="facts">' + list.map(function (f) { return '<dt>' + esc(f[0]) + '</dt><dd class="' + (f[2] || '') + '">' + esc(f[1]) + '</dd>'; }).join('') + '</dl>';
+    }
+    function shift(s) { var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ' h ' : '') + m + ' min'; }
+    var LOCK = '<svg class="lock" viewBox="0 0 16 16"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v7H3V7zm2 0h4V5a2 2 0 0 0-4 0z"></path></svg>';
+    // what is asked for, each with a bar
+    function bars(parts) {
+        return '<div class="needs">' + parts.map(function (p) {
+            return '<div class="need' + (p.have >= p.need ? ' is-done' : '') + '"><span>' + esc(p.label) + '</span><b>' + p.have + ' / ' + p.need + '</b><div class="pg-bar"><i style="width:' + Math.round(100 * p.have / p.need) + '%"></i></div></div>';
+        }).join('') + '</div>';
+    }
+    function lockNote(name, l) {
+        return '<div class="lockbox">' + LOCK + '<div><b>' + esc(name) + '</b> ' + esc(l.text) + (l.parts && l.parts.length ? bars(l.parts) : '') + '</div></div>';
+    }
+    function switcher(id, label, text, small, n, lock) {
+        var off = n < 2 ? ' disabled' : '';
+        return '<div class="pick"><span class="pg-label">' + esc(label) + '</span><div class="switcher"><button data-pick="' + id + '" data-by="-1"' + off + '>◄</button><div' + (lock ? ' class="is-locked"' : '') + '>' + (lock ? LOCK : '')
+            + esc(text) + (small ? '<small>' + esc(small) + '</small>' : '') + '</div><button data-pick="' + id + '" data-by="1"' + off + '>►</button></div></div>';
+    }
+    function takeTab() {
+        var d = screen;
+        if (!d.allowed) return '<p class="pg-text">' + esc(T.no_job) + '</p>';
+        if (!d.routes || !d.routes.length) return '<p class="pg-text">' + esc(T.no_route) + '</p>';
+        var r = d.routes[pick.route], w = r.ways[pick.way], t = d.trains[pick.train];
+        var shut = r.lock || t.lock, ask = d.busy && d.busyFree && !r.free;
+        var list = r.free ? [] : [[T.stops, w.stops.length], [T.fare, fill(T.fare_each, Number(d.fare).toFixed(2))]];
+        if (w.metres && !r.free) list.splice(1, 0, [T.round, dist(w.metres)]);
+        return '<div class="cols"><div>'
+            + switcher('route', T.route, r.label, '', d.routes.length, r.lock)
+            + switcher('way', r.free ? T.towards : T.first, w.stops[1], '', r.ways.length)
+            + switcher('train', T.train, t.label, t.desc, d.trains.length, t.lock)
+            + facts(list) + '</div><div><span class="pg-label">' + esc(T.stops) + '</span><ul class="line">'
+            + w.stops.map(function (s, i) { return '<li class="' + (i ? '' : 'is-here') + '">' + esc(s) + '</li>'; }).join('') + '</ul></div></div>'
+            + (r.lock ? lockNote(r.label, r.lock) : '') + (t.lock ? lockNote(t.label, t.lock) : '')
+            + '<p class="note">' + (r.free ? esc(fill(T.free_info, fill(T.min, d.freeAway))) : esc(fill(T.wait, d.stopSeconds + ' s')) + ' ' + esc(fill(T.pause_info, fill(T.min, d.pauseMinutes))))
+            + (d.busy ? ' <span class="pg-loss">' + esc(ask ? fill(T.busy_free, d.busy, fill(T.min, d.busyFree)) : fill(T.busy, d.busy)) + '</span>' : '') + '</p>'
+            + '<div class="acts"><button class="pg-btn pg-btn--primary" data-act="start"' + (shut || d.busy && !ask ? ' disabled' : '') + '>' + esc(ask && !shut ? T.ask_line : T.start) + '</button></div>';
+    }
+    function runTab() {
+        var r = run || screen.run, st = status();
+        return '<div class="status"><span class="pg-pill ' + ({ 'is-hot': 'pg-pill--danger', 'is-warn': 'pg-pill--warning', 'is-good': 'pg-pill--success' }[st.tone] || 'pg-pill--info') + '">' + esc(st.word) + '</span>'
+            + '<b id="r-clock">' + (timeless(st) ? '' : clock(st.left)) + '</b></div>'
+            + '<div class="cols"><div>' + (r.free ? '<p class="pg-text">' + esc(fill(T.free_info, fill(T.min, Math.round((r.awayMax || 0) / 60)))) + '</p>' : '') + '<ul class="line' + (r.free ? ' hidden' : '') + '">' + r.stops.map(function (s, i) {
+                var here = r.at === s.id, next = i === r.next - 1;
+                return '<li class="' + (here ? 'is-here' : next ? 'is-now' : '') + '">' + esc(s.name) + (here ? '<i>' + esc(T.at) + '</i>' : next ? '<i>' + (r.dist != null ? dist(r.dist) : esc(T.next)) + '</i>' : '') + '</li>';
+            }).join('') + '</ul></div><div>'
+            + facts([[T.train, r.train], [T.cars, r.cars]].concat(r.water != null ? [[T.water, r.water + '%', r.water <= 25 ? 'is-fine' : '']] : [], r.free ? [] : [[T.passengers, r.aboard], [T.carried, r.carried], [T.unpaid, money(r.unpaid)], [T.earned, money(r.earned), 'is-paid']], r.bonus > 0 ? [[T.bonus, money(r.bonus)]] : [], r.watered > 0 ? [[T.water_paid, money(r.watered)]] : [],
+                [[T.fines, money(r.fined), r.fined > 0 ? 'is-fine' : '']], r.free ? [] : [[T.stops, r.done], [T.rounds, r.rounds]], [[T.shift, shift(r.shift)]], r.free ? [] : [[T.waiting_left, clock(r.paused ? st.left : r.pauseLeft)]]))
+            + '</div></div><hr class="pg-rule"><span class="pg-label">' + esc(T.keys) + '</span><div class="keylist">' + keyRow() + '</div>'
+            + '<div class="acts">' + (r.free ? '' : '<button class="pg-btn pg-btn--primary" data-act="pause">' + esc(r.paused ? T.resume : T.pause) + '</button>')
+            + '<button class="pg-btn ' + (sure ? 'pg-btn--danger-fill' : 'pg-btn--danger') + '" data-act="finish">' + esc(sure ? T.finish_sure : T.finish) + '</button></div>';
+    }
+    // rank, what the next one asks for, trains, achievements
+    function recordTab() {
+        var c = screen.career;
+        if (c.unread) return '<p class="pg-text">' + esc(T.unread) + '</p>';
+        var s = c.stats, got = c.got.filter(function (a) { return a.on; }).length;
+        return '<div class="rank"><div><span class="pg-label">' + esc(T.rank) + ' ' + c.rank + '</span><h2>' + esc(c.title) + '</h2><p>' + esc(fill(T.fare_each, Number(c.fare).toFixed(2))) + '</p></div>'
+            + '<dl>' + [[T.full_rounds, s.rounds], [T.clean_rounds, s.clean], [T.carried, s.carried.toLocaleString('en-US')], [T.miles, s.miles]].map(function (f) { return '<div><dd>' + esc(f[1]) + '</dd><dt>' + esc(f[0]) + '</dt></div>'; }).join('') + '</dl></div>'
+            + (c.next ? '<div class="pg-box next"><div class="next-head"><div><span class="pg-label">' + esc(T.next_rank) + '</span><h3>' + esc(c.next.title) + '</h3></div><p>' + esc(c.next.opens) + ' '
+                + esc(fill(T.fare_each, Number(c.next.fare).toFixed(2))) + ', ' + esc(T.rank_pay.toLowerCase()) + ' ' + money(c.next.pay) + '.</p></div>' + bars(c.next.parts) + '</div>'
+                : '<p class="note">' + esc(T.top_rank) + '</p>')
+            + '<h3 class="part">' + esc(T.trains) + '</h3><div class="tiles">' + c.trains.map(function (t) {
+                return '<div class="tile' + (t.open ? ' is-open' : '') + '"><b>' + (t.open ? '' : LOCK) + esc(t.label) + '</b>' + (t.open ? '<small>' + esc(T.opened) + '</small>' : bars(t.parts)) + '</div>';
+            }).join('') + '</div>'
+            + '<h3 class="part">' + esc(T.achievements) + ' <small>' + got + ' / ' + c.got.length + '</small></h3><div class="tiles">' + c.got.map(function (a) {
+                return '<div class="tile' + (a.on ? ' is-open' : '') + '"><b>' + esc(a.label) + '<i>' + money(a.pay) + '</i></b>' + (a.on ? '<small>' + esc(a.desc) + '</small>' : bars([{ label: a.desc, have: a.have, need: a.need }])) + '</div>';
+            }).join('') + '</div>';
+    }
+    function timesTab() {
+        var l = screen.times || [];
+        if (!l.length) return '<p class="pg-text">' + esc(T.no_times) + '</p>';
+        return l.map(function (t) {
+            return '<div class="time pg-box"><h3>' + esc(t.label) + '</h3><p>' + t.lines.map(esc).join(' &nbsp;·&nbsp; ') + '</p></div>';
+        }).join('');
+    }
+    function draw() {
+        if (!screen) return;
+        var tabs = [];
+        if (run) tabs.push(['run', T.run]); else if (screen.enabled && screen.station) tabs.push(['take', T.take]);
+        if (screen.career) tabs.push(['record', T.record]);
+        tabs.push(['times', T.times]);
+        if (!tabs.some(function (t) { return t[0] === tab; })) tab = tabs[0][0];
+        var body = $('win').querySelector('.body'), at = body && $('win')._tab === tab ? body.scrollTop : 0;   // it is drawn again every two seconds on a run
+        $('win').innerHTML = '<div class="banner"><div class="banner-text"><p>' + esc(screen.station ? T.title : run ? run.train : T.title) + '</p><h1>'
+            + esc(screen.station ? screen.station.name : run ? run.route : '') + '</h1></div></div><button class="pg-close" data-act="close">✕</button>'
+            + '<div class="pg-tabs">' + tabs.map(function (t) { return '<button class="pg-tab' + (t[0] === tab ? ' is-active' : '') + '" data-tab="' + t[0] + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>'
+            + '<div class="body">' + (tab === 'run' ? runTab() : tab === 'take' ? takeTab() : tab === 'record' ? recordTab() : timesTab()) + '</div>';
+        $('win').classList.remove('hidden');
+        $('win')._tab = tab;
+        $('win').querySelector('.body').scrollTop = at;
+    }
+    $('win').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b) return;
+        var act = b.dataset.act;
+        if (b.dataset.tab) { tab = b.dataset.tab; sure = false; draw(); }
+        else if (b.dataset.pick) {
+            var k = b.dataset.pick, n = k === 'route' ? screen.routes.length : k === 'way' ? screen.routes[pick.route].ways.length : screen.trains.length;
+            pick[k] = (pick[k] + Number(b.dataset.by) + n) % n;
+            if (k === 'route') pick.way = 0;
+            draw();
+        }
+        else if (act === 'close') post('close');
+        else if (act === 'start') post('start', { station: screen.station.id, route: screen.routes[pick.route].id, dir: screen.routes[pick.route].ways[pick.way].dir, train: screen.trains[pick.train].id });
+        else if (act === 'pause' && run) post('pause', { on: !run.paused });
+        else if (act === 'finish') {
+            if (sure) post('finish'); else { sure = true; draw(); }
+        }
+    });
+    // the move key ends the move as it is let go, after a press of its own (it is still down from the start)
+    var again = false;
+    window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && screen) post('close');
+        if (!moving) return;
+        if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); post('move_done'); }
+        else if (e.key.toUpperCase() === moveKey && !e.repeat && Date.now() - movingAt > 300) again = true;
+    });
+    window.addEventListener('keyup', function (e) {
+        if (moving && again && e.key.toUpperCase() === moveKey) post('move_done');
+        if (e.key.toUpperCase() === moveKey) again = false;
+    });
+
+    // ── messages, sounds ─────────────────────────────────────────────
+    function say(d) {
+        var el = document.createElement('div');
+        el.className = 'say is-' + (d.kind || 'info');
+        el.textContent = d.text;
+        $('says').appendChild(el);
+        while ($('says').children.length > 4) $('says').firstChild.remove();
+        setTimeout(function () { el.classList.add('is-going'); setTimeout(function () { el.remove(); }, 320); }, 4500 + String(d.text).length * 35);
+    }
+    var volume = .75, SHORT = { switch: 750, rotation: 750 }, ticking = null;   // these two files are longer than what is wanted of them
+    function sound(name) {
+        var a = new Audio('sounds/' + name + '.mp3');
+        a.volume = volume;
+        a.play().catch(function () {});
+        if (SHORT[name]) setTimeout(function () { a.pause(); }, SHORT[name]);
+        return a;
+    }
+    // the ghost train's whistle: sounds while the key is held, then dies away. `v` is how near it is
+    var horns = {};
+    function horn(d) {
+        var h = horns[d.id];
+        if (d.on) {
+            if (h) { clearInterval(h.dying); h.a.pause(); }
+            h = horns[d.id] = { a: new Audio('sounds/ghost_whistle.mp3'), v: d.v, at: Date.now(), left: 1 };
+            h.a.volume = volume * d.v;
+            h.a.play().catch(function () {});
+            return;
+        }
+        if (!h) return;
+        if (d.v !== undefined) { h.v = d.v; h.a.volume = volume * h.v * h.left; return; }
+        var wait = Math.max(0, 700 - (Date.now() - h.at));   // even a tap is a proper toot
+        h.dying = setInterval(function () {
+            if ((wait -= 50) > 0) return;
+            h.left = Math.max(0, h.left - .035);
+            h.a.volume = volume * h.v * h.left;
+            if (!h.left) { clearInterval(h.dying); h.a.pause(); if (horns[d.id] === h) delete horns[d.id]; }
+        }, 50);
+    }
+    // the last ten seconds of boarding tick away
+    function tick() {
+        var st = run && !document.body.classList.contains('is-away') ? status() : null, on = !!st && st.k === 'boarding' && st.left <= 10;
+        if (on && !ticking) ticking = sound('countdown');
+        else if (!on && ticking) { ticking.pause(); ticking = null; }
+    }
+    var sumTimer;
+    function summary(s) {
+        $('sum').innerHTML = '<h2 class="pg-title">' + esc(s.title) + '</h2><div class="pg-label">' + esc(s.route) + '</div><hr class="pg-rule">'
+            + facts((s.free ? [] : [[T.stops, s.done], [T.rounds, s.rounds], [T.carried, s.carried]]).concat([[T.shift, shift(s.shift)], [T.earned, money(s.earned)]], s.bonus > 0 ? [[T.bonus, money(s.bonus)]] : [], s.watered > 0 ? [[T.water_paid, money(s.watered)]] : [],
+                [[T.fines, money(s.fined), s.fined > 0 ? 'is-fine' : ''], [T.sum_net, money(s.earned - s.fined - (s.watered || 0)), 'is-paid']]));
+        $('sum').classList.remove('hidden');
+        clearTimeout(sumTimer);
+        sumTimer = setTimeout(function () { $('sum').classList.add('hidden'); }, 15000);
+    }
+
+    // a card for something earned: one after the other
+    var cheers = [], cheering = false;
+    function cheer(d) { if (d) cheers.push(d); if (!cheering) nextCheer(); }
+    function nextCheer() {
+        var d = cheers.shift(), el = $('cheer');
+        cheering = !!d;
+        if (!d) { el.classList.add('hidden'); return; }
+        el.className = 'cheer pg-panel is-' + d.kind;
+        el.innerHTML = '<span class="pg-label">' + esc(d.over) + '</span><h2>' + esc(d.title) + '</h2><p>' + esc(d.text) + '</p>' + (d.pay > 0 ? '<b>+' + money(d.pay) + '</b>' : '');
+        void el.offsetWidth;
+        el.classList.add('is-in');
+        sound('ding');
+        setTimeout(function () { el.classList.remove('is-in'); setTimeout(nextCheer, 350); }, d.kind === 'rank' ? 9000 : 5500);
+    }
+
+    // ── from the game ────────────────────────────────────────────────
+    var started = false;
+    var on = {
+        init: function (d) {
+            started = true;
+            T = d.text; top = d.topSpeed || top;
+            document.body.classList.toggle('is-away', !!d.away);
+            var D = d.display || {}, corner = /^(top|bottom)-(left|right)$/.test(D.Place) ? D.Place : 'top-right';
+            $('hud').classList.add('at-' + corner);
+            $('hud').style.setProperty('--size', Number(D.Size) || 1);
+            moveKey = /^[a-z]$/i.test(D.MoveKey) ? D.MoveKey.toUpperCase() : 'K';
+            volume = D.Volume >= 0 && D.Volume <= 1 ? Number(D.Volume) : .75;
+            spot = readSpot(d.spot);
+            set($('keys'), 'innerHTML', keyRow(true));
+            drawFaces();
+            hud();
+            place();
+        },
+        away: function (d) { document.body.classList.toggle('is-away', !!d.away); },
+        run: function (d) {
+            if (!d) { drive = {}; $('s-name')._textContent = ''; }
+            run = d || null; runAt = Date.now();
+            hud();
+            place(); roll();
+            if (screen) draw();
+        },
+        drive: function (d) {
+            drive = d || {};
+            if (Date.now() - nowAt > 400) goal = { v: (drive.back ? -1 : 1) * (drive.speed || 0), w: (drive.wantBack ? -1 : 1) * (drive.want || 0) };
+            hud(); roll();
+        },
+        now: function (d) { goal = d; nowAt = Date.now(); },
+        move: function (d) { setMoving(!!d.on); },
+        screen: function (d) {
+            screen = d; sure = false; pick = { route: 0, way: 0, train: 0 };
+            if (d.run) { run = d.run; runAt = Date.now(); }
+            tab = d.run ? 'run' : 'take';
+            draw();
+        },
+        close: function () { screen = null; $('win').classList.add('hidden'); },
+        summary: summary, say: say, cheer: cheer, sound: function (d) { sound(d.name); }, horn: horn
+    };
+    window.addEventListener('message', function (e) {
+        var m = e.data;
+        if (m && on[m.action]) on[m.action](m.data);
+    });
+    setInterval(function () {
+        tick();
+        if (!run) return;
+        hud();
+        var c = $('r-clock');
+        if (screen && c) { var st = status(); set(c, 'textContent', timeless(st) ? '' : clock(st.left)); }
+    }, 500);
+
+    // the scripts may start a moment after the page: ask until answered
+    (function hello() {
+        if (started) return;
+        post('ready').catch(function () {});
+        setTimeout(hello, 1500);
+    })();
+})();

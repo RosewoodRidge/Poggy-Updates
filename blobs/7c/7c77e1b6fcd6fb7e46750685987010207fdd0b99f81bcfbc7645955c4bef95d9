@@ -1,0 +1,1694 @@
+{
+  "label": "Trains",
+  "tagline": "A conductor job with ranks, trains players can ride, and the Saint Denis tram",
+  "category": "Jobs",
+  "description": "Conductors take a train out from a station, drive it round a route and collect fares at every stop. They rise through four ranks that open new routes, better fares and new trains. Between them, trains and a Saint Denis tram run by themselves, and anybody can ride.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "How a run works",
+      "file": "docs/help/how-a-run-works.md"
+    },
+    {
+      "title": "Ranks, bonuses and trains",
+      "file": "docs/help/ranks.md"
+    },
+    {
+      "title": "Automatic trains and the tram",
+      "file": "docs/help/automatic-trains.md"
+    },
+    {
+      "title": "Switches and recording a route",
+      "file": "docs/help/switches.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/conductor",
+      "who": "Conductors",
+      "description": "Opens the run sheet: what the train has earned, the next stop, pause, and ending the run. Works anywhere while a train is out.",
+      "usage": "/conductor",
+      "examples": [
+        "/conductor"
+      ]
+    },
+    {
+      "command": "/trainrecord",
+      "who": "Staff",
+      "description": "Records which way the switches stand on the route being driven, so they set themselves for every conductor after that. Every route already has its switches worked out; use this when you change a route or add rails. Drive one whole round, setting the switches by hand. It saves at every stop.",
+      "usage": "/trainrecord [stop | list | forget]",
+      "examples": [
+        "/trainrecord",
+        "/trainrecord list",
+        "/trainrecord forget"
+      ]
+    },
+    {
+      "command": "/traincheck",
+      "who": "Everyone",
+      "description": "Prints in F8 where each automatic train is and whether this player's game can see it. Only reads.",
+      "usage": "/traincheck",
+      "examples": [
+        "/traincheck"
+      ]
+    },
+    {
+      "command": "/trainpax",
+      "who": "Everyone",
+      "description": "Prints in F8 what the platform passengers near this player are doing. Only reads.",
+      "usage": "/trainpax",
+      "examples": [
+        "/trainpax"
+      ]
+    },
+    {
+      "command": "/tramcheck",
+      "who": "Everyone",
+      "description": "Prints in F8 what the tram is waiting for. Only reads.",
+      "usage": "/tramcheck",
+      "examples": [
+        "/tramcheck"
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "job",
+      "label": "The job",
+      "icon": "sliders"
+    },
+    {
+      "id": "career",
+      "label": "Ranks & bonuses",
+      "icon": "shield"
+    },
+    {
+      "id": "trains",
+      "label": "Trains",
+      "icon": "box"
+    },
+    {
+      "id": "routes",
+      "label": "Routes & stations",
+      "icon": "map"
+    },
+    {
+      "id": "water",
+      "label": "Water",
+      "icon": "wrench"
+    },
+    {
+      "id": "speed",
+      "label": "Speed limits",
+      "icon": "shield"
+    },
+    {
+      "id": "auto",
+      "label": "Automatic trains",
+      "icon": "map"
+    },
+    {
+      "id": "looks",
+      "label": "Dashboard & circles",
+      "icon": "sliders"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    }
+  ],
+  "settings": {
+    "Config.Job.Enabled": {
+      "label": "Conductor job",
+      "tooltip": "Off: nobody can take a train out. The station conductors still give the train times.",
+      "tab": "job",
+      "group": "The job"
+    },
+    "Config.Job.Name": {
+      "label": "Job name",
+      "tooltip": "The job a player needs, in small letters, as your framework spells it.",
+      "tab": "job",
+      "group": "The job",
+      "picker": "job"
+    },
+    "Config.Job.Group": {
+      "label": "Staff group",
+      "tooltip": "This group may take a train out without the job, and record routes with /trainrecord. Empty: nobody.",
+      "tab": "job",
+      "group": "The job"
+    },
+    "Config.Job.SwitchRank": {
+      "label": "Rank that sets switches by hand",
+      "tooltip": "From this rank a conductor may set the switches themselves. Below it the switches set themselves.",
+      "tab": "job",
+      "group": "The job",
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Job.StopDuration": {
+      "label": "Time at a stop",
+      "tooltip": "How long a train stands at each stop while passengers board.",
+      "tab": "job",
+      "group": "Stops",
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.Job.FirstBoarding": {
+      "label": "Time before the first departure",
+      "tooltip": "How long it stands at the platform where the run starts.",
+      "tab": "job",
+      "group": "Stops",
+      "min": 0,
+      "max": 600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.Job.StopRadius": {
+      "label": "Platform width",
+      "tooltip": "How far to the side of the circle still counts: some platforms have two tracks.",
+      "tab": "job",
+      "group": "Stops",
+      "advanced": true,
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.Job.PauseMinutes": {
+      "label": "Longest pause",
+      "tooltip": "How long a conductor may pause the route and leave the train. A fresh allowance at every stop. 0: no pausing.",
+      "tab": "job",
+      "group": "Time limits",
+      "min": 0,
+      "max": 120,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Job.StationTimeout": {
+      "label": "Time to reach a stop",
+      "tooltip": "The run ends when the next stop takes longer. Long stretches get more by themselves.",
+      "tab": "job",
+      "group": "Time limits",
+      "min": 5,
+      "max": 120,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Job.GracePeriod": {
+      "label": "Time away from the train",
+      "tooltip": "How long a conductor may be away before the train goes back to the yard.",
+      "tab": "job",
+      "group": "Time limits",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Job.GracePeriodWarning": {
+      "label": "Second warning",
+      "tooltip": "Seconds left at which they are warned again.",
+      "tab": "job",
+      "group": "Time limits",
+      "advanced": true,
+      "min": 5,
+      "max": 300,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.Job.AwayDistance": {
+      "label": "What counts as away",
+      "tooltip": "Metres from the engine. The train is about 130 metres long.",
+      "tab": "job",
+      "group": "Time limits",
+      "advanced": true,
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.Job.FarePerPassenger": {
+      "label": "Fare without ranks",
+      "tooltip": "Dollars a passenger. Only used when the ranks are switched off.",
+      "tab": "job",
+      "group": "The job",
+      "advanced": true,
+      "min": 0,
+      "max": 100,
+      "step": 0.01,
+      "unit": "$"
+    },
+    "Config.TrainMaxSpeed": {
+      "label": "Top speed",
+      "tooltip": "Metres a second. 15 is about 34 mph.",
+      "tab": "job",
+      "group": "Driving",
+      "min": 5,
+      "max": 30,
+      "step": 0.5,
+      "unit": "m/s"
+    },
+    "Config.TrainReverseSpeed": {
+      "label": "Top speed in reverse",
+      "tooltip": "Metres a second. 5 is about 11 mph.",
+      "tab": "job",
+      "group": "Driving",
+      "min": 1,
+      "max": 15,
+      "step": 0.5,
+      "unit": "m/s"
+    },
+    "Config.CruiseKeepsLimits": {
+      "label": "Cruise control keeps the limit",
+      "tooltip": "On: cruise control slows for speed limits by itself. Off: it only holds the speed, and can earn a fine.",
+      "tab": "job",
+      "group": "Driving"
+    },
+    "Config.WhistleDistance": {
+      "label": "Ghost whistle range",
+      "tooltip": "How far the ghost train's whistle carries to other players.",
+      "tab": "job",
+      "group": "Driving",
+      "min": 0,
+      "max": 2000,
+      "step": 50,
+      "unit": "m"
+    },
+    "Config.TrainStationNPCModel": {
+      "label": "Station conductor",
+      "tooltip": "The model of the conductor who stands at each station.",
+      "tab": "job",
+      "group": "Station conductors",
+      "advanced": true
+    },
+    "Config.TrainStationPromptKey": {
+      "label": "Talk key",
+      "tooltip": "The control that talks to him and climbs into the cab. G by default.",
+      "tab": "job",
+      "group": "Station conductors",
+      "advanced": true
+    },
+    "Config.Career.Enabled": {
+      "label": "Ranks and achievements",
+      "tooltip": "Off: every route and train is open to every conductor, and nothing is counted.",
+      "tab": "career",
+      "group": "Career"
+    },
+    "Config.Career.StaffOpen": {
+      "label": "Staff may take anything",
+      "tooltip": "The staff group may take out every route and train. Their rounds still count.",
+      "tab": "career",
+      "group": "Career"
+    },
+    "Config.Career.RoundPay.lemoyneconnector": {
+      "label": "Lemoyne Connector",
+      "tooltip": "Dollars for every full round of this route.",
+      "tab": "career",
+      "group": "Bonus for a full round",
+      "min": 0,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "$"
+    },
+    "Config.Career.RoundPay.newaustin": {
+      "label": "New Austin",
+      "tooltip": "Dollars for every full round of this route.",
+      "tab": "career",
+      "group": "Bonus for a full round",
+      "min": 0,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "$"
+    },
+    "Config.Career.RoundPay.northconnector": {
+      "label": "North Connector",
+      "tooltip": "Dollars for every full round of this route.",
+      "tab": "career",
+      "group": "Bonus for a full round",
+      "min": 0,
+      "max": 1000,
+      "step": 0.5,
+      "unit": "$"
+    },
+    "Config.Career.FirstRound.lemoyneconnector": {
+      "label": "Lemoyne Connector",
+      "tooltip": "Dollars, once for each way round, the first time a conductor finishes it.",
+      "tab": "career",
+      "group": "Bonus for the first time",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.Career.FirstRound.newaustin": {
+      "label": "New Austin",
+      "tooltip": "Dollars, once for each way round, the first time a conductor finishes it.",
+      "tab": "career",
+      "group": "Bonus for the first time",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.Career.FirstRound.northconnector": {
+      "label": "North Connector",
+      "tooltip": "Dollars, once for each way round, the first time a conductor finishes it.",
+      "tab": "career",
+      "group": "Bonus for the first time",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.Career.CleanShare": {
+      "label": "Extra for a clean round",
+      "tooltip": "A round without a single fine pays this much more. 0.5 is half as much again.",
+      "tab": "career",
+      "group": "Bonus for a full round",
+      "min": 0,
+      "max": 5,
+      "step": 0.1
+    },
+    "Config.Career.FreeRank": {
+      "label": "Rank for free trains",
+      "tooltip": "From this rank a conductor may take a train out with no stops and no clock.",
+      "tab": "career",
+      "group": "Free trains",
+      "min": 0,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Career.FreeAwayMinutes": {
+      "label": "Left alone for",
+      "tooltip": "A free train left alone this long goes back to the yard.",
+      "tab": "career",
+      "group": "Free trains",
+      "min": 1,
+      "max": 240,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Career.FreeRecallMinutes": {
+      "label": "Time to bring it in",
+      "tooltip": "When another conductor asks for the line, how long a free train may still use it.",
+      "tab": "career",
+      "group": "Free trains",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.Water.Enabled": {
+      "label": "Trains use water",
+      "tooltip": "Off: a train never needs water.",
+      "tab": "water",
+      "group": "Water"
+    },
+    "Config.Water.Miles": {
+      "label": "A full tank lasts",
+      "tooltip": "How far a full tank goes.",
+      "tab": "water",
+      "group": "Water",
+      "min": 1,
+      "max": 100,
+      "step": 0.5,
+      "unit": "miles"
+    },
+    "Config.Water.StationFill": {
+      "label": "Stations sell water",
+      "tooltip": "Off: only the water towers fill the tank.",
+      "tab": "water",
+      "group": "Water"
+    },
+    "Config.Water.Price": {
+      "label": "Price at a station",
+      "tooltip": "Dollars for each hundredth of a tank.",
+      "tab": "water",
+      "group": "Water",
+      "min": 0,
+      "max": 10,
+      "step": 0.01,
+      "unit": "$"
+    },
+    "Config.Water.Low": {
+      "label": "Low water warning",
+      "tooltip": "Hundredths of a tank left at which the conductor is warned.",
+      "tab": "water",
+      "group": "Water",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Water.EmptySpeed": {
+      "label": "Speed with a dry tank",
+      "tooltip": "Metres a second. Slow, but never stranded.",
+      "tab": "water",
+      "group": "Water",
+      "min": 1,
+      "max": 15,
+      "step": 0.5,
+      "unit": "m/s"
+    },
+    "Config.Water.Seconds": {
+      "label": "Time to fill",
+      "tooltip": "Seconds to fill an empty tank at a tower.",
+      "tab": "water",
+      "group": "Water",
+      "min": 1,
+      "max": 120,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.Water.Reach": {
+      "label": "Reach of the spout",
+      "tooltip": "Metres along the rails from the spout.",
+      "tab": "water",
+      "group": "Water",
+      "advanced": true,
+      "min": 4,
+      "max": 40,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.Water.Marker.Size": {
+      "label": "Circle size",
+      "tooltip": "Metres across.",
+      "tab": "water",
+      "group": "The blue circle",
+      "advanced": true,
+      "min": 2,
+      "max": 30,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.Water.Marker.Height": {
+      "label": "Circle height",
+      "tooltip": "Metres above the rails.",
+      "tab": "water",
+      "group": "The blue circle",
+      "advanced": true,
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1,
+      "unit": "m"
+    },
+    "Config.Water.Marker.ShowDistance": {
+      "label": "Seen from",
+      "tooltip": "Metres.",
+      "tab": "water",
+      "group": "The blue circle",
+      "advanced": true,
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.enabled": {
+      "label": "Speed limits",
+      "tooltip": "Off: no limits and no fines.",
+      "tab": "speed",
+      "group": "Speed limits"
+    },
+    "Config.SpeedZones.tolerance": {
+      "label": "Let go",
+      "tooltip": "Miles an hour over the limit that are let go.",
+      "tab": "speed",
+      "group": "Speed limits",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.fineInterval": {
+      "label": "Time before a fine",
+      "tooltip": "Seconds over the limit before a fine.",
+      "tab": "speed",
+      "group": "Speed limits",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.SpeedZones.fineCooldown": {
+      "label": "Time between fines",
+      "tooltip": "At least this long between two fines.",
+      "tab": "speed",
+      "group": "Speed limits",
+      "min": 1,
+      "max": 600,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.SpeedZones.defaultFine": {
+      "label": "Usual fine",
+      "tooltip": "For a place with no fine of its own.",
+      "tab": "speed",
+      "group": "Speed limits",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.saint_denis.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Saint Denis",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.saint_denis.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Saint Denis",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.saint_denis.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Saint Denis",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.saint_denis.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Saint Denis",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.saint_denis.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Saint Denis",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.valentine.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Valentine",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.valentine.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Valentine",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.valentine.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Valentine",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.valentine.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Valentine",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.valentine.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Valentine",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.rhodes.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Rhodes",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.rhodes.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Rhodes",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.rhodes.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Rhodes",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.rhodes.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Rhodes",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.rhodes.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Rhodes",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.annesburg.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Annesburg",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.annesburg.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Annesburg",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.annesburg.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Annesburg",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.annesburg.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Annesburg",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.annesburg.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Annesburg",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.riggs.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Riggs",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.riggs.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Riggs",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.riggs.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Riggs",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.riggs.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Riggs",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.riggs.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Riggs",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.wallace.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Wallace",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.wallace.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Wallace",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.wallace.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Wallace",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.wallace.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Wallace",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.wallace.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Wallace",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.emerald.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Emerald",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.emerald.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Emerald",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.emerald.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Emerald",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.emerald.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Emerald",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.emerald.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Emerald",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.flatneck.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Flatneck",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.flatneck.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Flatneck",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.flatneck.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Flatneck",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.flatneck.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Flatneck",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.flatneck.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Flatneck",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.bacchus.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Bacchus",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.bacchus.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Bacchus",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.bacchus.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Bacchus",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.bacchus.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Bacchus",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.bacchus.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Bacchus",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.macfarlanes.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "MacFarlane's",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.macfarlanes.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "MacFarlane's",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.macfarlanes.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "MacFarlane's",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.macfarlanes.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "MacFarlane's",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.macfarlanes.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "MacFarlane's",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.armadillo.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Armadillo",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.armadillo.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Armadillo",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.armadillo.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Armadillo",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.armadillo.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Armadillo",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.armadillo.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Armadillo",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.benedict.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "Benedict Point",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.benedict.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "Benedict Point",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.benedict.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "Benedict Point",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.benedict.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "Benedict Point",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.benedict.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "Benedict Point",
+      "advanced": true
+    },
+    "Config.SpeedZones.zones.oilfields.speedLimit": {
+      "label": "Limit",
+      "tooltip": "The speed limit here.",
+      "tab": "speed",
+      "group": "The oil fields",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "unit": "mph"
+    },
+    "Config.SpeedZones.zones.oilfields.fine": {
+      "label": "Fine",
+      "tooltip": "Dollars for speeding here.",
+      "tab": "speed",
+      "group": "The oil fields",
+      "min": 0,
+      "max": 1000,
+      "step": 1,
+      "unit": "$"
+    },
+    "Config.SpeedZones.zones.oilfields.radius": {
+      "label": "Size",
+      "tooltip": "Metres from the middle.",
+      "tab": "speed",
+      "group": "The oil fields",
+      "advanced": true,
+      "min": 50,
+      "max": 2000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.SpeedZones.zones.oilfields.center": {
+      "label": "Middle",
+      "tooltip": "Where the limit is centred.",
+      "tab": "speed",
+      "group": "The oil fields",
+      "advanced": true,
+      "picker": "coords"
+    },
+    "Config.SpeedZones.zones.oilfields.description": {
+      "label": "Name",
+      "tooltip": "What players see.",
+      "tab": "speed",
+      "group": "The oil fields",
+      "advanced": true
+    },
+    "Config.AutoTrains.Enabled": {
+      "label": "Automatic trains",
+      "tooltip": "Trains and the tram that run by themselves and players can ride. Off: none.",
+      "tab": "auto",
+      "group": "Automatic trains"
+    },
+    "Config.AutoTrains.GiveWayToConductor": {
+      "label": "Step aside for a conductor",
+      "tooltip": "While a player has a train out on a line, that line's automatic train steps aside. Riders are set down at a station first.",
+      "tab": "auto",
+      "group": "Automatic trains"
+    },
+    "Config.AutoTrains.CruiseSpeed": {
+      "label": "Speed",
+      "tooltip": "Metres a second between stations. 13 is about 29 mph.",
+      "tab": "auto",
+      "group": "Automatic trains",
+      "min": 3,
+      "max": 25,
+      "step": 0.5,
+      "unit": "m/s"
+    },
+    "Config.AutoTrains.DwellSeconds": {
+      "label": "Time at a station",
+      "tooltip": "How long the train waits at each station.",
+      "tab": "auto",
+      "group": "Automatic trains",
+      "min": 5,
+      "max": 600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.AutoTrains.Announce": {
+      "label": "Call the station",
+      "tooltip": "An arrival line, and the conductor's voice, for players on or beside the train.",
+      "tab": "auto",
+      "group": "Automatic trains"
+    },
+    "Config.AutoTrains.Blips": {
+      "label": "Show on the map",
+      "tooltip": "A mark on the map that follows each automatic train.",
+      "tab": "auto",
+      "group": "Automatic trains"
+    },
+    "Config.AutoTrains.AppearDistance": {
+      "label": "Appears at",
+      "tooltip": "Metres from a player at which the train fades in.",
+      "tab": "auto",
+      "group": "Appearing",
+      "advanced": true,
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.AutoTrains.VanishDistance": {
+      "label": "Goes at",
+      "tooltip": "Metres from every player at which it fades out. Keep it above the line before.",
+      "tab": "auto",
+      "group": "Appearing",
+      "advanced": true,
+      "min": 120,
+      "max": 500,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.AutoTrains.StuckSeconds": {
+      "label": "Stuck for",
+      "tooltip": "A train standing still between stations this long is replaced.",
+      "tab": "auto",
+      "group": "Appearing",
+      "advanced": true,
+      "min": 10,
+      "max": 600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.AutoTrains.StuckMinutes": {
+      "label": "Stuck with a rider",
+      "tooltip": "The same, while a player rides it.",
+      "tab": "auto",
+      "group": "Appearing",
+      "advanced": true,
+      "min": 1,
+      "max": 30,
+      "step": 1,
+      "unit": "minutes"
+    },
+    "Config.AutoTrains.Passengers.Enabled": {
+      "label": "Passengers",
+      "tooltip": "People wait on the platforms, climb aboard and ride.",
+      "tab": "auto",
+      "group": "Passengers"
+    },
+    "Config.AutoTrains.Passengers.Min": {
+      "label": "Fewest on a platform",
+      "tooltip": "People waiting on each platform.",
+      "tab": "auto",
+      "group": "Passengers",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.AutoTrains.Passengers.Max": {
+      "label": "Most on a platform",
+      "tooltip": "People waiting on each platform.",
+      "tab": "auto",
+      "group": "Passengers",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.AutoTrains.Passengers.SeatInCarriages": {
+      "label": "They sit inside",
+      "tooltip": "Off: they step up to a door and fade out, and nobody sits.",
+      "tab": "auto",
+      "group": "Passengers"
+    },
+    "Config.AutoTrains.Passengers.KeepSeatsFree": {
+      "label": "Seats kept for players",
+      "tooltip": "In each carriage.",
+      "tab": "auto",
+      "group": "Passengers",
+      "min": 0,
+      "max": 20,
+      "step": 1
+    },
+    "Config.AutoTrains.Passengers.BoardChance": {
+      "label": "Share who board",
+      "tooltip": "How many of the people waiting get on any one train. 0.85 is most of them.",
+      "tab": "auto",
+      "group": "Passengers",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.AutoTrains.Tram.StopGap": {
+      "label": "Stops short by",
+      "tooltip": "Metres it stops short of anything on the rails.",
+      "tab": "auto",
+      "group": "The tram in traffic",
+      "min": 1,
+      "max": 15,
+      "step": 0.5,
+      "unit": "m"
+    },
+    "Config.AutoTrains.Tram.BellSeconds": {
+      "label": "Rings every",
+      "tooltip": "Seconds between rings while something is in the way.",
+      "tab": "auto",
+      "group": "The tram in traffic",
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.AutoTrains.Tram.MoveNpcsAfter": {
+      "label": "Townspeople step aside after",
+      "tooltip": "Seconds before a townsperson in the way is sent to the side. 0: never. Players are never moved.",
+      "tab": "auto",
+      "group": "The tram in traffic",
+      "min": 0,
+      "max": 60,
+      "step": 0.5,
+      "unit": "seconds"
+    },
+    "Config.AutoTrains.Tram.MoveWagonsAfter": {
+      "label": "Their wagons drive on after",
+      "tooltip": "Seconds before a townsperson's wagon in the way is told to drive on. 0: never.",
+      "tab": "auto",
+      "group": "The tram in traffic",
+      "min": 0,
+      "max": 60,
+      "step": 0.5,
+      "unit": "seconds"
+    },
+    "Config.Display.Place": {
+      "label": "Where the dashboard starts",
+      "tooltip": "top-right, top-left, bottom-right or bottom-left. Each player can move their own.",
+      "tab": "looks",
+      "group": "Dashboard",
+      "options": [
+        "top-right",
+        "top-left",
+        "bottom-right",
+        "bottom-left"
+      ]
+    },
+    "Config.Display.Size": {
+      "label": "Size",
+      "tooltip": "0.8 is smaller, 1.2 is bigger.",
+      "tab": "looks",
+      "group": "Dashboard",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05
+    },
+    "Config.Display.Volume": {
+      "label": "Volume",
+      "tooltip": "The bell, the ticking and the switch. 0 is silent, 1 is loudest.",
+      "tab": "looks",
+      "group": "Dashboard",
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Display.MoveKey": {
+      "label": "Key that moves it",
+      "tooltip": "A letter. In the cab it lets the player drag the dashboard anywhere.",
+      "tab": "looks",
+      "group": "Dashboard"
+    },
+    "Config.StopMarker.Size": {
+      "label": "Circle size",
+      "tooltip": "Metres across. The engine must stand inside it for the stop to count.",
+      "tab": "looks",
+      "group": "The circle at a stop",
+      "min": 5,
+      "max": 40,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.StopMarker.ShowDistance": {
+      "label": "Seen from",
+      "tooltip": "Metres.",
+      "tab": "looks",
+      "group": "The circle at a stop",
+      "min": 50,
+      "max": 1000,
+      "step": 10,
+      "unit": "m"
+    },
+    "Config.StopMarker.OthersStrength": {
+      "label": "Other stops",
+      "tooltip": "How strong the circles at the route's other stops are. 0: none.",
+      "tab": "looks",
+      "group": "The circle at a stop",
+      "min": 0,
+      "max": 255,
+      "step": 5
+    },
+    "Config.StopMarker.AlmostDistance": {
+      "label": "Just outside",
+      "tooltip": "Metres from its edge that count as just outside: the circle turns yellow.",
+      "tab": "looks",
+      "group": "The circle at a stop",
+      "advanced": true,
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "unit": "m"
+    },
+    "Config.StopMarker.AlmostSeconds": {
+      "label": "Nearly over",
+      "tooltip": "Seconds before the end of the stop at which it turns yellow.",
+      "tab": "looks",
+      "group": "The circle at a stop",
+      "advanced": true,
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.StopMarker.Height": {
+      "label": "Circle height",
+      "tooltip": "Metres above the rails.",
+      "tab": "looks",
+      "group": "The circle at a stop",
+      "advanced": true,
+      "min": 0.2,
+      "max": 10,
+      "step": 0.1,
+      "unit": "m"
+    },
+    "Config.JobStops.east.lemoyneconnector.label": {
+      "label": "Lemoyne Connector",
+      "tooltip": "What players see this route called.",
+      "tab": "routes",
+      "group": "Route names"
+    },
+    "Config.JobStops.east.lemoyneconnector.stops": {
+      "label": "Lemoyne Connector stops",
+      "tooltip": "Station ids in the order the train reaches them. Change the order or leave one out only if you also record the route again with /trainrecord.",
+      "tab": "routes",
+      "group": "Stops",
+      "advanced": true
+    },
+    "Config.JobStops.west.newaustin.label": {
+      "label": "New Austin",
+      "tooltip": "What players see this route called.",
+      "tab": "routes",
+      "group": "Route names"
+    },
+    "Config.JobStops.west.newaustin.stops": {
+      "label": "New Austin stops",
+      "tooltip": "Station ids in the order the train reaches them. Change the order or leave one out only if you also record the route again with /trainrecord.",
+      "tab": "routes",
+      "group": "Stops",
+      "advanced": true
+    },
+    "Config.JobStops.east.northconnector.label": {
+      "label": "North Connector",
+      "tooltip": "What players see this route called.",
+      "tab": "routes",
+      "group": "Route names"
+    },
+    "Config.JobStops.east.northconnector.stops": {
+      "label": "North Connector stops",
+      "tooltip": "Station ids in the order the train reaches them. Change the order or leave one out only if you also record the route again with /trainrecord.",
+      "tab": "routes",
+      "group": "Stops",
+      "advanced": true
+    }
+  },
+  "lists": {
+    "Config.TrainModelOptions": {
+      "label": "Trains to choose from",
+      "itemLabel": "train",
+      "tab": "trains",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "desc",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "line",
+          "label": "Line"
+        }
+      ],
+      "fields": {
+        "label": {
+          "label": "Name"
+        },
+        "desc": {
+          "label": "Short line"
+        },
+        "hash": {
+          "label": "Train",
+          "tooltip": "The game's train config number."
+        },
+        "line": {
+          "label": "Line",
+          "tooltip": "east, west or both."
+        },
+        "whistle": {
+          "label": "Whistle",
+          "tooltip": "ghost: this train sounds the script's own whistle. Leave it out for the game's."
+        },
+        "needs": {
+          "label": "What it takes",
+          "tooltip": "What a conductor must have done first: rounds = 10 (full rounds in all), a route's id = 5 (full rounds of it), rank = 3. None: always there."
+        }
+      }
+    },
+    "Config.Career.Achievements": {
+      "label": "Achievements",
+      "itemLabel": "achievement",
+      "tab": "career",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "desc",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "need",
+          "label": "Needs"
+        },
+        {
+          "field": "pay",
+          "label": "Pays"
+        }
+      ],
+      "fields": {
+        "id": {
+          "label": "Id",
+          "tooltip": "Never change it: a conductor's record uses it."
+        },
+        "label": {
+          "label": "Name"
+        },
+        "desc": {
+          "label": "What to do"
+        },
+        "stat": {
+          "label": "Counts",
+          "tooltip": "stops, carried, miles, rounds, clean, ways, towers or shift."
+        },
+        "need": {
+          "label": "How many",
+          "min": 1,
+          "max": 100000,
+          "step": 1
+        },
+        "pay": {
+          "label": "Pays",
+          "tooltip": "Dollars, once.",
+          "min": 0,
+          "max": 10000,
+          "step": 1
+        }
+      }
+    },
+    "Config.Water.Towers": {
+      "label": "Water towers",
+      "itemLabel": "tower",
+      "tab": "water",
+      "kind": "list",
+      "titleField": "name",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Name"
+        }
+      ],
+      "fields": {
+        "id": {
+          "label": "Id",
+          "tooltip": "Never change it: a conductor's record uses it."
+        },
+        "name": {
+          "label": "Name"
+        },
+        "at": {
+          "label": "Place",
+          "tooltip": "Where the spout hangs over the rails.",
+          "picker": "coords"
+        }
+      }
+    },
+    "Config.TrainStations": {
+      "label": "Stations",
+      "itemLabel": "station",
+      "tab": "routes",
+      "kind": "list",
+      "titleField": "name",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Name"
+        },
+        {
+          "field": "trainType",
+          "label": "Line"
+        }
+      ],
+      "fields": {
+        "id": {
+          "label": "Id",
+          "tooltip": "Never change it: the routes use it."
+        },
+        "name": {
+          "label": "Name"
+        },
+        "npcPosition": {
+          "label": "Station conductor stands",
+          "picker": "coords"
+        },
+        "trainType": {
+          "label": "Line",
+          "tooltip": "east or west."
+        },
+        "PassengerCount": {
+          "label": "Who boards",
+          "tooltip": "How many people board a conductor's train here, from and to."
+        }
+      }
+    },
+    "Config.AutoTrains.Lines": {
+      "label": "Automatic lines",
+      "itemLabel": "line",
+      "tab": "auto",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "enabled",
+          "label": "Runs"
+        }
+      ],
+      "fields": {
+        "id": {
+          "label": "Id"
+        },
+        "label": {
+          "label": "Name"
+        },
+        "model": {
+          "label": "Train",
+          "tooltip": "The game's train config number."
+        },
+        "enabled": {
+          "label": "Runs"
+        },
+        "jobLine": {
+          "label": "Shares a line with",
+          "tooltip": "east or west: it steps aside for a conductor there."
+        },
+        "spawnStation": {
+          "label": "Starts at",
+          "tooltip": "A station id."
+        }
+      }
+    },
+    "Config.AutoTrains.TramStops": {
+      "label": "Tram stops",
+      "itemLabel": "stop",
+      "tab": "auto",
+      "kind": "list",
+      "titleField": "name",
+      "columns": [
+        {
+          "field": "name",
+          "label": "Name"
+        }
+      ],
+      "fields": {
+        "id": {
+          "label": "Id"
+        },
+        "name": {
+          "label": "Name"
+        },
+        "point": {
+          "label": "Place",
+          "tooltip": "A point on the tram's rails. Leave it as it is.",
+          "picker": "coords"
+        }
+      }
+    }
+  }
+}
