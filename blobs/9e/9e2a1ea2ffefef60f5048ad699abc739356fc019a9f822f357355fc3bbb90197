@@ -1,0 +1,106 @@
+{
+ "rails": "poggy_railroad",
+ "addon": "poggy_railroad_spooni",
+ "places": {
+  "tumbleweed": {"name": "Tumbleweed", "file": "stream/tumbleweed/poggy_rr_tumbleweed_01f.ymap"},
+  "rathskeller": {"name": "Rathskeller and Twin Rocks", "file": "stream/rathskeller/poggy_rr_rathskeller_01f.ymap"},
+  "armadillo": {"name": "Armadillo", "file": "stream/armadillo/poggy_rr_armadillo_01f.ymap"},
+  "colter": {"name": "Colter", "file": "stream/colter/poggy_rr_colter_01f.ymap"},
+  "saint_denis": {"name": "Saint Denis", "file": "stream/saint_denis/poggy_rr_saint_denis_01f.ymap"},
+  "kamassa": {"name": "Kamassa River", "file": "stream/kamassa/poggy_rr_kamassa_01f.ymap"}
+ },
+ "lines": {
+  "poggy_line01": "kamassa",
+  "poggy_line02": "saint_denis",
+  "poggy_line03": "armadillo",
+  "poggy_line04": "tumbleweed",
+  "poggy_line05": "rathskeller",
+  "poggy_line06": "rathskeller",
+  "poggy_line07": "tumbleweed",
+  "poggy_line08": "tumbleweed",
+  "poggy_line09": "rathskeller",
+  "poggy_line10": "colter",
+  "poggy_line11": "colter"
+ },
+ "files": ["poggy_line01", "poggy_line02", "poggy_line03", "poggy_line04", "poggy_line05", "poggy_line06", "poggy_line07", "poggy_line08", "poggy_line09", "poggy_line10", "poggy_line11"],
+ "first": 41,
+ "rank": 3,
+ "stations": [
+  {"id": "tumbleweed", "name": "Tumbleweed Station", "line": "west", "passengers": [6, 14], "conductor": [-5575.5566, -2866.2927, -2.8721, 168.3254], "eastbound": [-5580.1035, -2836.6582, -2.5767], "westbound": [-5599.0049, -2878.9868, -0.6607], "waiting": [-5575.8, -2858.6, -2.87, 71.7], "place": "tumbleweed"},
+  {"id": "colter", "name": "Colter Platform", "line": "east", "passengers": [4, 10], "only": "westbound", "eastbound": [-1300.95, 2402.59, 307.22], "westbound": [-1327.2922, 2373.8809, 307.317], "waiting": [-1320.0, 2388.85, 308.03, 233.3], "place": "colter"}
+ ],
+ "speedZones": {
+  "tumbleweed": {"center": [-5589.0, -2857.0, -1.6], "radius": 180, "limit": 25, "fine": 6, "name": "Tumbleweed", "place": "tumbleweed"},
+  "colter": {"center": [-1320.0, 2384.0, 307.0], "radius": 160, "limit": 20, "fine": 6, "name": "Colter", "place": "colter"}
+ },
+ "junctions": [
+  {"id": 36, "name": "Tumbleweed West Junction", "left": [-5761.69, -2945.8, -10.92], "right": [-5772.69, -2949.97, -13.15], "place": "tumbleweed"},
+  {"id": 37, "name": "Tumbleweed South Junction", "left": [-5756.2, -3035.21, -11.18], "right": [-5744.54, -3034.9, -10.74], "inverted": true, "place": "tumbleweed"},
+  {"id": 38, "name": "Gaptooth Junction", "left": [-5626.32, -2507.23, -12.15], "right": [-5626.93, -2518.27, -10.46], "inverted": true, "place": "tumbleweed"},
+  {"id": 39, "name": "Tumbleweed Yard South", "left": [-5694.41, -2961.04, 0.55], "right": [-5701.23, -2951.45, -0.34], "inverted": true, "place": "tumbleweed"},
+  {"id": 40, "name": "Tumbleweed Yard North", "left": [-5565.07, -2559.87, -7.57], "right": [-5554.97, -2554.21, -9.1], "place": "tumbleweed"},
+  {"id": 41, "name": "Tumbleweed North Junction", "left": [-5551.41, -2498.24, -10.0], "right": [-5558.71, -2489.28, -10.67], "place": "tumbleweed"},
+  {"id": 42, "name": "Rathskeller Junction West", "left": [-5121.43, -2367.73, -7.21], "right": [-5123.52, -2378.62, -8.01], "place": "rathskeller"},
+  {"id": 43, "name": "Rathskeller Junction South", "left": [-5030.65, -2488.26, -8.64], "right": [-5019.33, -2489.39, -8.3], "inverted": true, "place": "rathskeller"},
+  {"id": 44, "name": "Rathskeller Junction East", "left": [-4954.38, -2392.92, 5.65], "right": [-4955.06, -2381.91, 6.61], "place": "rathskeller"},
+  {"id": 45, "name": "Twin Rocks Junction West", "left": [-3905.62, -1977.15, 11.51], "right": [-3901.86, -1988.04, 9.78], "place": "rathskeller"},
+  {"id": 46, "name": "Twin Rocks Junction South", "left": [-3809.62, -2017.98, 7.42], "right": [-3802.81, -2009.28, 6.28], "place": "rathskeller"},
+  {"id": 47, "name": "Twin Rocks Junction North", "left": [-3810.4, -1897.47, 30.37], "right": [-3818.14, -1889.22, 30.76], "inverted": true, "place": "rathskeller"},
+  {"id": 48, "name": "Armadillo Junction South", "left": [-3749.25, -2678.97, -14.9], "right": [-3760.78, -2675.89, -14.97], "inverted": true, "place": "armadillo"},
+  {"id": 49, "name": "Armadillo Junction North", "left": [-3749.28, -2598.77, -14.58], "right": [-3760.24, -2596.35, -14.62], "inverted": true, "place": "armadillo"},
+  {"id": 50, "name": "Colter Loop", "left": [-1318.79, 2304.69, 310.61], "right": [-1307.16, 2304.82, 310.72], "place": "colter"},
+  {"id": 51, "name": "Colter Junction", "left": [-74.78, 1730.56, 175.37], "right": [-75.79, 1742.06, 179.58], "inverted": true, "place": "colter"},
+  {"id": 52, "name": "Saint Denis West Junction", "left": [2049.37, -1545.69, 42.25], "right": [2055.71, -1555.71, 42.26], "place": "saint_denis"},
+  {"id": 53, "name": "Bayou Junction", "left": [2096.41, -1145.0, 42.68], "right": [2085.9, -1150.99, 43.73], "inverted": true, "place": "saint_denis"},
+  {"id": 54, "name": "Kamassa Junction West", "left": [2676.22, -138.68, 46.46], "right": [2664.68, -141.78, 44.52], "place": "kamassa"},
+  {"id": 55, "name": "Kamassa Junction East", "left": [2753.86, -143.94, 41.63], "right": [2743.5, -138.79, 43.38], "inverted": true, "place": "kamassa"}
+ ],
+ "switchPoints": [
+  {"id": 41, "x": -5780.37, "y": -2900.66, "junction": 36, "place": "tumbleweed"},
+  {"id": 42, "x": -5747.31, "y": -3089.93, "junction": 37, "place": "tumbleweed"},
+  {"id": 43, "x": -5676.38, "y": -2518.76, "junction": 38, "place": "tumbleweed"},
+  {"id": 44, "x": -5659.41, "y": -2924.78, "junction": 39, "place": "tumbleweed"},
+  {"id": 45, "x": -5540.29, "y": -2598.79, "junction": 40, "place": "tumbleweed"},
+  {"id": 46, "x": -5516.19, "y": -2465.75, "junction": 41, "place": "tumbleweed"},
+  {"id": 47, "x": -5171.8, "y": -2363.42, "junction": 42, "place": "rathskeller"},
+  {"id": 48, "x": -5026.76, "y": -2535.14, "junction": 43, "place": "rathskeller"},
+  {"id": 49, "x": -4904.6, "y": -2394.33, "junction": 44, "place": "rathskeller"},
+  {"id": 50, "x": -3945.66, "y": -2001.2, "junction": 45, "place": "rathskeller"},
+  {"id": 51, "x": -3770.89, "y": -2043.5, "junction": 46, "place": "rathskeller"},
+  {"id": 52, "x": -3769.04, "y": -1857.62, "junction": 47, "place": "rathskeller"},
+  {"id": 53, "x": -3749.29, "y": -2627.51, "junction": 48, "place": "armadillo"},
+  {"id": 54, "x": -3749.29, "y": -2553.33, "junction": 49, "place": "armadillo"},
+  {"id": 55, "x": -1316.9, "y": 2257.93, "junction": 50, "place": "colter"},
+  {"id": 56, "x": -20.95, "y": 1744.21, "junction": 51, "place": "colter"},
+  {"id": 57, "x": 2014.53, "y": -1574.09, "junction": 52, "place": "saint_denis"},
+  {"id": 58, "x": 2059.64, "y": -1111.41, "junction": 53, "place": "saint_denis"},
+  {"id": 59, "x": 2661.84, "y": -88.51, "junction": 54, "place": "kamassa"},
+  {"id": 60, "x": 2769.21, "y": -96.34, "junction": 55, "place": "kamassa"}
+ ],
+ "inner": [
+  [1286685617, 2, "tumbleweed"],
+  [1286685617, 1, "tumbleweed"],
+  [37465799, 2, "rathskeller"],
+  [37465799, 1, "rathskeller"],
+  [-1621137928, 1, "colter"]
+ ],
+ "sets": {
+  "own": {"main": [[-1467515357, 6, [-5780.37, -2900.66, -16.38], "tumbleweed"], [-1467515357, 7, [-5747.31, -3089.93, -11.98], "tumbleweed"], [-1467515357, 5, [-5676.38, -2518.76, -10.81], "tumbleweed"], [-1467515357, 4, [-5516.19, -2465.75, -9.0], "tumbleweed"], [-1467515357, 2, [-5171.8, -2363.42, -7.16], "rathskeller"], [-1467515357, 1, [-5026.76, -2535.14, -9.19], "rathskeller"], [-1763976500, 4, [-3770.89, -2043.5, 1.19], "rathskeller"], [-1763976500, 2, [-3769.04, -1857.62, 37.66], "rathskeller"], [-1763976500, 6, [-3749.29, -2627.51, -14.68], "armadillo"], [-1763976500, 5, [-3749.29, -2553.33, -14.44], "armadillo"], [-705539859, 7, [-20.95, 1744.21, 176.11], "colter"], [-705539859, 0, [2014.53, -1574.09, 41.9], "saint_denis"], [-760570040, 3, [2059.64, -1111.41, 42.45], "saint_denis"], [1499637393, 1, [2661.84, -88.51, 46.97], "kamassa"], [-705539859, 12, [2769.21, -96.34, 42.64], "kamassa"]], "needs": {"colterline": ["colter", "kamassa"], "gaptoothridge": ["rathskeller", "tumbleweed"], "grandeastern": ["kamassa", "saint_denis"], "heartlands": ["saint_denis"], "newaustin": ["rathskeller", "tumbleweed"]}},
+  "spooni": {"main": [[-1467515357, 6, [-5780.37, -2900.66, -16.38], "tumbleweed"], [-1467515357, 7, [-5747.31, -3089.93, -11.98], "tumbleweed"], [-1467515357, 5, [-5676.38, -2518.76, -10.81], "tumbleweed"], [-1467515357, 4, [-5516.19, -2465.75, -9.0], "tumbleweed"], [-1467515357, 2, [-5171.8, -2363.42, -7.16], "rathskeller"], [-1467515357, 1, [-5026.76, -2535.14, -9.19], "rathskeller"], [-1763976500, 5, [-3770.89, -2043.5, 1.19], "rathskeller"], [-1763976500, 3, [-3769.04, -1857.62, 37.66], "rathskeller"], [-1763976500, 7, [-3749.29, -2627.51, -14.68], "armadillo"], [-1763976500, 6, [-3749.29, -2553.33, -14.44], "armadillo"], [-705539859, 7, [-20.95, 1744.21, 176.11], "colter"], [-705539859, 0, [2014.53, -1574.09, 41.9], "saint_denis"], [-760570040, 3, [2059.64, -1111.41, 42.45], "saint_denis"], [1499637393, 1, [2661.84, -88.51, 46.97], "kamassa"], [-705539859, 12, [2769.21, -96.34, 42.64], "kamassa"]], "needs": {"armadilloexpress": ["rathskeller", "tumbleweed"], "colterline": ["colter", "kamassa"], "crosscountry": ["rathskeller", "tumbleweed"], "gaptoothridge": ["rathskeller", "tumbleweed"], "grandeastern": ["kamassa", "saint_denis"], "heartlands": ["saint_denis"], "newaustin": ["rathskeller", "tumbleweed"], "tumbleweedline": ["rathskeller", "tumbleweed"]}}
+ },
+ "routes": {
+  "heartlands": {"label": "Heartlands Loop", "stops": ["rhodes", "emerald", "valentine"], "roundPay": 1, "rank": 1, "firstRound": 5, "line": "east"},
+  "gaptoothridge": {"label": "Gaptooth Ridge Line", "stops": ["armadillo", "tumbleweed", "benedict"], "roundPay": 1.75, "rank": 1, "firstRound": 8, "line": "west"},
+  "tumbleweedline": {"spooni": true, "label": "Tumbleweed Line", "stops": ["blackwater", "macfarlanes", "tumbleweed", "armadillo"], "roundPay": 12, "rank": 2, "firstRound": 15},
+  "colterline": {"label": "Colter Mountain Line", "stops": ["saint_denis", "annesburg", "bacchus", "colter", "annesburg", "emerald"], "roundPay": 12, "rank": 3, "firstRound": 30, "line": "east"},
+  "grandeastern": {"label": "Grand Eastern", "stops": ["rhodes", "emerald", "valentine", "wallace", "bacchus", "annesburg"], "roundPay": 14, "rank": 3, "firstRound": 25, "line": "east"},
+  "armadilloexpress": {"spooni": true, "label": "Armadillo Express", "stops": ["armadillo", "blackwater", "rhodes", "saint_denis", "valentine", "manzanita", "tumbleweed"]},
+  "newaustin": {"label": "New Austin Route", "stops": ["macfarlanes", "armadillo", "benedict", "tumbleweed"]},
+  "crosscountry": {"spooni": true, "label": "Cross-Country Loop", "stops": ["saint_denis", "annesburg", "bacchus", "wallace", "riggs", "manzanita", "macfarlanes", "armadillo", "benedict", "tumbleweed", "blackwater", "flatneck", "valentine", "emerald"]}
+ },
+ "changed": {
+  "newaustin": true,
+  "crosscountry": true,
+  "armadilloexpress": true
+ }
+}

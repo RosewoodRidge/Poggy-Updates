@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-pg-native>
+<head>
+    <meta charset="UTF-8">
+    <title>Poggy Trains</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body class="is-away">
+    <div id="hud" class="hud is-tall hidden">
+        <div id="dash" class="dash">
+            <div class="d-sign" id="sign">
+                <div class="d-over" id="s-over"></div>
+                <div class="d-name" id="s-name"></div>
+                <div class="d-facts" id="s-facts"></div>
+            </div>
+            <svg id="watch" viewBox="-50 -50 100 100"></svg>
+            <div class="d-limit" id="limit"><span id="l-word"></span><b id="l-num"></b><span id="l-unit"></span></div>
+            <svg id="dial" viewBox="-50 -50 100 100"></svg>
+            <svg id="want" class="on-dial" viewBox="-50 -50 100 100"></svg>
+            <svg id="needle" class="on-dial" viewBox="-50 -50 100 100"></svg>
+            <div class="d-lever"><div class="slot-zero" id="zero"></div><div class="handle" id="handle"></div></div>
+            <div class="d-glass" id="glass"><i id="g-fill"></i><u></u><u></u><u></u></div>
+            <svg id="plate" viewBox="-50 -50 100 100"></svg>
+            <div class="d-cap" id="c-watch"></div>
+            <div class="d-cap" id="c-glass"></div>
+            <div class="d-cap" id="c-plate"></div>
+            <div class="d-cap" id="c-limit"></div>
+            <div class="d-cruise" id="cruise"><i></i><span id="c-cruise"></span></div>
+            <div class="d-strip" id="strip"></div>
+        </div>
+        <div id="keys" class="d-keys hidden"></div>
+        <div id="card" class="card pg-panel hidden"></div>
+        <div id="mini" class="mini hidden">
+            <div class="m-view"><div id="m-layer" class="m-layer"></div><div id="m-edge" class="m-edge hidden"><svg viewBox="-8 -8 16 16"><path d="M0 -7L6 5H-6Z"></path></svg></div><div class="m-own" id="m-own"><svg viewBox="-12 -12 24 24"><path d="M0 -10L7.5 8L0 4L-7.5 8Z"></path></svg></div></div>
+            <div class="m-foot" id="m-foot"></div>
+        </div>
+        <div id="mover" class="mover pg-panel hidden"></div>
+    </div>
+    <div id="bigmap" class="bigmap hidden">
+        <div class="b-head"><h1 id="b-name"></h1><p id="b-next"></p></div>
+        <div class="m-view" id="b-view"><div id="b-layer" class="m-layer"></div></div>
+        <div class="b-key" id="b-key"></div>
+    </div>
+    <div id="plan" class="plan hidden">
+        <div class="b-head"><h1 id="p-name"></h1><p id="p-next"></p></div>
+        <div class="m-view" id="p-view"><div id="p-layer" class="m-layer"></div></div>
+        <div class="b-key" id="p-key"></div>
+    </div>
+    <div id="cheer" class="cheer pg-panel hidden"></div>
+    <div id="sum" class="sum pg-panel hidden"></div>
+    <div id="win" class="win pg-panel hidden"></div>
+    <div id="says" class="says"></div>
+    <script src="map.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

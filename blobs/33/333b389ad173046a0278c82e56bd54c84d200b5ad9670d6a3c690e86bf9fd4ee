@@ -1,0 +1,17 @@
+{
+  "label": "Poggy Railroad",
+  "tagline": "New lines, junctions, Tumbleweed Station and Colter",
+  "category": "World",
+  "description": "A map with ten new railroad lines, bridges, twenty working junctions, Tumbleweed Station and a platform at Colter. Every place is a folder of its own that you can delete. Its few settings are in config.lua. Poggy Trains runs its routes on it.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Setting it up",
+      "file": "docs/help/setting-it-up.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [],
+  "settings": {},
+  "lists": {}
+}

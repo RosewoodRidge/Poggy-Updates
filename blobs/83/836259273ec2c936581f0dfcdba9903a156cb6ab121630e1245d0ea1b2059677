@@ -1,0 +1,164 @@
+# Poggy Trains
+
+A conductor job with ranks and rewards, trains that run by themselves and players can ride, and the Saint Denis tram.
+
+## Needs
+
+- `poggy_core` 0.28.0 or newer
+- `oxmysql`
+- VORP Core, RSG Core or QBCore RedM
+
+## Install
+
+1. Put `poggy_trains` in your resources folder.
+2. In server.cfg, after `poggy_core` and `oxmysql`: `ensure poggy_trains`
+3. Make the job. It is called `conductor`, in small letters, with grades 0, 1, 2 and 3.
+   - **VORP**: nothing to make. Give it with your own job command, grade 0.
+   - **RSG / QBCore**: add `conductor` with grades 0 to 3 to your framework's jobs file, then restart the server.
+4. Stop any other train script. Two of them fight over the same rails.
+
+Its two tables are made by themselves. There are no items.
+
+## A run
+
+1. Talk to the conductor at a station (**G**). Everybody gets the train times. A conductor can take a train out: route, first stop, train.
+2. The train comes to the platform. Climb into the cab (**G** at the engine).
+3. Stop inside the circle at each platform. Fares are paid at the stop after the one where people boarded.
+4. End the run from the run sheet (**Q** in the cab, `/conductor` anywhere, or any station conductor). Between two stops you are paid for the part of the trip you drove. Somebody who drops out of the game is paid the next time that character is in the game.
+
+| Key in the cab | |
+|---|---|
+| Shift / Ctrl | faster / slower, then reverse once stopped |
+| Up / Down | cruise control at the speed you are doing (Shift and Ctrl then go to the next 5 mph mark) / brake |
+| Left / Right | set the switches (from rank 3; below it they set themselves) |
+| G / right mouse | whistle / bell |
+| R | pause the route, and carry on (not while another conductor is on the line) |
+| Q | the run sheet |
+| J | open and close the large map |
+| K | move the dashboard, and choose the small or the wide one, its size, and whether the keys and the small map are shown |
+
+## The map
+
+At a station conductor, a map beside the window shows the route you are looking at: its rails, its stops, where you are and which way it goes.
+
+A small map above the dashboard follows the train; **J** opens the whole route in the middle of the screen, and the train is driven on under it. Both show the stops, the water towers, the other conductors' trains by name, the automatic trains (pale while they wait for a conductor to finish), and the signals: green for a clear section, red for one with another train in it. `Config.Map` in `config/config.lua` has the key, how much the small one shows, the automatic trains, and old paper or the server's theme.
+
+## Several conductors on one line
+
+- Up to four trains in the east (`Config.Traffic.MaxTrains`). All go the same way round where they share rails: the first one out chooses it.
+- Two trains that would meet head on for more than 1,500 metres of single track are not let out together (`Config.Traffic.HeadOn`; 20000 switches it off):
+
+| Out | What else may come out |
+|---|---|
+| Lemoyne Connector, North Connector | each other, more of the same, New Austin, Blackwater Connector, Cross-Country Loop |
+| New Austin | Lemoyne, North, Blackwater Connector. Never a second one |
+| Blackwater Connector | all but the Armadillo Express |
+| Cross-Country Loop | Lemoyne, North, Blackwater Connector. Never a second one |
+| Armadillo Express | nothing |
+
+- The rails are divided into sections, one train in each. A train brakes by itself before a taken section, and the dashboard shows the signal and whose train it is.
+- No breaks while somebody else is on the line. Whoever is on one has two minutes, then the run ends and pays. A train that holds up others for five minutes is taken in and paid too.
+- A free train, and a route whose switches are only partly recorded, still need the line to themselves.
+- `/traintest` (staff) puts a pretend train in front of yours to try the signals alone.
+
+## Spooni's Railroad
+
+Do you run Spooni's Railroad, the map with the new line through Blackwater and Manzanita Post? Set `Config.SpooniRailroad = true` in `config/config.lua` and restart the script. With `false`, the default, none of this is loaded.
+
+| Route (rank 3) | Stops | Full round |
+|---|---|---|
+| Blackwater Connector | Saint Denis, Valentine, Blackwater, Rhodes | $5 |
+| Armadillo Express | Armadillo, Blackwater, Valentine, Saint Denis, and back | $12 |
+| Cross-Country Loop | twelve stops through the east and New Austin | $10 |
+
+- Blackwater and Manzanita Post each get a station conductor. Trains start at both.
+- A train on one of these routes counts on both lines, and both automatic trains step aside for it.
+- `config/config_spooni.lua` has the routes, pay, stations, speed limits and junctions. If the map's folder has another name, change `Resource` there: its own track files are read from it. The console says so when they are not found.
+- The map is Spooni's and is not included.
+
+## Poggy Railroad
+
+The map Poggy Railroad comes with this script: new lines, bridges and twenty junctions, Tumbleweed Station and a platform at Colter. Put it on your server and start it before `poggy_trains`; its own README has the install steps and what each folder is. `Config.PoggyRailroad` is on already, and without the map nothing is added.
+
+**Put this line at the top of `server.cfg`**, or players can crash while joining with "Pool Full, Size == 66700":
+
+```
+increase_pool_size "DrawableStore" 5000
+```
+
+The routes depend on what your server has:
+
+| On your server | Routes |
+|---|---|
+| neither map | 3 |
+| Spooni's Railroad | 6 |
+| Poggy Railroad | 7 |
+| both | 11 |
+
+| Route | Rank | Stops | Full round |
+|---|---|---|---|
+| Heartlands Loop | 1 | Rhodes, Emerald, Valentine | $1 |
+| Gaptooth Ridge Line | 1 | Armadillo, Tumbleweed, Benedict | $1.75 |
+| New Austin Route | 1 | MacFarlane's Ranch, Armadillo, Benedict, Tumbleweed | as before |
+| Colter Mountain Line | 3 | Saint Denis, Annesburg, Bacchus, Colter, Annesburg, Emerald | $12 |
+| Grand Eastern | 3 | Rhodes, Emerald, Valentine, Wallace, Bacchus, Annesburg | $14 |
+
+And with Spooni's Railroad as well:
+
+| Route | Rank | Stops | Full round |
+|---|---|---|---|
+| Tumbleweed Line | 2 | Blackwater, MacFarlane's Ranch, Tumbleweed, Armadillo | $12 |
+| Armadillo Express | 3 | Armadillo, Blackwater, Rhodes, Saint Denis, Valentine, Manzanita Post, Tumbleweed | as before |
+| Cross-Country Loop | 3 | fourteen stops through the east and New Austin | as before |
+
+- **Do not want a place?** Delete its folder from the map and restart the server. Its stations and junctions go, and so does every route that runs through it; a route that was there before the map goes back to its old stops.
+- With both maps, `poggy_railroad_spooni` must start after them. It joins the two lists of tracks.
+- Up to seven trains can be out at once with both maps, where the settings allow it: `Config.Traffic.MaxTrains` counts a train that runs through the east and New Austin on both. `east = 6` and `west = 5` make full use of it.
+- Its stations, routes and pay are in the map's own `data/railroad.json`. A pay you set in `config/config_career.lua` for a route counts instead.
+
+## Ranks
+
+| Rank | Needs (full rounds, each way round at least once) | Opens | Fare | Bonus |
+|---|---|---|---|---|
+| 0 Junior Conductor | | Lemoyne | $0.20 | |
+| 1 Conductor | 5 Lemoyne | New Austin | $0.22 | $15 |
+| 2 Senior Conductor | 15 Lemoyne, 10 New Austin | North | $0.25 | $30 |
+| 3 Master Conductor | 25 Lemoyne, 20 New Austin, 20 North | free trains, switches by hand, Spooni's and Poggy Railroad's long routes | $0.30 | $100 |
+
+The rank is the job's grade. It goes up by itself, the script never lowers it, and a grade you give by hand keeps what it opens.
+
+While a higher conductor or staff is out on a route, conductors below its rank may join them on it (`Config.Career.OpenWithOthers`), where that route takes more than one train.
+
+To change somebody's level, open or close a route for one conductor, or correct their rounds: `/poggy` → **Trains** → **Conductors**. It works at once, online or offline.
+
+## Settings
+
+In `/poggy`, or by hand:
+
+| File | What is in it |
+|---|---|
+| `config/config.lua` | the job, the trains, the dashboard, the circles, the routes |
+| `config/config_career.lua` | ranks, bonuses, achievements, free trains, water |
+| `config/config_speedzones.lua` | speed limits and fines |
+| `config/config_stations.lua` | stations and where their conductors stand |
+| `config/config_autotrains.lua` | the automatic trains, their passengers and the tram |
+| `config/config_junctions.lua` | the switches (leave the ids as they are) |
+| `config/config_spooni.lua` | what Spooni's Railroad adds (only with that map) |
+| `translations.lua` | every word players read |
+
+`config/switch_routes.json` appears when you record a route in game. It is yours: updates never touch it.
+
+## Good to know
+
+- The line's automatic train steps aside while a conductor's train is out, and sets its riders down at a station first.
+- A conductor who runs dry of water is slowed to a crawl, never stranded.
+- The server decides everything about money, stops, speed and time.
+- `exports.poggy_trains:PlayTrainAnnouncement(kind, stationId, entity)` (client) speaks a station's line: `kind` is `"arrival"` or `"next"`.
+- `exports.poggy_trains:SetPayRate(rate)` (server) moves the fares and the pay for a full round: 1.0 is normal, 1.05 is 5% more, from 0.5 to 2.0. Bonuses paid once stay as set. A run that is out keeps its fare. Normal again when the script that asked stops.
+- `AddEventHandler("poggy_trains:paid", function(p) end)` (server) hears every payment to a conductor: `p.src`, `p.charId`, `p.amount`, `p.route` and `p.kind` (`"fares"`, `"bonus"`, `"part"` for a trip that ended between two stops, `"owed"` for one paid when they came back).
+
+## When something is wrong
+
+- **No train comes.** Another script may delete trains, or the server runs with entity lockdown. `/traincheck` in F8 says where each automatic train is.
+- **"Your record could not be read."** The database did not answer. The run still pays, and nothing is written over.
+- **A train takes the wrong rails.** Staff can record the route: `/trainrecord`, then drive one whole round.
