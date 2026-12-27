@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emotes</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body>
+
+  <div id="root" class="hidden">
+
+    <div id="panel" class="panel">
+
+      <header class="panel-header">
+        <span class="header-mark">&#10022;</span>
+        <h1 class="header-title" id="title">Emotes</h1>
+        <span class="header-count" id="count"></span>
+        <button class="header-close" id="btn-close" type="button" title="Close">&times;</button>
+      </header>
+
+      <div class="search-row">
+        <span class="search-icon" aria-hidden="true">&#9906;</span>
+        <input id="search" type="text" autocomplete="off" spellcheck="false" placeholder="Search emotes" />
+        <button class="search-clear hidden" id="btn-clear" type="button" title="Clear">&times;</button>
+        <button class="filter" id="btn-props" type="button">Props only</button>
+      </div>
+
+      <button class="big-shared" id="btn-shared" type="button">
+        <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M15 3a5 5 0 1 0 .1 0zM33 3a5 5 0 1 0 .1 0zM4 30v-6c0-5 4-9 10-9 4 0 7 2 10 6 3-4 6-6 10-6 6 0 10 4 10 9v6z"/></svg>
+        <span class="big-words">
+          <span class="big-title" id="big-title">Shared emotes</span>
+          <span class="big-sub" id="big-sub"></span>
+        </span>
+        <span class="big-cmd" id="big-cmd"></span>
+        <span class="big-go" aria-hidden="true">&rsaquo;</span>
+      </button>
+
+      <div class="panel-body">
+        <nav class="categories" id="categories"></nav>
+
+        <div class="list-pane">
+          <ul class="emote-list" id="list"></ul>
+          <p class="empty hidden" id="empty"></p>
+        </div>
+      </div>
+
+      <footer class="panel-footer">
+        <label class="switch" id="keep-open">
+          <input type="checkbox" id="chk-keep" />
+          <span class="switch-track"><span class="switch-knob"></span></span>
+          <span class="switch-text" id="keep-text">Keep menu open</span>
+        </label>
+        <span class="hint" id="hint"></span>
+        <button class="btn-stop" id="btn-stop" type="button">Stop emote</button>
+      </footer>
+
+    </div>
+
+    <!-- Emotes for two, in a window of their own (ui/shared.js). -->
+    <div id="shared" class="panel shared hidden">
+
+      <header class="panel-header">
+        <span class="header-mark">&#10022;</span>
+        <h1 class="header-title" id="sh-title">Shared emotes</h1>
+        <button class="filter sh-back" id="sh-back" type="button">All emotes</button>
+        <button class="header-close" id="sh-close" type="button" title="Close">&times;</button>
+      </header>
+
+      <div class="search-row">
+        <span class="search-icon" aria-hidden="true">&#9906;</span>
+        <input class="field" id="sh-search" type="text" autocomplete="off" spellcheck="false" />
+        <button class="search-clear sh-clear hidden" id="sh-clear" type="button" title="Clear">&times;</button>
+      </div>
+      <div class="chips" id="sh-chips"></div>
+
+      <div class="panel-body">
+        <div class="sh-left" id="sh-list-pane">
+          <ul class="emote-list" id="sh-list"></ul>
+          <p class="empty hidden" id="sh-empty"></p>
+        </div>
+
+        <div class="sh-right">
+          <p class="empty" id="sh-hint"></p>
+          <div class="hidden" id="sh-detail">
+            <div class="sh-head">
+              <h2 class="sh-name" id="sh-name"></h2>
+              <span class="emote-cmd" id="sh-cmd"></span>
+            </div>
+
+            <button class="sh-parts" id="sh-parts" type="button">
+              <span class="sh-part mine"><span class="sh-tag" id="sh-you-tag">You</span><span class="sh-what" id="sh-you"></span></span>
+              <span class="sh-swap"><span aria-hidden="true">&#8645;</span><span id="sh-swap-text">Switch parts</span></span>
+              <span class="sh-part"><span class="sh-tag" id="sh-them-tag">Them</span><span class="sh-what" id="sh-them"></span></span>
+            </button>
+            <p class="sh-note" id="sh-same"></p>
+            <p class="sh-note" id="sh-seat"></p>
+
+            <h3 class="group-name sh-who" id="sh-who">Who with?</h3>
+            <ul class="emote-list sh-people" id="sh-people"></ul>
+            <p class="sh-note hidden" id="sh-nobody"></p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="panel-footer">
+        <label class="switch">
+          <input type="checkbox" id="sh-keep" />
+          <span class="switch-track"><span class="switch-knob"></span></span>
+          <span class="switch-text" id="sh-keep-text">Keep menu open</span>
+        </label>
+        <span class="hint" id="sh-keys"></span>
+        <button class="btn-stop" id="sh-stop" type="button">Stop emote</button>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Shared emotes: the question somebody asked, and short notes. Outside the
+       menu, because it shows while the menu is closed. -->
+  <div id="ask" class="ask hidden">
+    <p class="ask-text" id="ask-text"></p>
+    <p class="ask-part hidden" id="ask-part"></p>
+    <div class="ask-buttons" id="ask-buttons">
+      <button class="ask-yes" id="ask-yes" type="button"><kbd id="ask-yes-key">Y</kbd><span id="ask-yes-text">Yes</span></button>
+      <button class="ask-no" id="ask-no" type="button"><kbd id="ask-no-key">N</kbd><span id="ask-no-text">No</span></button>
+    </div>
+    <div class="ask-time" id="ask-time"><span id="ask-bar"></span></div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
