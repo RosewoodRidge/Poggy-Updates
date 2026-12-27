@@ -1,0 +1,761 @@
+{
+  "label": "Needs",
+  "tagline": "Hunger, thirst and calm on a ring round the minimap, and 490 things to eat and drink",
+  "category": "Roleplay",
+  "description": "Players see hunger, thirst, cleanliness, calm, reputation, health and stamina on one ring round the minimap. 490 foods, drinks and smokes are held in the hand and used up bite by bite. Townsfolk treat a character by their reputation.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "The ring, for players",
+      "file": "docs/help/the-ring.md"
+    },
+    {
+      "title": "Food and drink",
+      "file": "docs/help/food-and-drink.md"
+    },
+    {
+      "title": "Reputation",
+      "file": "docs/help/reputation.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/needs",
+      "configPath": "Config.Commands.Settings",
+      "who": "Everyone",
+      "description": "Opens the player's own settings for the ring: look, size and place. Admins also find Lock needs there, which keeps their own needs full.",
+      "usage": "/needs",
+      "examples": [
+        "/needs",
+        "/needs size 110",
+        "/needs move 10 -4",
+        "/needs reset"
+      ]
+    },
+    {
+      "command": "/shud",
+      "configPath": "Config.Commands.Toggle",
+      "who": "Everyone",
+      "description": "Shows or hides the ring.",
+      "usage": "/shud",
+      "examples": [
+        "/shud"
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": "ring",
+      "label": "The ring",
+      "icon": "sliders"
+    },
+    {
+      "id": "needs",
+      "label": "Needs",
+      "icon": "sliders"
+    },
+    {
+      "id": "stress",
+      "label": "Stress",
+      "icon": "wrench"
+    },
+    {
+      "id": "food",
+      "label": "Food & drink",
+      "icon": "box"
+    },
+    {
+      "id": "rep",
+      "label": "Reputation",
+      "icon": "shield"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "icon": "wrench"
+    }
+  ],
+  "settings": {
+    "Config.Hud.LookWords": {
+      "label": "Words on the ring",
+      "tooltip": "Each part has its name on it. Players can change this for themselves with /needs.",
+      "tab": "ring",
+      "group": "How it looks to begin with"
+    },
+    "Config.Hud.LookColours": {
+      "label": "Colours",
+      "tooltip": "Each part in its own colour. Off: your theme's own colours.",
+      "tab": "ring",
+      "group": "How it looks to begin with"
+    },
+    "Config.Hud.LookCircles": {
+      "label": "Pictures always shown",
+      "tooltip": "Off: a part's picture shows only while that part is low.",
+      "tab": "ring",
+      "group": "How it looks to begin with"
+    },
+    "Config.Hud.LockLook": {
+      "label": "Everyone has this look",
+      "tooltip": "On: players cannot change how the ring looks.",
+      "tab": "ring",
+      "group": "How it looks to begin with"
+    },
+    "Config.Hud.Defaults.Hide": {
+      "label": "Parts left off",
+      "tooltip": "Parts a new player does not see until they switch them on: food, water, rep, clean, calm, health, stamina.",
+      "tab": "ring",
+      "group": "How it looks to begin with",
+      "suggest": [
+        "food",
+        "water",
+        "rep",
+        "clean",
+        "calm",
+        "health",
+        "stamina"
+      ]
+    },
+    "Config.Hud.UseHealthStamina": {
+      "label": "Show health and stamina",
+      "tooltip": "The player's health and stamina are part of the ring.",
+      "tab": "ring",
+      "group": "Health and stamina"
+    },
+    "Config.Hud.HideNativeCores": {
+      "label": "Hide the game's own",
+      "tooltip": "Hides the game's health and stamina icons, so they do not show twice.",
+      "tab": "ring",
+      "group": "Health and stamina"
+    },
+    "Config.Hud.HorseOnRing": {
+      "label": "Horse while riding",
+      "tooltip": "The horse's health and stamina beside the ring, instead of the game's horse icons.",
+      "tab": "ring",
+      "group": "Health and stamina"
+    },
+    "Config.Hud.VoiceOnRing": {
+      "label": "Voice range",
+      "tooltip": "A small band that shows how far your voice carries and turns green while you speak. Needs pma-voice.",
+      "tab": "ring",
+      "group": "Voice"
+    },
+    "Config.Hud.Scale": {
+      "label": "Size",
+      "tooltip": "1 hugs the minimap.",
+      "tab": "ring",
+      "group": "Size and place",
+      "min": 0.5,
+      "max": 2,
+      "step": 0.05
+    },
+    "Config.Hud.OffsetX": {
+      "label": "Move right",
+      "tooltip": "For everyone, on a screen 1080 high. Minus is left.",
+      "tab": "ring",
+      "group": "Size and place",
+      "min": -600,
+      "max": 600,
+      "step": 1,
+      "unit": "pixels"
+    },
+    "Config.Hud.OffsetY": {
+      "label": "Move down",
+      "tooltip": "For everyone, on a screen 1080 high. Minus is up.",
+      "tab": "ring",
+      "group": "Size and place",
+      "min": -600,
+      "max": 600,
+      "step": 1,
+      "unit": "pixels"
+    },
+    "Config.Hud.UltrawideClamp": {
+      "label": "Minimap inside the middle on wide screens",
+      "tooltip": "Only if your minimap sits inside the 16:9 middle of a very wide screen.",
+      "tab": "ring",
+      "group": "Size and place"
+    },
+    "Config.Hud.Low": {
+      "label": "Low below",
+      "tooltip": "A part below this shows its picture.",
+      "tab": "ring",
+      "group": "Warnings",
+      "min": 5,
+      "max": 95,
+      "step": 5
+    },
+    "Config.Hud.Urgent": {
+      "label": "Urgent below",
+      "tooltip": "A part below this gets a red rim.",
+      "tab": "ring",
+      "group": "Warnings",
+      "min": 0,
+      "max": 90,
+      "step": 5
+    },
+    "Config.Refresh": {
+      "label": "Seconds between two steps",
+      "tooltip": "Hunger, thirst and stress change once each step. A longer step makes everything slower.",
+      "tab": "needs",
+      "group": "Pace",
+      "min": 5,
+      "max": 120,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.DecreaseByStress": {
+      "label": "Stress makes you hungrier",
+      "tooltip": "At full stress, hunger and thirst fall this much faster. 0.2 is a fifth faster.",
+      "tab": "needs",
+      "group": "Pace",
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    },
+    "Config.KillWhenZero": {
+      "label": "Die at zero",
+      "tooltip": "On: a character dies when food or water reaches 0.",
+      "tab": "needs",
+      "group": "Running out"
+    },
+    "Config.HealthFloor": {
+      "label": "Health never falls below",
+      "tooltip": "While dying at zero is off.",
+      "tab": "needs",
+      "group": "Running out",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "Config.MetabolismStats.THIRSTY.Health": {
+      "label": "Health lost with no water",
+      "tooltip": "Each step.",
+      "tab": "needs",
+      "group": "Running out",
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    "Config.MetabolismStats.HUNGRY.Health": {
+      "label": "Health lost with no food",
+      "tooltip": "Each step.",
+      "tab": "needs",
+      "group": "Running out",
+      "min": 0,
+      "max": 200,
+      "step": 1
+    },
+    "Config.Initial.Hungry": {
+      "label": "Food",
+      "tooltip": "What a new character starts with.",
+      "tab": "needs",
+      "group": "A new character",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "Config.Initial.Thirsty": {
+      "label": "Water",
+      "tooltip": "What a new character starts with.",
+      "tab": "needs",
+      "group": "A new character",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "Config.Initial.Stress": {
+      "label": "Stress",
+      "tooltip": "What a new character starts with. 0 is calm.",
+      "tab": "needs",
+      "group": "A new character",
+      "min": 0,
+      "max": 100,
+      "step": 5
+    },
+    "Config.Initial.Reputation": {
+      "label": "Reputation",
+      "tooltip": "What a new character starts with. 500 is in the middle.",
+      "tab": "needs",
+      "group": "A new character",
+      "min": 0,
+      "max": 1000,
+      "step": 10
+    },
+    "Config.Clean.UseGameDirt": {
+      "label": "Mud and blood count",
+      "tooltip": "A character is never cleaner than they look.",
+      "tab": "needs",
+      "group": "Cleanliness"
+    },
+    "Config.Clean.DrainPerTick": {
+      "label": "Dirt each step",
+      "tooltip": "Taken from cleanliness each step.",
+      "tab": "needs",
+      "group": "Cleanliness",
+      "min": 0,
+      "max": 10,
+      "step": 0.05
+    },
+    "Config.Clean.WaterPerTick": {
+      "label": "Washing in water",
+      "tooltip": "Given back each step while standing waist deep.",
+      "tab": "needs",
+      "group": "Cleanliness",
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    "Config.TemperatureEnabled": {
+      "label": "Cold and heat",
+      "tooltip": "On: weather and clothes matter. Try it on a test character first.",
+      "tab": "needs",
+      "group": "Warmth"
+    },
+    "Config.StressFrom.Enabled": {
+      "label": "Stress from trouble",
+      "tooltip": "Gunfights, wounds and losing a horse raise stress.",
+      "tab": "stress",
+      "group": "What raises it"
+    },
+    "Config.StressWalk.Enabled": {
+      "label": "Stress shows in the walk",
+      "tooltip": "A worn-out walk, then a limp and a stumble now and then.",
+      "tab": "stress",
+      "group": "What it does"
+    },
+    "Config.StressWalk.Weary.At": {
+      "label": "Worn-out walk from",
+      "tab": "stress",
+      "group": "What it does",
+      "min": 10,
+      "max": 100,
+      "step": 5
+    },
+    "Config.StressWalk.WornOut.At": {
+      "label": "Limp from",
+      "tab": "stress",
+      "group": "What it does",
+      "min": 10,
+      "max": 100,
+      "step": 5
+    },
+    "Config.StressRagdoll": {
+      "label": "Falls",
+      "tooltip": "Very stressed characters sometimes fall over what they run into.",
+      "tab": "stress",
+      "group": "What it does"
+    },
+    "Config.StressRagdollAt": {
+      "label": "Falls from",
+      "tab": "stress",
+      "group": "What it does",
+      "min": 10,
+      "max": 100,
+      "step": 5
+    },
+    "Config.Sick.Enabled": {
+      "label": "Bad food upsets the stomach",
+      "tooltip": "Raw meat and too many sweets make a character bloated or queasy. Off: they take health away instead.",
+      "tab": "food",
+      "group": "Upset stomach"
+    },
+    "Config.Sick.QueasyAt": {
+      "label": "Queasy from",
+      "tooltip": "Points of bad food. A raw bird is 3 or 4, a big greasy dinner up to 15. Below this they only feel bloated.",
+      "tab": "food",
+      "group": "Upset stomach",
+      "min": 1,
+      "max": 15,
+      "step": 1
+    },
+    "Config.Sick.SecondsPerPoint": {
+      "label": "Seconds for a point to wear off",
+      "tab": "food",
+      "group": "Upset stomach",
+      "min": 1,
+      "max": 60,
+      "step": 1
+    },
+    "Config.SpoonEating": {
+      "label": "Eat with a spoon",
+      "tooltip": "Bowls, pots, skillets, tins and plates are eaten with a spoon.",
+      "tab": "food",
+      "group": "In the hand"
+    },
+    "Config.Throw.Enabled": {
+      "label": "Leftovers land on the ground",
+      "tooltip": "Off: what is thrown away just vanishes.",
+      "tab": "food",
+      "group": "In the hand"
+    },
+    "Config.Throw.Seconds": {
+      "label": "Leftovers stay for",
+      "tab": "food",
+      "group": "In the hand",
+      "min": 5,
+      "max": 900,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.HoldSeconds": {
+      "label": "Put away after",
+      "tooltip": "Food with bites left is put away after this long, and the rest is lost.",
+      "tab": "food",
+      "group": "In the hand",
+      "min": 15,
+      "max": 900,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.PreloadProps": {
+      "label": "Get the models after login",
+      "tooltip": "One at a time, so the first bite never waits.",
+      "tab": "food",
+      "group": "In the hand"
+    },
+    "Config.MugSips": {
+      "label": "Sips in a cup",
+      "tooltip": "Coffee and tea. More sips give the same in total.",
+      "tab": "food",
+      "group": "In the hand",
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    "Config.Drunk.Threshold": {
+      "label": "Drunk from",
+      "tooltip": "Points of drink. A spirit gives 1 each sip, a beer 0.5.",
+      "tab": "food",
+      "group": "Drink",
+      "min": 1,
+      "max": 20,
+      "step": 0.5
+    },
+    "Config.Drunk.SecondsPerPoint": {
+      "label": "A point wears off in",
+      "tab": "food",
+      "group": "Drink",
+      "min": 10,
+      "max": 900,
+      "step": 10,
+      "unit": "seconds"
+    },
+    "Config.Smoke.MinPuffs": {
+      "label": "Puffs before it helps",
+      "tab": "food",
+      "group": "Smoking",
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "Config.Smoke.Puffs": {
+      "label": "Puffs in a cigarette",
+      "tab": "food",
+      "group": "Smoking",
+      "min": 1,
+      "max": 30,
+      "step": 1
+    },
+    "Config.GoldCoreTimes": {
+      "label": "Gold lasts times",
+      "tooltip": "Multiplies every gold second in the list of foods.",
+      "tab": "food",
+      "group": "Gold",
+      "min": 0.5,
+      "max": 20,
+      "step": 0.5
+    },
+    "Config.HorseGold.Enabled": {
+      "label": "Horse stimulants keep the horse full",
+      "tooltip": "While a horse's health or stamina is gold it stays full, then goes back to what it was.",
+      "tab": "food",
+      "group": "Gold"
+    },
+    "Config.HorseGold.Seconds": {
+      "label": "Horse gold lasts at most",
+      "tab": "food",
+      "group": "Gold",
+      "min": 10,
+      "max": 900,
+      "step": 10,
+      "unit": "seconds"
+    },
+    "Config.Rep.Enabled": {
+      "label": "Townsfolk react",
+      "tooltip": "Off: reputation is still kept and shown, but nobody does anything about it.",
+      "tab": "rep",
+      "group": "Townsfolk"
+    },
+    "Config.Rep.Low.Enabled": {
+      "label": "Bad reputation",
+      "tooltip": "People walk away, then run, and now and then one picks a fight.",
+      "tab": "rep",
+      "group": "Townsfolk"
+    },
+    "Config.Rep.Low.WalkAway": {
+      "label": "Walk away at",
+      "tooltip": "Level 0 to 10.",
+      "tab": "rep",
+      "group": "Townsfolk",
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Rep.Low.RunAway": {
+      "label": "Run at",
+      "tooltip": "Level 0 to 10.",
+      "tab": "rep",
+      "group": "Townsfolk",
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Rep.Low.Fight": {
+      "label": "Pick a fight at",
+      "tooltip": "Level 0 to 10.",
+      "tab": "rep",
+      "group": "Townsfolk",
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Rep.High.Enabled": {
+      "label": "Good reputation",
+      "tooltip": "People come over to greet you, and stand up for you when someone hurts you.",
+      "tab": "rep",
+      "group": "Townsfolk"
+    },
+    "Config.Rep.High.Approach": {
+      "label": "Come over from",
+      "tooltip": "Level 0 to 10.",
+      "tab": "rep",
+      "group": "Townsfolk",
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Rep.High.Defend": {
+      "label": "Stand up for you from",
+      "tooltip": "Level 0 to 10.",
+      "tab": "rep",
+      "group": "Townsfolk",
+      "min": 0,
+      "max": 10,
+      "step": 0.5
+    },
+    "Config.Rep.High.DefendAgainstPlayers": {
+      "label": "Against players too",
+      "tooltip": "Off: they only step in against townsfolk.",
+      "tab": "rep",
+      "group": "Townsfolk"
+    },
+    "Config.Rep.High.DefendWithWeapons": {
+      "label": "Defenders use weapons",
+      "tooltip": "Off: fists only.",
+      "tab": "rep",
+      "group": "Townsfolk"
+    },
+    "Config.Rep.AllowFromClient": {
+      "label": "Scripts on a player's computer may change it",
+      "tooltip": "Leave this off: a cheater could give themselves any reputation. Use the server exports instead.",
+      "tab": "rep",
+      "group": "Safety"
+    },
+    "Config.Standing.Enabled": {
+      "label": "Earned and lost through the law and doctors",
+      "tooltip": "Needs Poggy Police or Poggy Medic. Without them nothing happens.",
+      "tab": "rep",
+      "group": "The law and doctors"
+    },
+    "Config.Standing.DoctorJobs": {
+      "label": "Doctor jobs",
+      "tooltip": "Used only with mega_doctorjob.",
+      "tab": "rep",
+      "group": "The law and doctors",
+      "picker": "job"
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tooltip": "The words in translations.lua.",
+      "tab": "text",
+      "group": "Language"
+    },
+    "Config.Debug": {
+      "label": "Say more in the console",
+      "tooltip": "For finding a problem.",
+      "tab": "advanced",
+      "group": "Testing"
+    },
+    "Config.SaveEvery": {
+      "label": "Save every",
+      "tooltip": "Everyone is also saved when they leave.",
+      "tab": "advanced",
+      "group": "Saving",
+      "min": 15,
+      "max": 600,
+      "step": 5,
+      "unit": "seconds"
+    },
+    "Config.WaitBeforeLoad": {
+      "label": "Wait after a character is chosen",
+      "tooltip": "Before the ring appears.",
+      "tab": "advanced",
+      "group": "Saving",
+      "min": 0,
+      "max": 60,
+      "step": 1,
+      "unit": "seconds"
+    },
+    "Config.ImportFromSS": {
+      "label": "Bring over from SS-Metabolism",
+      "tooltip": "Once for each character, when its table is there. That table is only read.",
+      "tab": "advanced",
+      "group": "Moving here"
+    },
+    "Config.Commands.Settings": {
+      "label": "Settings command",
+      "tab": "advanced",
+      "group": "Commands"
+    },
+    "Config.Commands.Toggle": {
+      "label": "Show / hide command",
+      "tab": "advanced",
+      "group": "Commands"
+    }
+  },
+  "lists": {
+    "Config.Goods": {
+      "label": "Foods, drinks and smokes",
+      "itemLabel": "item",
+      "tab": "food",
+      "kind": "map",
+      "titleField": "Label",
+      "columns": [
+        {
+          "field": "Label",
+          "label": "Name"
+        },
+        {
+          "field": "Mode",
+          "label": "Used by"
+        },
+        {
+          "field": "Times",
+          "label": "Uses"
+        }
+      ],
+      "search": [
+        "Label",
+        "Mode"
+      ],
+      "fields": {
+        "Label": {
+          "label": "Name",
+          "tooltip": "Shown in messages."
+        },
+        "Mode": {
+          "label": "How it is used",
+          "tooltip": "The animation, and the words of the message.",
+          "options": [
+            "EAT",
+            "DRINK",
+            "BOWL",
+            "BOTTLE",
+            "SMOKE",
+            "SYRINGE",
+            "BANDAGE"
+          ]
+        },
+        "Prop": {
+          "label": "Model without the props pack",
+          "tooltip": "One of the game's own models. An item with a model in poggy_needs_props uses that one.",
+          "advanced": true
+        },
+        "Times": {
+          "label": "Bites, sips or puffs",
+          "min": 1,
+          "max": 20,
+          "step": 1
+        },
+        "Metabolism.hunger": {
+          "label": "Food",
+          "tooltip": "For the whole item.",
+          "min": -100,
+          "max": 100,
+          "step": 1
+        },
+        "Metabolism.thirsty": {
+          "label": "Water",
+          "tooltip": "For the whole item.",
+          "min": -100,
+          "max": 100,
+          "step": 1
+        },
+        "Metabolism.stress": {
+          "label": "Stress",
+          "tooltip": "Minus calms.",
+          "min": -100,
+          "max": 100,
+          "step": 1
+        },
+        "Metabolism.health": {
+          "label": "Health",
+          "tooltip": "Minus hurts.",
+          "min": -100,
+          "max": 100,
+          "step": 1
+        },
+        "Metabolism.stamina": {
+          "label": "Stamina",
+          "tooltip": "Minus tires.",
+          "min": -100,
+          "max": 100,
+          "step": 1
+        },
+        "Alcohol": {
+          "label": "Drink",
+          "tooltip": "Points each use, or off."
+        },
+        "Effect": {
+          "label": "Screen effect",
+          "tooltip": "A game screen effect, or off.",
+          "advanced": true
+        },
+        "OverPowerStamina": {
+          "label": "Gold stamina",
+          "tooltip": "Seconds, or off."
+        },
+        "OverPowerHealth": {
+          "label": "Gold health",
+          "tooltip": "Seconds, or off."
+        },
+        "Returns": {
+          "label": "Given back",
+          "tooltip": "An item handed back when it is used, such as an empty bottle.",
+          "picker": "item"
+        }
+      },
+      "template": {
+        "Label": "New food",
+        "Mode": "EAT",
+        "Prop": false,
+        "Metabolism": {
+          "hunger": 10,
+          "thirsty": 0,
+          "stress": 0,
+          "health": 0,
+          "stamina": 0
+        },
+        "Times": 2,
+        "Alcohol": false,
+        "Effect": false,
+        "OverPowerStamina": false,
+        "OverPowerHealth": false
+      }
+    }
+  }
+}

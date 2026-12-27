@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-pg-native>
+<head>
+<meta charset="utf-8">
+<title>poggy_needs</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body>
+<div id="hud" class="is-away"><svg id="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMinYMax meet"><defs id="defs"></defs><g id="ring" class="ring"></g></svg></div>
+
+<div id="toast" class="pg-hud"></div>
+
+<div id="settings" class="pg-panel hidden" role="dialog">
+    <div class="pg-panel-head">
+        <span class="pg-title" data-t="set_title">Needs</span>
+        <button class="pg-close" id="set-x" aria-label="Close">&times;</button>
+    </div>
+    <div class="set-row"><span class="pg-label" data-t="set_words">Words</span>
+        <div class="switch" data-key="lw"><button data-step="-1">&#9664;</button><span></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_colours">Colours</span>
+        <div class="switch" data-key="lc"><button data-step="-1">&#9664;</button><span></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_circles">Circles</span>
+        <div class="switch" data-key="la"><button data-step="-1">&#9664;</button><span></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row" id="godRow" hidden><span class="pg-label" data-t="set_god">Lock needs</span>
+        <div class="switch" data-key="god"><button data-step="-1">&#9664;</button><span></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_map">Minimap</span>
+        <div class="switch" data-key="map"><button data-step="-1">&#9664;</button><span></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_size">Size</span>
+        <div class="switch" data-key="size"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_x">Left / right</span>
+        <div class="switch" data-key="x"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_y">Up / down</span>
+        <div class="switch" data-key="y"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_thick">Ring thickness</span>
+        <div class="switch" data-key="thick"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_sat">Colour strength</span>
+        <div class="switch" data-key="sat"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_csize">Circle size</span>
+        <div class="switch" data-key="csize"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_cdist">Circle distance</span>
+        <div class="switch" data-key="cdist"><button data-step="-1">&#9664;</button><span class="pg-num"></span><button data-step="1">&#9654;</button></div></div>
+    <div class="set-row set-parts"><span class="pg-label" data-t="set_parts">Show</span>
+        <div class="parts">
+            <button class="part" data-part="food">FOOD</button><button class="part" data-part="water">WATER</button>
+            <button class="part" data-part="rep">STANDING</button><button class="part" data-part="clean">CLEAN</button>
+            <button class="part" data-part="calm">CALM</button><button class="part" data-part="health">HEALTH</button>
+            <button class="part" data-part="stamina">STAMINA</button><button class="part" data-part="voice">VOICE</button>
+        </div></div>
+    <div class="set-row"><span class="pg-label" data-t="set_show">Ring</span>
+        <div class="switch" data-key="show"><button data-step="-1">&#9664;</button><span></span><button data-step="1">&#9654;</button></div></div>
+    <p class="set-note pg-text pg-muted" data-t="set_hint">Changes show at once and are kept on this computer.</p>
+    <div class="set-foot">
+        <button class="pg-btn" id="set-reset" data-t="set_reset">Reset</button>
+        <button class="pg-btn pg-btn--primary" id="set-close" data-t="set_close">Close</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
