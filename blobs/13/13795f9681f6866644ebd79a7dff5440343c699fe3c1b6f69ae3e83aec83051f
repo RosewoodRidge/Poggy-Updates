@@ -1,0 +1,16 @@
+{
+  "label": "Pinboard Props",
+  "tagline": "The planks the pins hang on",
+  "category": "Roleplay",
+  "description": "The models Poggy Pinboard draws its pins on. Nothing to set.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "What this is",
+      "file": "docs/help/about.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [],
+  "settings": {}
+}

@@ -1,0 +1,348 @@
+{
+  "label": "Pinboard",
+  "tagline": "Notes and pictures on the boards in town",
+  "category": "Roleplay",
+  "description": "Boards in every town where players pin notes and pictures of any shape. Everybody walking by sees what hangs there; opening the board shows it larger.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Using the board",
+      "file": "docs/help/using.md"
+    },
+    {
+      "title": "Boards and staff",
+      "file": "docs/help/boards.md"
+    },
+    {
+      "title": "When a picture looks wrong",
+      "file": "docs/help/pictures.md"
+    }
+  ],
+  "commands": [
+    {
+      "command": "/pinboard",
+      "who": "Staff",
+      "description": "Put up a new board, move or change one, or take it down.",
+      "usage": "/pinboard",
+      "examples": [
+        "/pinboard"
+      ],
+      "configPath": "Config.Command"
+    }
+  ],
+  "tabs": [
+    {
+      "id": "rules",
+      "label": "Pins",
+      "icon": "list"
+    },
+    {
+      "id": "boards",
+      "label": "Boards",
+      "icon": "map"
+    },
+    {
+      "id": "pictures",
+      "label": "Pictures",
+      "icon": "palette"
+    },
+    {
+      "id": "staff",
+      "label": "Staff",
+      "icon": "shield"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "icon": "wrench"
+    }
+  ],
+  "settings": {
+    "Config.MaxPins": {
+      "label": "Pins on one board",
+      "tooltip": "The most that can hang on it at once.",
+      "tab": "rules",
+      "group": "How many",
+      "min": 1,
+      "max": 40,
+      "step": 1
+    },
+    "Config.PerCharacter": {
+      "label": "Pins per character",
+      "tooltip": "The most one character can have on one board. 0: no limit.",
+      "tab": "rules",
+      "group": "How many",
+      "min": 0,
+      "max": 40,
+      "step": 1
+    },
+    "Config.MaxCover": {
+      "label": "May cover another pin by",
+      "tooltip": "How much of somebody else's pin newer ones may hide.",
+      "tab": "rules",
+      "group": "How many",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%"
+    },
+    "Config.Price": {
+      "label": "Price",
+      "tooltip": "What pinning something costs. 0: free.",
+      "tab": "rules",
+      "group": "Cost and time",
+      "min": 0,
+      "step": 0.1,
+      "unit": "$"
+    },
+    "Config.Days": {
+      "label": "Days a pin can stay up",
+      "tooltip": "Real days. The player picks one of these.",
+      "tab": "rules",
+      "group": "Cost and time"
+    },
+    "Config.MaxLetters": {
+      "label": "Letters in a note",
+      "tooltip": "The most a player can write.",
+      "tab": "rules",
+      "group": "Notes",
+      "min": 50,
+      "max": 2000,
+      "step": 50
+    },
+    "Config.Reach": {
+      "label": "Reach",
+      "tooltip": "How close a player must be to open a board.",
+      "tab": "boards",
+      "group": "Using a board",
+      "min": 1,
+      "max": 6,
+      "step": 0.1,
+      "unit": "m"
+    },
+    "Config.Key": {
+      "label": "Key",
+      "tooltip": "The game control for looking at a board. INPUT_CONTEXT_X is R, 0x760A9C6F is G.",
+      "tab": "boards",
+      "group": "Using a board"
+    },
+    "Config.SeeFrom": {
+      "label": "Pins seen from",
+      "tooltip": "How far away the pins on a board can still be seen.",
+      "tab": "boards",
+      "group": "Using a board",
+      "min": 5,
+      "max": 60,
+      "step": 5,
+      "unit": "m"
+    },
+    "Config.Blip.Show": {
+      "label": "Show boards on the map",
+      "tooltip": "Off: no marks.",
+      "tab": "boards",
+      "group": "Map marks"
+    },
+    "Config.Blip.Sprite": {
+      "label": "Mark",
+      "tooltip": "The game's name for the picture of the mark, or its number.",
+      "tab": "boards",
+      "group": "Map marks"
+    },
+    "Config.Blip.Scale": {
+      "label": "Mark size",
+      "tooltip": "How big the mark is.",
+      "tab": "boards",
+      "group": "Map marks",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Pictures": {
+      "label": "Players can pin pictures",
+      "tooltip": "Off: only written notes.",
+      "tab": "pictures",
+      "group": "Links"
+    },
+    "Config.MaxPictureMB": {
+      "label": "Largest picture",
+      "tooltip": "How large a file a link may lead to. Any width and height is fine.",
+      "tab": "pictures",
+      "group": "Links",
+      "min": 1,
+      "max": 25,
+      "step": 1,
+      "unit": "MB"
+    },
+    "Config.SharpAfter": {
+      "label": "Wait for more pins",
+      "tooltip": "After a new pin, this long before its sharp picture goes out, so that several go together. Until then it shows as a rough one.",
+      "tab": "pictures",
+      "group": "Sharp pictures",
+      "min": 2,
+      "max": 300,
+      "step": 1,
+      "unit": "s"
+    },
+    "Config.SharpEvery": {
+      "label": "Not more often than",
+      "tooltip": "The least time between two rounds of sharp pictures.",
+      "tab": "pictures",
+      "group": "Sharp pictures",
+      "min": 10,
+      "max": 3600,
+      "step": 10,
+      "unit": "s"
+    },
+    "Config.StaffGroups": {
+      "label": "Staff groups",
+      "tooltip": "They put up boards and can take down anybody's pin. Admins always can.",
+      "tab": "staff",
+      "group": "Who"
+    },
+    "Config.StaffForever": {
+      "label": "Staff pins can stay for ever",
+      "tooltip": "Staff can also pick \"Until taken down\".",
+      "tab": "staff",
+      "group": "Who"
+    },
+    "Config.Command": {
+      "label": "Command",
+      "tooltip": "What staff type to put up, move and take down boards.",
+      "tab": "staff",
+      "group": "Who"
+    },
+    "Config.Webhook": {
+      "label": "Discord webhook",
+      "tooltip": "New pins are sent there. What exactly: the setting below.",
+      "tab": "staff",
+      "group": "Discord"
+    },
+    "Config.WebhookSends": {
+      "label": "What is sent",
+      "tooltip": "all: every new pin, and every pin taken down with who did it. pictures: only new pins with a picture, without who pinned it.",
+      "tab": "staff",
+      "group": "Discord",
+      "options": [
+        "all",
+        "pictures"
+      ]
+    },
+    "Config.WebhookName": {
+      "label": "Posted as",
+      "tooltip": "The name the messages are posted under. Empty: Pinboard.",
+      "tab": "staff",
+      "group": "Discord"
+    },
+    "Config.WebhookColor": {
+      "label": "Colour",
+      "tooltip": "The line beside the message, as a number the way Discord counts colours.",
+      "tab": "staff",
+      "group": "Discord",
+      "min": 0,
+      "max": 16777215,
+      "step": 1
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tooltip": "The language players see.",
+      "tab": "text",
+      "options": [
+        "en"
+      ]
+    },
+    "Config.Debug": {
+      "label": "Print what it does",
+      "tooltip": "In the server console and the players' own.",
+      "tab": "advanced",
+      "group": "Finding problems"
+    },
+    "Config.UseRefresh": {
+      "label": "Refresh first",
+      "tooltip": "Leave off unless pins stay rough or turn black until the next server restart. Needs a line in server.cfg: config.lua shows it.",
+      "tab": "pictures",
+      "group": "Sharp pictures"
+    }
+  },
+  "lists": {
+    "Config.Boards": {
+      "label": "Boards that are always there",
+      "itemLabel": "board",
+      "tab": "boards",
+      "kind": "list",
+      "titleField": "Name",
+      "subtitleField": "Id",
+      "columns": [
+        {
+          "field": "Name",
+          "label": "Name"
+        },
+        {
+          "field": "Kind",
+          "label": "Board"
+        }
+      ],
+      "search": [
+        "Name",
+        "Id"
+      ],
+      "fields": {
+        "Id": {
+          "label": "Short name",
+          "tooltip": "Letters and numbers, no spaces. Do not change it later: the pins are kept under it."
+        },
+        "Name": {
+          "label": "Name",
+          "tooltip": "What players see."
+        },
+        "Kind": {
+          "label": "Board",
+          "tooltip": "Standing on its own posts, for a wall, or only the planks.",
+          "options": [
+            "standing",
+            "wall",
+            "none"
+          ]
+        },
+        "X": {
+          "label": "X"
+        },
+        "Y": {
+          "label": "Y"
+        },
+        "Z": {
+          "label": "Z",
+          "tooltip": "The ground under the board."
+        },
+        "H": {
+          "label": "Turned",
+          "tooltip": "Which way it faces. Easier in game: type /pinboard.",
+          "min": -360,
+          "max": 360
+        },
+        "Jobs": {
+          "label": "Only these jobs may pin",
+          "tooltip": "Empty: everybody. Everybody can always read it."
+        },
+        "Blip": {
+          "label": "On the map",
+          "tooltip": "Off: this board has no mark.",
+          "default": true
+        }
+      },
+      "template": {
+        "Id": "new_board",
+        "Name": "New board",
+        "Kind": "standing",
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0,
+        "H": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,596 @@
+{
+  "label": "Pawn Shop",
+  "tagline": "Pawn goods, buy them back in time, or lose them to the shelf",
+  "category": "Economy",
+  "description": "Players pawn jewelry, weapons, gold, tools and more for quick money and have some real days to buy them back. What nobody comes back for is put up for sale. Collector's pieces no store sells any more go up in price as time passes.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "Using the pawn shop",
+      "file": "docs/help/pawning.md"
+    },
+    {
+      "title": "Prices and collector's pieces",
+      "file": "docs/help/prices.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [
+    {
+      "id": "prices",
+      "label": "Prices",
+      "icon": "dollar"
+    },
+    {
+      "id": "goods",
+      "label": "Goods",
+      "icon": "list"
+    },
+    {
+      "id": "back",
+      "label": "Buy back & sale",
+      "icon": "clock"
+    },
+    {
+      "id": "collectors",
+      "label": "Collectors",
+      "icon": "star"
+    },
+    {
+      "id": "shops",
+      "label": "Shops",
+      "icon": "map"
+    },
+    {
+      "id": "text",
+      "label": "Text & language",
+      "icon": "language"
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced",
+      "icon": "wrench"
+    }
+  ],
+  "settings": {
+    "Config.Prices": {
+      "label": "Prices come from",
+      "tooltip": "Poggy Markets: what an item is worth is the lowest price it has in the stores right now. Own list: only the worth in the list of goods counts.",
+      "tab": "prices",
+      "group": "What an item is worth",
+      "options": [
+        {
+          "value": "markets",
+          "label": "Poggy Markets"
+        },
+        {
+          "value": "list",
+          "label": "Own list"
+        }
+      ]
+    },
+    "Config.Currency": {
+      "label": "Paid in",
+      "tooltip": "What the shop pays and is paid with.",
+      "tab": "prices",
+      "group": "What an item is worth",
+      "options": [
+        "cash",
+        "gold"
+      ]
+    },
+    "Config.Pays.jewelry": {
+      "label": "Jewelry & watches",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Pays.gems": {
+      "label": "Gems and pearls",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Pays.metal": {
+      "label": "Gold and silver",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Pays.guns": {
+      "label": "Weapons",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Pays.tools": {
+      "label": "Tools",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Pays.furniture": {
+      "label": "Furniture",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Pays.goods": {
+      "label": "Other goods",
+      "tooltip": "What the shop pays, out of what the item is worth new.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 99,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.BelowStores": {
+      "label": "Below the stores",
+      "tooltip": "Never more than this much of what a store pays for the same item outright.",
+      "tab": "prices",
+      "group": "What the shop pays",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Days": {
+      "label": "Days to buy back",
+      "tooltip": "Real days a player has. After that the goods go up for sale.",
+      "tab": "back",
+      "group": "Buying back",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "unit": "days"
+    },
+    "Config.Fee": {
+      "label": "Fee",
+      "tooltip": "On top of what the player was paid.",
+      "tab": "back",
+      "group": "Buying back",
+      "max": 500,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.MaxTickets": {
+      "label": "Most open pledges",
+      "tooltip": "How many one character can have at a shop. Goods pawned together in one line are one.",
+      "tab": "back",
+      "group": "Buying back",
+      "min": 1,
+      "max": 1000,
+      "step": 1
+    },
+    "Config.Shelf.Markup": {
+      "label": "Markup",
+      "tooltip": "On top of what the shop paid.",
+      "tab": "back",
+      "group": "For sale",
+      "max": 1000,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Shelf.Least": {
+      "label": "Never cheaper than",
+      "tooltip": "Out of what the item is worth new.",
+      "tab": "back",
+      "group": "For sale",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Shelf.Most": {
+      "label": "Never dearer than",
+      "tooltip": "Out of what the item is worth new. Keep it under 100 so the shop stays below the stores.",
+      "tab": "back",
+      "group": "For sale",
+      "max": 100,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Shelf.Days": {
+      "label": "Stays for",
+      "tooltip": "Goods nobody buys for this long leave the shop. 0: never. Collector's pieces always stay.",
+      "tab": "back",
+      "group": "For sale",
+      "min": 0,
+      "max": 365,
+      "step": 1,
+      "unit": "days"
+    },
+    "Config.Collector.EveryDays": {
+      "label": "Prices go up every",
+      "tooltip": "How often collector's pieces go up, in real days.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "unit": "days"
+    },
+    "Config.Collector.Start": {
+      "label": "Pays at first",
+      "tooltip": "On the first day, out of the price when new.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "max": 1000,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Collector.Grows": {
+      "label": "Goes up by",
+      "tooltip": "Each time, out of the price when new.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "min": 0,
+      "max": 100,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Collector.Drops": {
+      "label": "Each one pawned lowers it by",
+      "tooltip": "Out of the price at that moment.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "min": 0,
+      "max": 50,
+      "step": 0.5,
+      "unit": "%"
+    },
+    "Config.Collector.Least": {
+      "label": "Never less than",
+      "tooltip": "Out of the price when new.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "max": 1000,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Collector.Most": {
+      "label": "Never more than",
+      "tooltip": "Out of the price when new.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "max": 5000,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Collector.Markup": {
+      "label": "Markup",
+      "tooltip": "What buying one costs on top of what the shop pays, to its owner and off the shelf.",
+      "tab": "collectors",
+      "group": "How prices move",
+      "max": 1000,
+      "min": 0,
+      "step": 1,
+      "unit": "%"
+    },
+    "Config.Man": {
+      "label": "Pawnbroker",
+      "tooltip": "The model of the man behind the counter, for shops without their own.",
+      "tab": "shops",
+      "group": "People"
+    },
+    "Config.TalkDistance": {
+      "label": "Talking distance",
+      "tooltip": "How close a player must be to the prompt.",
+      "tab": "shops",
+      "group": "People",
+      "min": 1,
+      "max": 6,
+      "step": 0.1,
+      "unit": "m"
+    },
+    "Config.Blip.Show": {
+      "label": "Show shops on the map",
+      "tooltip": "Off: no marks.",
+      "tab": "shops",
+      "group": "Map marks"
+    },
+    "Config.Blip.Sprite": {
+      "label": "Mark",
+      "tooltip": "The game's name for the picture of the mark.",
+      "tab": "shops",
+      "group": "Map marks"
+    },
+    "Config.Blip.Scale": {
+      "label": "Mark size",
+      "tooltip": "How big the mark is.",
+      "tab": "shops",
+      "group": "Map marks",
+      "min": 0.05,
+      "max": 1,
+      "step": 0.05
+    },
+    "Config.Key": {
+      "label": "Key",
+      "tooltip": "The game control for talking. INPUT_CONTEXT_X is R.",
+      "tab": "advanced",
+      "group": "Keys"
+    },
+    "Config.Debug": {
+      "label": "Print every trade",
+      "tooltip": "In the server console.",
+      "tab": "advanced",
+      "group": "Finding problems"
+    },
+    "Config.Language": {
+      "label": "Language",
+      "tooltip": "The language players see.",
+      "tab": "text",
+      "options": [
+        "en"
+      ]
+    }
+  },
+  "lists": {
+    "Config.Goods": {
+      "label": "What can be pawned",
+      "itemLabel": "line",
+      "tab": "goods",
+      "kind": "list",
+      "titleField": "item",
+      "columns": [
+        {
+          "field": "item",
+          "label": "Item"
+        },
+        {
+          "field": "kind",
+          "label": "Kind"
+        },
+        {
+          "field": "worth",
+          "label": "Worth"
+        },
+        {
+          "field": "most",
+          "label": "Pays at most"
+        }
+      ],
+      "search": [
+        "item",
+        "kind"
+      ],
+      "fields": {
+        "item": {
+          "label": "Item or weapon",
+          "tooltip": "* stands for anything: jewelry_* is every item that starts with jewelry_. An item's own line counts first."
+        },
+        "kind": {
+          "label": "Kind",
+          "tooltip": "Which of the shares on the Prices tab it is paid by.",
+          "options": [
+            "jewelry",
+            "gems",
+            "metal",
+            "guns",
+            "tools",
+            "furniture",
+            "goods"
+          ]
+        },
+        "worth": {
+          "label": "Worth new",
+          "tooltip": "Used when no Poggy Markets store sells it.",
+          "min": 0,
+          "step": 0.1,
+          "unit": "$"
+        },
+        "most": {
+          "label": "Pays at most",
+          "tooltip": "The shop never pays more than this for one. Keep weapons below what a fence pays.",
+          "min": 0,
+          "step": 0.1,
+          "unit": "$"
+        },
+        "no": {
+          "label": "Never takes it",
+          "default": false
+        }
+      },
+      "template": {
+        "item": "new_item",
+        "kind": "goods",
+        "worth": 1.0
+      }
+    },
+    "Config.Collectors": {
+      "label": "Collector's pieces",
+      "itemLabel": "piece",
+      "tab": "collectors",
+      "kind": "list",
+      "titleField": "label",
+      "subtitleField": "item",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "price",
+          "label": "Price when new"
+        },
+        {
+          "field": "from",
+          "label": "Since"
+        }
+      ],
+      "search": [
+        "item",
+        "label"
+      ],
+      "fields": {
+        "item": {
+          "label": "Item",
+          "picker": "item",
+          "tooltip": "The item or weapon name."
+        },
+        "label": {
+          "label": "Name",
+          "tooltip": "What players see. Empty: the item's own name."
+        },
+        "price": {
+          "label": "Price when new",
+          "tooltip": "What it cost in a store.",
+          "min": 0.01,
+          "step": 0.5,
+          "unit": "$"
+        },
+        "from": {
+          "label": "Stopped being sold",
+          "tooltip": "Like 2027-01-01. Prices go up from that day. Take it out of the store too: while one sells it, it is not a collector's piece."
+        },
+        "start": {
+          "label": "Pays at first",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 0,
+          "unit": "%"
+        },
+        "grows": {
+          "label": "Goes up by",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 0,
+          "step": 0.5,
+          "unit": "%"
+        },
+        "drops": {
+          "label": "Each one pawned lowers it by",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 0,
+          "max": 50,
+          "step": 0.5,
+          "unit": "%"
+        },
+        "everyDays": {
+          "label": "Goes up every",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 1,
+          "unit": "days"
+        },
+        "least": {
+          "label": "Never less than",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 0,
+          "unit": "%"
+        },
+        "most": {
+          "label": "Never more than",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 0,
+          "unit": "%"
+        },
+        "markup": {
+          "label": "Markup",
+          "tooltip": "Only for this piece. Empty: the usual.",
+          "min": 0,
+          "unit": "%"
+        }
+      },
+      "template": {
+        "item": "new_item",
+        "label": "New piece",
+        "price": 100.0,
+        "from": "2027-01-01"
+      }
+    },
+    "Config.Shops": {
+      "label": "Shops",
+      "itemLabel": "shop",
+      "tab": "shops",
+      "kind": "list",
+      "titleField": "label",
+      "columns": [
+        {
+          "field": "label",
+          "label": "Name"
+        },
+        {
+          "field": "prompt",
+          "label": "Where players stand"
+        }
+      ],
+      "search": [
+        "label",
+        "id"
+      ],
+      "fields": {
+        "id": {
+          "label": "Short name",
+          "tooltip": "Small letters, no spaces. Do not change it later: pledges are kept under it."
+        },
+        "label": {
+          "label": "Name",
+          "tooltip": "What players see."
+        },
+        "man": {
+          "label": "Where the pawnbroker stands",
+          "picker": "coords"
+        },
+        "prompt": {
+          "label": "Where players stand",
+          "picker": "coords"
+        },
+        "model": {
+          "label": "His model",
+          "tooltip": "Empty: the usual man."
+        },
+        "blip": {
+          "label": "On the map",
+          "tooltip": "Off: this shop has no mark.",
+          "default": true
+        }
+      },
+      "template": {
+        "id": "new_shop",
+        "label": "New pawn shop",
+        "man": {
+          "__type": "vec4",
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 0
+        },
+        "prompt": {
+          "__type": "vec3",
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+/* Built by tools/ui-vue from redm/poggy_pawnshop/ui-src. Edit the source there, not this file. */
+
+.count { display: flex; gap: .45rem;
+}
+.count .part { display: flex; flex-direction: column; align-items: center; min-width: 3.6rem; padding: .4rem .3rem .3rem; background: var(--pg-deep); border: 1px solid var(--pg-border-soft);
+}
+.count .n { font-family: var(--pg-font-body); font-variant-numeric: tabular-nums; font-size: 1.7rem; font-weight: 600; line-height: 1.1; color: var(--pg-text);
+}
+.count .u { font-family: var(--pg-font-body); font-size: .7rem; color: var(--pg-text-muted);
+}
+.count.is-warning .n { color: var(--pg-warning);
+}
+.count.is-danger .n { color: var(--pg-danger);
+}
+.count.is-small { gap: .55rem;
+}
+.count.is-small .part { flex-direction: row; align-items: baseline; gap: .2rem; min-width: 0; padding: 0; background: none; border: 0;
+}
+.count.is-small .n { font-size: 1.02rem;
+}
+.count.is-small .part:last-child .n { min-width: 1.25em;
+}
+
+.step { display: flex; align-items: center; gap: .2rem; flex: none;
+}
+.step .pg-btn { padding: .25rem .55rem; font-family: var(--pg-font-body); font-size: .9rem; min-width: 1.9rem;
+}
+.step .pg-btn.all { font-family: var(--pg-font-display); font-size: .7rem; padding: .36rem .6rem;
+}
+.step .pg-input { width: 3.1rem; text-align: center; padding: .25rem .2rem; font-variant-numeric: tabular-nums;
+}
+
+.thing { display: flex; align-items: center; gap: .7rem; min-width: 0; flex: 1;
+}
+.thing .pg-slot { width: 3.3rem; flex: none; display: flex; align-items: center; justify-content: center;
+}
+.thing.is-big .pg-slot { width: 5.6rem;
+}
+.thing .letter { font-family: var(--pg-font-display); font-size: 1.4rem; color: var(--pg-text-dim);
+}
+.thing .words { min-width: 0;
+}
+.thing .pg-row-title { overflow: hidden; text-overflow: ellipsis;
+}
+.thing .about { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-style: italic;
+}
+
+.watch { width: 13.5rem; height: auto; display: block;
+}
+.watch .line { fill: none; stroke: var(--pg-accent); stroke-width: 5;
+}
+.watch .metal { fill: var(--pg-accent-soft); stroke: var(--pg-accent); stroke-width: 2;
+}
+.watch .face { fill: var(--pg-panel-solid); stroke: var(--pg-border-strong);
+}
+.watch .ring-back { fill: none; stroke: var(--pg-surface-strong); stroke-width: 7;
+}
+.watch .ring { fill: none; stroke: var(--pg-accent); stroke-width: 7; transition: stroke-dashoffset .4s linear;
+}
+.watch .tick { stroke: var(--pg-text-muted); stroke-width: 1;
+}
+.watch .tick.is-long { stroke: var(--pg-text); stroke-width: 2;
+}
+.watch .hand path { fill: var(--pg-text);
+}
+.watch .hand.sec line { stroke: var(--pg-danger); stroke-width: 1.6;
+}
+.watch .pin { fill: var(--pg-accent);
+}
+.watch.is-warning .ring { stroke: var(--pg-warning);
+}
+.watch.is-danger .ring { stroke: var(--pg-danger);
+}
+
+.bare { margin: auto; max-width: 30rem; line-height: 1.5;
+}
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .7rem;
+}
+.chips .pg-btn { padding: .35rem .7rem;
+}
+.price { display: flex; flex-direction: column; align-items: flex-end; min-width: 5rem; flex: none;
+}
+.price b { font-variant-numeric: tabular-nums;
+}
+.many { width: 7.4rem; flex: none;
+}
+.price.sum { min-width: 5.6rem; font-size: 1.05rem;
+}
+.foot { display: flex; align-items: center; gap: 2rem; padding-top: .8rem; margin-top: .7rem; border-top: 1px solid var(--pg-border-soft);
+}
+.foot > div { display: flex; flex-direction: column;
+}
+.foot .pg-btn { margin-left: auto; min-width: 11rem; padding: .8rem 1rem; font-size: .95rem;
+}
+.big { font-family: var(--pg-font-body); font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 600;
+}
+.clock { width: 19rem; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; text-align: center;
+}
+.pg-row-sub + .count { margin-top: .15rem;
+}
+.find { margin-bottom: .6rem; max-width: 20rem;
+}
+.intro { margin: 0 0 .7rem;
+}
+.pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: .7rem; align-content: start;
+}
+.piece { display: flex; flex-direction: column; gap: .8rem; padding: .9rem;
+}
+.piece .thing { flex: none;
+}
+.piece .pg-btn { align-self: flex-start;
+}
+.worth { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+}
+.notes { position: absolute; left: 50%; bottom: 5.4rem; transform: translateX(-50%); display: flex; flex-direction: column; gap: .35rem; max-width: 80%; pointer-events: none;
+}
+.note { padding: .6rem 1rem; background: var(--pg-raise); border: 1px solid var(--pg-border-strong); border-left: 3px solid var(--pg-info); box-shadow: var(--pg-shadow); color: var(--pg-text); font-family: var(--pg-font-body); font-size: .92rem;
+}
+.note.is-success { border-left-color: var(--pg-success);
+}
+.note.is-warning { border-left-color: var(--pg-warning);
+}
+.note.is-error { border-left-color: var(--pg-danger);
+}

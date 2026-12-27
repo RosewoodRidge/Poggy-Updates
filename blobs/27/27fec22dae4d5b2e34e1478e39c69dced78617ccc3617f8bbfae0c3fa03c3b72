@@ -1,0 +1,16 @@
+{
+  "label": "Pinboard Live",
+  "tagline": "The pictures on the boards",
+  "category": "Roleplay",
+  "description": "Holds the sharp pictures of the pins. Poggy Pinboard fills it by itself. Nothing to set.",
+  "readme": "README.md",
+  "help": [
+    {
+      "title": "What this is",
+      "file": "docs/help/about.md"
+    }
+  ],
+  "commands": [],
+  "tabs": [],
+  "settings": {}
+}
