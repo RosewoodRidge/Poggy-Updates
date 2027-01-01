@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-pg-native>
+<head>
+    <meta charset="UTF-8">
+    <title>Poggy Trains</title>
+    <link rel="stylesheet" href="app.css">
+    <script src="https://cfx-nui-poggy_core/ui/hub/theme.js"></script>
+</head>
+<body class="is-away">
+    <div id="hud" class="hud is-tall hidden">
+        <div id="dash" class="dash">
+            <div class="d-sign" id="sign">
+                <div class="d-over" id="s-over"></div>
+                <div class="d-name" id="s-name"></div>
+                <div class="d-facts" id="s-facts"></div>
+            </div>
+            <svg id="watch" viewBox="-50 -50 100 100"></svg>
+            <div class="d-limit" id="limit"><span id="l-word"></span><b id="l-num"></b><span id="l-unit"></span></div>
+            <svg id="dial" viewBox="-50 -50 100 100"></svg>
+            <svg id="want" class="on-dial" viewBox="-50 -50 100 100"></svg>
+            <svg id="needle" class="on-dial" viewBox="-50 -50 100 100"></svg>
+            <div class="d-lever"><div class="slot-zero" id="zero"></div><div class="handle" id="handle"></div></div>
+            <div class="d-glass" id="glass"><i id="g-fill"></i><u></u><u></u><u></u></div>
+            <svg id="plate" viewBox="-50 -50 100 100"></svg>
+            <div class="d-cap" id="c-watch"></div>
+            <div class="d-cap" id="c-glass"></div>
+            <div class="d-cap" id="c-plate"></div>
+            <div class="d-cap" id="c-limit"></div>
+            <div class="d-cruise" id="cruise"><i></i><span id="c-cruise"></span></div>
+            <div class="d-strip" id="strip"></div>
+        </div>
+        <div id="firebox" class="firebox hidden">
+            <div class="fb-in"><div id="embers"></div><canvas id="fire"></canvas><div id="glow"></div></div>
+            <div class="fb-plate" id="coal-plate"></div>
+        </div>
+        <div id="keys" class="d-keys hidden"></div>
+        <div id="card" class="card pg-panel hidden"></div>
+        <div id="mini" class="mini hidden">
+            <div class="m-view"><div id="m-layer" class="m-layer"></div><div id="m-edge" class="m-edge hidden"><svg viewBox="-8 -8 16 16"><path d="M0 -7L6 5H-6Z"></path></svg></div><div class="m-own" id="m-own"><svg viewBox="-12 -12 24 24"><path d="M0 -10L7.5 8L0 4L-7.5 8Z"></path></svg></div></div>
+            <div class="m-foot" id="m-foot"></div>
+        </div>
+        <div id="mover" class="mover pg-panel hidden"></div>
+    </div>
+    <div id="bigmap" class="bigmap hidden">
+        <div class="b-head"><h1 id="b-name"></h1><p id="b-next"></p></div>
+        <div class="m-view" id="b-view"><div id="b-layer" class="m-layer"></div></div>
+        <div class="b-key" id="b-key"></div>
+    </div>
+    <div id="plan" class="plan hidden">
+        <div class="b-head"><h1 id="p-name"></h1><p id="p-next"></p></div>
+        <div class="m-view" id="p-view"><div id="p-layer" class="m-layer"></div></div>
+        <div class="b-key" id="p-key"></div>
+    </div>
+    <div id="balance" class="balance hidden">
+        <div class="bl-body"></div>
+        <svg class="bl-draw" viewBox="-70 -62 140 89">
+            <g id="bl-face"></g>
+            <g id="bl-needle"><path class="b-shade" d="M-.9 0L-.35 -44.5L.9 -44.5L1.4 0Z"></path><path class="b-hand" d="M-1 0L-.3 -45L.3 -45L1 0Z"></path>
+                <g id="bl-crate"><path class="b-rest" d="M-9 .2H9V1.7H-9Z"></path><image href="img/crate.webp" x="-8.4" y="-14.95" width="16.8" height="15.6"></image></g></g>
+        </svg>
+        <div class="bl-hub"></div>
+        <kbd id="bl-q" class="bl-key">Q</kbd><kbd id="bl-e" class="bl-key">E</kbd>
+        <div class="bl-plate"><span id="bl-word"></span><div id="bl-studs"></div></div>
+        <canvas id="bl-sparks"></canvas>
+        <div id="bl-stamp" class="bl-stamp"></div>
+    </div>
+    <div id="cheer" class="cheer pg-panel hidden"></div>
+    <div id="ask" class="ask pg-panel hidden"></div>
+    <div id="rob" class="ask rob pg-panel hidden"></div>
+    <div id="sum" class="sum pg-panel hidden"></div>
+    <div id="win" class="win pg-panel hidden"></div>
+    <div id="load" class="load pg-panel hidden"></div>
+    <div id="says" class="says"></div>
+    <script src="map.js"></script>
+    <script src="coal.js"></script>
+    <script src="balance.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
